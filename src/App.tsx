@@ -3,6 +3,7 @@ import { ProjectImage } from './components/ProjectImage';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { getProjectPath, projects, type Project } from './data/projects';
+import { useAboutPanel } from './hooks/useAboutPanel';
 
 function HomePage() {
   return (
@@ -52,20 +53,23 @@ function ProjectPage({ project }: { project: Project }) {
 }
 
 export function App() {
+  const about = useAboutPanel();
   const pathname = window.location.pathname.replace(/\/$/, '') || '/';
   const project = projects.find((entry) => pathname === getProjectPath(entry));
   document.title = project ? `${project.title} — Nicole Sun` : 'Nicole Sun — Work';
 
   return (
-    <>
+    <div className="site-shell" data-about-open={about.isOpen}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <SiteHeader />
-      {pathname === '/' ? <HomePage /> : project ? <ProjectPage project={project} /> : (
-        <main id="main-content" className="not-found">
-          <h1>Page not found</h1>
-          <a href="/">← Back to work</a>
-        </main>
-      )}
-    </>
+      <SiteHeader about={about} />
+      <div className="site-content">
+        {pathname === '/' ? <HomePage /> : project ? <ProjectPage project={project} /> : (
+          <main id="main-content" className="not-found">
+            <h1>Page not found</h1>
+            <a href="/">← Back to work</a>
+          </main>
+        )}
+      </div>
+    </div>
   );
 }
