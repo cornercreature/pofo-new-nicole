@@ -13,13 +13,17 @@ export function SiteHeader({ about }: { about: AboutPanelController }) {
           aria-expanded={about.isOpen}
           aria-pressed={about.isPinned}
           onClick={about.togglePin}
-        >Nicole Sun</button>
+        >
+          {about.isOpen
+          ? 'Nicole Sun is a designer/digital maker'
+          : 'Nicole Sun'}
+        </button>
         <AboutPanel isOpen={about.isOpen} />
       </div>
       <nav className="site-nav" aria-label="Main navigation">
         <a href="/" aria-current={window.location.pathname === '/' ? 'page' : undefined}>Work</a>
-        {/* Destinations will be wired when the Play / Web Portal content is specified. */}
-        <span>Play</span>
+        <a href="/play" aria-current={window.location.pathname.replace(/\/$/, '') === '/play' ? 'page' : undefined}>Play</a>
+        {/* Destination will be wired when the Web Portal content is specified. */}
         <span>Web Portal</span>
       </nav>
     </header>
