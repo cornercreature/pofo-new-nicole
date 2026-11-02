@@ -25,10 +25,11 @@ function ProjectPage({ project }: { project: Project }) {
     <aside className="project-information">
       <div className="project-heading"><h1>{project.title}</h1></div>
       <div className="project-credits">
-        {project.client && <p>CLIENT {project.client}</p>}
-        {project.team && <p>TEAM {project.team}</p>}
-        {project.type && <p>TYPE {project.type}</p>}
+        {project.client && <p> CLIENT <br></br> {project.client}</p>}
+        {project.team && <p> WITH <br></br> {project.team}</p>}
+        {project.type && <p> CATEGORY <br></br> {project.type}</p>}
       </div>
+      {project.description?.trim() && <p className="project-summary">{project.description}</p>}
       <div className="project-back"><a href={portfolioHref(project.collection === 'play' ? '/play' : '/')}>← back</a></div>
     </aside>
     <div className="project-gallery">

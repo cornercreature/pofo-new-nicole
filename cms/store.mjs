@@ -63,6 +63,7 @@ export function validateContent(value) {
     assert(entry && typeof entry === 'object', 'Invalid project.');
     const project = {};
     for (const key of ['id', 'slug', 'title', 'client', 'team']) project[key] = string(entry[key], key);
+    project.description = string(entry.description === undefined ? '' : entry.description, 'Project description');
     assert(project.id && !ids.has(project.id), 'Project IDs must be unique.'); ids.add(project.id);
     assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) && project.slug.length < 150, 'URL slug must use lowercase letters, numbers, and hyphens.');
     assert(project.title.trim(), 'Project Name is required.');

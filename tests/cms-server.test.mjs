@@ -25,6 +25,22 @@ test('draft save is durable, leaves publication unchanged, and rejects stale edi
   await store.publish(next.revision);
   assert.equal((await published()).projects[0].title, 'PRIVATE DRAFT TITLE');
 });
+test('project descriptions support older content and persist through save and publication', async (t) => {
+  const { root, store, published } = await fixture(t);
+  const legacy = structuredClone(seed);
+  delete legacy.projects[0].description;
+  assert.equal(validateContent(legacy).projects[0].description, '');
+  const initial = await store.read();
+  const description = 'A project introduction.\n\nA second paragraph.';
+  initial.content.projects[0].description = description;
+  const saved = await store.save(initial.content, initial.revision);
+  assert.equal((await createStore(root).read()).content.projects[0].description, description);
+  assert.notEqual((await published()).projects[0].description, description);
+  await store.publish(saved.revision);
+  assert.equal((await published()).projects[0].description, description);
+  legacy.projects[0].description = { invalid: true };
+  assert.throws(() => validateContent(legacy), /Project description must be text/);
+});
 test('publishing copies only included media and removes unpublished media from public output', async (t) => {
   const { root, store, published } = await fixture(t);
   const publicUpload = await store.upload(png, 'published.png');

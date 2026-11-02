@@ -13,7 +13,7 @@ export type ContentBlock =
   | { id: string; kind: 'embed'; url: string; title: string };
 export interface Project {
   id: string; slug: string; title: string; collection: 'work' | 'play'; category: PlayCategory;
-  type: ProjectType | ''; client: string; team: string; visible: boolean;
+  type: ProjectType | ''; client: string; team: string; description?: string; visible: boolean;
   thumbnail: ProjectImageData | null; blocks: ContentBlock[];
 }
 export interface SiteContent {

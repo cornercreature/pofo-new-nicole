@@ -20,8 +20,8 @@ The CMS serves its own portfolio preview, so you do not need a separate `npm run
 ## Editing and publishing
 
 1. Choose **Work** or **Play**, then select a project or press **+** to create one. Arrow buttons change the grid order.
-2. Edit **Project Name, Client, Team, Type**, thumbnail, and content blocks. Empty optional information fields collapse. Type controls the About filters and the subtitle on Work cards. Play also has a **Things I made / Things I Like** category.
-3. Add image, text, video, or YouTube/Vimeo blocks. Drag their handles or use arrows to reorder them. They remain in the right-hand gallery beside the project information. The thumbnail is independent of the gallery.
+2. Edit **Project Name, Client, Team, Type, Project description**, thumbnail, and content blocks. Empty optional information fields collapse. Type controls the About filters and the subtitle on Work cards. Play also has a **Things I made / Things I Like** category.
+3. Add image, text, video, or YouTube/Vimeo blocks. Drag their handles or use arrows to reorder them. They remain in the right-hand gallery beside the project information. The thumbnail is independent of the gallery. Project description appears in the information column below Type, between dividers above the back button.
 4. Preview unsaved edits beside the editor. Desktop/tablet/mobile previews are scaled views of the actual website. **Open saved draft** opens a separate tab showing the last saved version.
 5. Choose **Save draft**. Nothing public changes. Unsaved changes trigger a warning if you leave the editor.
 6. Check **Include this project in the next publish** for entries you want on the site. New projects start hidden.
@@ -35,7 +35,7 @@ npm run preview
 
 Deploy the resulting `dist/` folder. Configure the host to serve `index.html` for both `/work/*` and `/play/*`, including `/play`, so directly opened project links work. Publishing in the CMS does **not** deploy the website.
 
-**Site content** edits the name, expanded header name, biography, email, social links, extra/ASCII text, navigation labels, Web Portal link, and footer labels. Empty social URLs remain text labels. Footer actions remain placeholders.
+**Site content** edits the name, expanded header name, biography, email, social links, navigation labels, Web Portal link, and footer labels. Empty social URLs remain text labels. Footer actions remain placeholders.
 
 ## Media and local storage
 

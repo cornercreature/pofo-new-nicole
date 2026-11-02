@@ -88,7 +88,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .about-bio a { overflow-wrap: anywhere; }
 .about-filters h2 { font-size: inherit; }
 .about-filters ul { list-style: none; margin: 1.3125rem 0 0; padding: 0; color: rgb(0 0 0 / 50%); }
-.about-ascii pre { margin: 0; font-family: monospace; white-space: pre; overflow-x: auto;}
 
 .site-nav {
   display: flex;
@@ -250,8 +249,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .project-heading { min-height: 0; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 0.0625rem dashed; }
 .project-credits { min-height: 0; white-space: pre-line; }
 .project-credits:not(:empty) { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 0.0625rem dashed; }
+.project-summary { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 0.0625rem dashed; white-space: pre-wrap; }
+.project-credits:empty + .project-summary { padding-top: 1.25rem; border-top: 0.0625rem dashed; }
 .project-information { overflow-wrap: anywhere; }
-.project-description, .about-bio p, .about-ascii p { white-space: pre-wrap; }
+.project-description, .about-bio p { white-space: pre-wrap; }
 .project-natural:has(img) { aspect-ratio: auto; background: transparent; }
 .project-natural img { height: auto; object-fit: contain; }
 .project-video { display: block; width: 100%; }

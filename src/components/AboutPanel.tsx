@@ -17,6 +17,5 @@ export function AboutPanel({ isOpen }: { isOpen: boolean }) {
       <ul>{projectTypes.map((type) => <li key={type}><a href={portfolioHref(`${collectionPath}${currentType === type ? '' : `?type=${encodeURIComponent(type)}`}`)} aria-current={currentType === type ? 'true' : undefined}>{type}</a></li>)}</ul>
       {currentType && <a className="filter-clear" href={portfolioHref(collectionPath)}>Show all</a>}
     </section>
-    {site.ascii && <div className="about-section about-ascii"><p>{site.ascii}</p></div>}
   </aside>;
 }
