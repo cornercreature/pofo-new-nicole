@@ -11,6 +11,19 @@
 			],
 			"isBackground": true,
 			"problemMatcher": []
+		},
+		{
+			"label": "Portfolio: CMS",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"cms",
+				"--",
+				"--no-open"
+			],
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }

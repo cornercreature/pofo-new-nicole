@@ -1,0 +1,169 @@
+import { StrictMode, cloneElement, useEffect, useId, useRef, useState, type ReactElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { getEmbedUrl, getProjectPath, projectTypes, type PortfolioContent, type Project, type SiteContent, type ContentBlock, type ProjectImageData } from '../src/data/projects';
+import './styles.css';
+
+type Media = { src: string; name: string; kind: 'image' | 'video' };
+type SavedState = { revision: string; content: PortfolioContent; savedAt: string | null; media?: Media[] };
+async function request<T>(path: string, method = 'GET', data?: unknown): Promise<T> {
+  const response = await fetch(`/api/${path}`, { method, headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-CMS-Request': '1' }, body: data === undefined ? undefined : JSON.stringify(data) });
+  const value = await response.json();
+  if (!response.ok) throw new Error(value.error || 'The request failed.');
+  return value;
+}
+function Field({ label, children, hint }: { label: string; children: ReactElement<{ id?: string; 'aria-describedby'?: string }>; hint?: string }) {
+  const id = useId();
+  return <div className="field"><label htmlFor={id}>{label}</label>{cloneElement(children, { id, 'aria-describedby': hint ? `${id}-hint` : undefined })}{hint && <small id={`${id}-hint`}>{hint}</small>}</div>;
+}
+function move<T>(items: T[], index: number, offset: number) {
+  const next = [...items], target = index + offset;
+  if (target < 0 || target >= items.length) return items;
+  [next[index], next[target]] = [next[target], next[index]];
+  return next;
+}
+function Preview({ content, path, width }: { content: PortfolioContent; path: string; width: number }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
+  const current = useRef(content);
+  current.current = content;
+  const [size, setSize] = useState({ width: 600, height: 800 });
+  function send() { frame.current?.contentWindow?.postMessage({ type: 'cms:content', content: current.current }, location.origin); }
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => setSize({ width: entry.contentRect.width, height: entry.contentRect.height }));
+    if (surface.current) observer.observe(surface.current);
+    const ready = (event: MessageEvent) => { if (event.origin === location.origin && event.source === frame.current?.contentWindow && event.data?.type === 'cms:ready') send(); };
+    window.addEventListener('message', ready);
+    return () => { observer.disconnect(); window.removeEventListener('message', ready); };
+  }, []);
+  useEffect(() => { const timer = setTimeout(send, 80); return () => clearTimeout(timer); }, [content]);
+  const scale = Math.min(1, size.width / width);
+  return <div ref={surface} className="preview-surface"><iframe ref={frame} title="Live portfolio preview" src={`${path}${path.includes('?') ? '&' : '?'}cms-preview=1`} onLoad={send} style={{ width, height: size.height / scale, transform: `scale(${scale})` }} /></div>;
+}
+
+function Editor() {
+  const [saved, setSaved] = useState<SavedState | null>(null);
+  const [content, setContent] = useState<PortfolioContent | null>(null);
+  const [media, setMedia] = useState<Media[]>([]);
+  const [selection, setSelection] = useState('site');
+  const [search, setSearch] = useState('');
+  const [collection, setCollection] = useState<'work' | 'play'>('work');
+  const [previewPath, setPreviewPath] = useState('/');
+  const [previewWidth, setPreviewWidth] = useState(1440);
+  const [busy, setBusy] = useState(false);
+  const [uploads, setUploads] = useState(0);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [confirmPublish, setConfirmPublish] = useState(false);
+  const [draggedBlock, setDraggedBlock] = useState<number | null>(null);
+  const dirty = !!content && !!saved && JSON.stringify(content) !== JSON.stringify(saved.content);
+  const project = content?.projects.find((entry) => entry.id === selection);
+  useEffect(() => {
+    request<SavedState>('content').then((data) => { setSaved(data); setContent(data.content); setMedia(data.media || []); }).catch((error) => setError(error.message));
+  }, []);
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => { if (dirty || uploads) { event.preventDefault(); event.returnValue = ''; } };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty, uploads]);
+  function updateProject(change: Partial<Project>) {
+    setContent((current) => current && { ...current, projects: current.projects.map((entry) => entry.id === selection ? { ...entry, ...change } : entry) });
+  }
+  function updateSite(change: Partial<SiteContent>) { setContent((current) => current && { ...current, site: { ...current.site, ...change } }); }
+  function selectProject(entry: Project) { setSelection(entry.id); setPreviewPath(getProjectPath(entry)); setConfirmPublish(false); }
+  function newProject() {
+    if (busy || uploads) return;
+    const id = crypto.randomUUID();
+    const entry: Project = { id, slug: `new-project-${id.slice(0, 8)}`, title: 'Untitled project', collection, category: 'made', type: '', client: '', team: '', visible: false, thumbnail: null, blocks: [] };
+    setContent((current) => current && { ...current, projects: [...current.projects, entry] });
+    selectProject(entry);
+  }
+  async function save() {
+    if (!content || !saved) return;
+    setBusy(true); setError(''); setNotice('');
+    try { const result = await request<SavedState>('content', 'PUT', { content, revision: saved.revision }); setSaved(result); setContent(result.content); setNotice('Draft saved. The public site has not changed.'); }
+    catch (error) { setError((error as Error).message); }
+    finally { setBusy(false); }
+  }
+  async function publish() {
+    if (!saved || dirty) return;
+    setBusy(true); setError('');
+    try { const result = await request<{ count: number }>('publish', 'POST', { revision: saved.revision }); setNotice(`Published ${result.count} projects locally. Build and deploy when you’re ready to update the live website.`); setConfirmPublish(false); }
+    catch (error) { setError((error as Error).message); }
+    finally { setBusy(false); }
+  }
+  async function upload(file: File, onUploaded: (media: Media) => void) {
+    if (file.size > 100 * 1024 * 1024) { setError('Choose a file smaller than 100 MB.'); return; }
+    setUploads((count) => count + 1); setError('');
+    try {
+      const response = await fetch('/api/upload', { method: 'POST', headers: { 'X-CMS-Request': '1', 'X-File-Name': encodeURIComponent(file.name), 'Content-Type': file.type || 'application/octet-stream' }, body: file });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      setMedia((items) => [...items, result]); onUploaded(result);
+    } catch (error) { setError((error as Error).message); }
+    finally { setUploads((count) => count - 1); }
+  }
+  function mediaPicker(kind: 'image' | 'video', src: string, onChange: (src: string) => void, label: string) {
+    return <div className="media-picker">
+      <Field label={label}><select value={src} onChange={(event) => onChange(event.target.value)}><option value="">No file selected</option>{media.filter((item) => item.kind === kind).map((item) => <option key={item.src} value={item.src}>{item.name}</option>)}</select></Field>
+      <Field label={`Upload ${kind}`} hint="Stored locally. Up to 100 MB per file."><input type="file" disabled={busy || uploads > 0} accept={kind === 'image' ? '.png,.jpg,.jpeg,.gif,.webp,.avif' : '.mp4,.webm'} onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload(file, (item) => onChange(item.src)); event.target.value = ''; }} /></Field>
+      {src && (kind === 'image' ? <img className="media-thumb" src={src} alt="Selected upload" /> : <video className="media-thumb" src={src} controls preload="metadata" />)}
+    </div>;
+  }
+  function imageEditor(value: ProjectImageData | null, onChange: (image: ProjectImageData | null) => void, label: string) {
+    return <>
+      {mediaPicker('image', value?.src || '', (src) => onChange(src ? { src, alt: value?.alt || '', objectPosition: value?.objectPosition || '50% 50%' } : null), label)}
+      {value && <div className="field-row"><Field label="Image description" hint="Describe the image for screen readers."><input value={value.alt} onChange={(event) => onChange({ ...value, alt: event.target.value })} /></Field><Field label="Crop focus"><select value={value.objectPosition || '50% 50%'} onChange={(event) => onChange({ ...value, objectPosition: event.target.value })}><option value="50% 50%">Center</option><option value="50% 0%">Top</option><option value="50% 100%">Bottom</option><option value="0% 50%">Left</option><option value="100% 50%">Right</option></select></Field></div>}
+    </>;
+  }
+  function addBlock(kind: ContentBlock['kind']) {
+    if (!project) return;
+    const id = crypto.randomUUID();
+    const block: ContentBlock = kind === 'image' ? { id, kind, image: null, layout: 'natural' } : kind === 'text' ? { id, kind, text: '' } : kind === 'video' ? { id, kind, src: '', title: '' } : { id, kind, url: '', title: '' };
+    updateProject({ blocks: [...project.blocks, block] });
+  }
+  function blockEditor(block: ContentBlock, index: number) {
+    if (!project) return null;
+    const replace = (next: ContentBlock) => updateProject({ blocks: project.blocks.map((item) => item.id === block.id ? next : item) });
+    return <section className="block-card" key={block.id} onDragOver={(event) => event.preventDefault()} onDrop={(event) => {
+      event.preventDefault();
+      if (draggedBlock !== null && draggedBlock !== index) {
+        const blocks = [...project.blocks], [entry] = blocks.splice(draggedBlock, 1); blocks.splice(index, 0, entry); updateProject({ blocks });
+      }
+      setDraggedBlock(null);
+    }}>
+      <div className="block-heading"><button className="drag-handle" draggable aria-label={`Drag block ${index + 1}`} onDragStart={(event) => { setDraggedBlock(index); event.dataTransfer.setData('text/plain', block.id); }} onDragEnd={() => setDraggedBlock(null)}>⠿</button><strong>{index + 1}. {block.kind}</strong><div className="row-actions"><button aria-label={`Move block ${index + 1} up`} disabled={index === 0} onClick={() => updateProject({ blocks: move(project.blocks, index, -1) })}>↑</button><button aria-label={`Move block ${index + 1} down`} disabled={index === project.blocks.length - 1} onClick={() => updateProject({ blocks: move(project.blocks, index, 1) })}>↓</button><button aria-label={`Remove block ${index + 1}`} onClick={() => { if (confirm('Remove this block from the draft?')) updateProject({ blocks: project.blocks.filter((entry) => entry.id !== block.id) }); }}>×</button></div></div>
+      {block.kind === 'image' && <>{imageEditor(block.image, (image) => replace({ ...block, image }), 'Image file')}<Field label="Image layout"><select value={block.layout} onChange={(event) => replace({ ...block, layout: event.target.value as 'natural' | 'hero' | 'secondary' })}><option value="natural">Original proportions</option><option value="hero">Hero crop</option><option value="secondary">Wide crop</option></select></Field></>}
+      {block.kind === 'text' && <Field label="Text"><textarea rows={5} value={block.text} onChange={(event) => replace({ ...block, text: event.target.value })} /></Field>}
+      {block.kind === 'video' && <>{mediaPicker('video', block.src, (src) => replace({ ...block, src }), 'Video file')}<Field label="Video title"><input value={block.title} onChange={(event) => replace({ ...block, title: event.target.value })} /></Field></>}
+      {block.kind === 'embed' && <><Field label="YouTube or Vimeo URL" hint="Paste a video link, not iframe HTML."><input type="url" value={block.url} onChange={(event) => replace({ ...block, url: event.target.value })} /></Field>{block.url && !getEmbedUrl(block.url) && <p className="inline-error">Enter a valid YouTube or Vimeo video link.</p>}<Field label="Embed title"><input value={block.title} onChange={(event) => replace({ ...block, title: event.target.value })} /></Field></>}
+    </section>;
+  }
+  if (!content || !saved) return <main className="loading"><h1>Portfolio studio</h1><p role="status">{error || 'Opening your content…'}</p>{error && <button onClick={() => location.reload()}>Retry</button>}</main>;
+  const entries = content.projects.filter((entry) => entry.collection === collection);
+  return <div className="cms-shell">
+    <header className="cms-header"><div className="brand"><span className="brand-mark">N</span><div><strong>Portfolio studio</strong><small>LOCAL CONTENT EDITOR</small></div></div><div className="save-status" aria-live="polite"><span className={dirty ? 'status-dot dirty' : 'status-dot'} />{uploads ? 'Uploading…' : dirty ? 'Unsaved changes' : saved.savedAt ? 'Draft saved' : 'Published content loaded'}</div><div className="header-actions"><button disabled={busy || uploads > 0 || !dirty} onClick={() => void save()}>Save draft</button><button className="primary" disabled={busy || uploads > 0 || dirty} onClick={() => setConfirmPublish(true)}>Publish saved changes</button></div></header>
+    {(error || notice) && <div className={`notice ${error ? 'error' : ''}`} role={error ? 'alert' : 'status'}>{error || notice}<button aria-label="Dismiss message" onClick={() => { setError(''); setNotice(''); }}>×</button></div>}
+    {confirmPublish && <div className="publish-confirm" role="region" aria-label="Confirm publication"><div><strong>Publish this saved draft locally?</strong><p>This updates site text and all {content.projects.filter((entry) => entry.visible).length} included projects. Hidden projects and their unused uploads stay private. Your live website changes only after deployment.</p></div><button onClick={() => setConfirmPublish(false)}>Cancel</button><button className="primary" disabled={busy} onClick={() => void publish()}>Confirm publish</button></div>}
+    <div className="cms-workspace">
+      <aside className="cms-sidebar"><button className={`site-settings ${selection === 'site' ? 'selected' : ''}`} onClick={() => { setSelection('site'); setPreviewPath('/'); }}>Site content <span>↗</span></button><div className="sidebar-heading"><h2>Projects</h2><button className="add-project" aria-label="Add project" onClick={newProject}>+</button></div><div className="collection-tabs"><button aria-pressed={collection === 'work'} onClick={() => setCollection('work')}>Work <span>{content.projects.filter((entry) => entry.collection === 'work').length}</span></button><button aria-pressed={collection === 'play'} onClick={() => setCollection('play')}>Play <span>{content.projects.filter((entry) => entry.collection === 'play').length}</span></button></div><input className="project-search" aria-label="Search projects" placeholder="Find a project…" value={search} onChange={(event) => setSearch(event.target.value)} /><ol className="editor-projects">{entries.filter((entry) => entry.title.toLowerCase().includes(search.toLowerCase())).map((entry) => {
+        const index = entries.indexOf(entry);
+        function reorder(offset: number) { if (busy || uploads) return; const reordered = move(entries, index, offset); let cursor = 0; setContent((current) => current && { ...current, projects: current.projects.map((item) => item.collection === collection ? reordered[cursor++] : item) }); }
+        return <li key={entry.id} className={entry.id === selection ? 'selected' : ''}><button className="project-select" onClick={() => selectProject(entry)}><span className="project-number">{String(index + 1).padStart(2, '0')}</span><span><strong>{entry.title}</strong><small>{entry.visible ? entry.type || 'Untyped' : 'Hidden draft'}</small></span></button><div className="project-sort"><button aria-label={`Move ${entry.title} up`} disabled={index === 0 || !!search} onClick={() => reorder(-1)}>↑</button><button aria-label={`Move ${entry.title} down`} disabled={index === entries.length - 1 || !!search} onClick={() => reorder(1)}>↓</button></div></li>;
+      })}</ol><p className="sidebar-note">Your content lives on this computer.<br />Save first. Publish when ready.</p></aside>
+      <main className="editor-panel"><fieldset className="editor-fields" disabled={busy || uploads > 0}>
+        {project ? <><div className="section-intro"><span className="eyebrow">{project.collection} / PROJECT</span><h1>{project.title}</h1><p>Information on the left. Your story on the right.</p></div>
+          <section className="editor-section"><h2>Project information</h2><Field label="Project Name"><input value={project.title} onChange={(event) => updateProject({ title: event.target.value })} /></Field><div className="field-row"><Field label="Collection"><select value={project.collection} onChange={(event) => { const value = event.target.value as 'work' | 'play'; updateProject({ collection: value }); setCollection(value); setPreviewPath(getProjectPath({ ...project, collection: value })); }}><option value="work">Work</option><option value="play">Play</option></select></Field><Field label="Type"><select value={project.type} onChange={(event) => updateProject({ type: event.target.value as Project['type'] })}><option value="">No type</option>{projectTypes.map((type) => <option key={type}>{type}</option>)}</select></Field></div>
+          {project.collection === 'play' && <Field label="Play category"><select value={project.category} onChange={(event) => updateProject({ category: event.target.value as Project['category'] })}><option value="made">Things I made</option><option value="liked">Things I Like</option></select></Field>}
+          <Field label="Client"><input value={project.client} onChange={(event) => updateProject({ client: event.target.value })} /></Field><Field label="Team"><textarea rows={3} value={project.team} onChange={(event) => updateProject({ team: event.target.value })} /></Field><Field label="URL slug" hint="Changing this changes the project link."><input value={project.slug} onChange={(event) => { updateProject({ slug: event.target.value }); setPreviewPath(getProjectPath({ ...project, slug: event.target.value })); }} /></Field><label className="checkbox-field"><input type="checkbox" checked={project.visible} onChange={(event) => updateProject({ visible: event.target.checked })} />Include this project in the next publish</label><p className="field-note">Empty information fields collapse on the website.</p></section>
+          <section className="editor-section"><h2>Grid thumbnail</h2><p className="field-note">Separate from your project gallery.</p>{imageEditor(project.thumbnail, (thumbnail) => updateProject({ thumbnail }), 'Thumbnail file')}</section>
+          <section className="editor-section"><h2>Project content <span className="count">{project.blocks.length}</span></h2><p className="field-note">Drag the handles or use the arrows to reorder blocks.</p>{project.blocks.map(blockEditor)}<div className="add-blocks">{(['image', 'text', 'video', 'embed'] as const).map((kind) => <button key={kind} onClick={() => addBlock(kind)}>+ {kind}</button>)}</div></section>
+          <button className="danger delete-project" onClick={() => { if (confirm(`Delete “${project.title}” from the draft? The published version stays until you publish again.`)) { setContent({ ...content, projects: content.projects.filter((entry) => entry.id !== project.id) }); setSelection('site'); setPreviewPath('/'); } }}>Delete project</button>
+        </> : <><div className="section-intro"><span className="eyebrow">YOUR PORTFOLIO</span><h1>Site content</h1><p>The words and links that connect everything.</p></div><section className="editor-section"><h2>About you</h2><Field label="Name"><input value={content.site.name} onChange={(event) => updateSite({ name: event.target.value })} /></Field><Field label="Expanded header name"><input value={content.site.expandedName} onChange={(event) => updateSite({ expandedName: event.target.value })} /></Field><Field label="Biography"><textarea rows={6} value={content.site.bio} onChange={(event) => updateSite({ bio: event.target.value })} /></Field><Field label="Email"><input type="email" value={content.site.email} onChange={(event) => updateSite({ email: event.target.value })} /></Field><Field label="ASCII / extra text"><textarea rows={3} value={content.site.ascii} onChange={(event) => updateSite({ ascii: event.target.value })} /></Field></section>
+          <section className="editor-section"><h2>Social links</h2>{content.site.socials.map((social, index) => <div className="social-row" key={index}><Field label={`Link ${index + 1} label`}><input value={social.label} onChange={(event) => updateSite({ socials: content.site.socials.map((item, i) => i === index ? { ...item, label: event.target.value } : item) })} /></Field><Field label={`Link ${index + 1} URL`}><input type="url" placeholder="https://" value={social.url} onChange={(event) => updateSite({ socials: content.site.socials.map((item, i) => i === index ? { ...item, url: event.target.value } : item) })} /></Field><button aria-label={`Remove social link ${index + 1}`} onClick={() => updateSite({ socials: content.site.socials.filter((_, i) => i !== index) })}>×</button></div>)}<button onClick={() => updateSite({ socials: [...content.site.socials, { label: '', url: '' }] })}>+ Social link</button></section>
+          <section className="editor-section"><h2>Navigation & footer</h2>{([['workLabel', 'Work label'], ['playLabel', 'Play label'], ['portalLabel', 'Web Portal label'], ['portalUrl', 'Web Portal URL'], ['footerLeft', 'Footer left'], ['footerRight', 'Footer right']] as [keyof SiteContent, string][]).map(([key, label]) => <Field key={key} label={label}><input value={content.site[key] as string} onChange={(event) => updateSite({ [key]: event.target.value })} /></Field>)}</section></>}
+      </fieldset></main>
+      <aside className="preview-panel"><div className="preview-toolbar"><div><span className="eyebrow">LIVE PREVIEW</span><small>Includes unsaved edits</small></div><div className="preview-tools"><select aria-label="Preview page" value={previewPath} onChange={(event) => setPreviewPath(event.target.value)}><option value="/">Work grid</option><option value="/play">Play grid</option>{project && <option value={getProjectPath(project)}>This project</option>}</select><select aria-label="Preview width" value={previewWidth} onChange={(event) => setPreviewWidth(Number(event.target.value))}><option value={1440}>Desktop</option><option value={1024}>Tablet</option><option value={390}>Mobile</option></select><a href={`${previewPath}?cms-preview=1`} target="_blank" rel="noreferrer" title="Opens the last saved draft">Open saved draft ↗</a></div></div><Preview content={content} path={previewPath} width={previewWidth} /></aside>
+    </div>
+  </div>;
+}
+createRoot(document.getElementById('root')!).render(<StrictMode><Editor /></StrictMode>);

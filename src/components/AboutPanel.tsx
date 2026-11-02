@@ -1,20 +1,22 @@
-const categories = ['Branding', 'Editorial', 'Motion', 'Digital', 'Product'];
-
+import { useContent, portfolioHref } from '../data/ContentContext';
+import { projectTypes } from '../data/projects';
 export function AboutPanel({ isOpen }: { isOpen: boolean }) {
-  return (
-    <aside id="about-panel" className="about-panel" aria-label="About Nicole Sun" aria-hidden={!isOpen} inert={!isOpen}>
-      <div className="about-section about-bio">
-        <p>Class of 2027 GD BFA at the Rhode Island School of Design and designer at RISD Design Guild. Previously on projects with RELATED DEPARTMENT, NIKE, and UCCA.</p>
-        <p>Find me at <a href="mailto:nsun0511@gmail.com">nsun0511@gmail.com</a>, or on instagram, are.na, or LinkedIn.</p>
-      </div>
-      <section className="about-section about-filters" aria-labelledby="about-filter-heading">
-        <h2 id="about-filter-heading">FILTER</h2>
-        {/* Categories remain labels until project classification is supplied. */}
-        <ul>{categories.map((category) => <li key={category}>{category}</li>)}</ul>
-      </section>
-      <div className="about-section about-ascii">
-        <p>*fun ascii here*</p>
-      </div>
-    </aside>
-  );
+  const { site } = useContent();
+  const collectionPath = location.pathname.startsWith('/play') ? '/play' : '/';
+  const currentType = new URLSearchParams(location.search).get('type');
+  return <aside id="about-panel" className="about-panel" aria-label={`About ${site.name}`} aria-hidden={!isOpen} inert={!isOpen}>
+    <div className="about-section about-bio">
+      {site.bio && <p>{site.bio}</p>}
+      {(site.email || site.socials.length > 0) && <p>
+        {site.email && <>Find me at <a href={`mailto:${site.email}`}>{site.email}</a>{site.socials.length ? ', or on ' : '.'}</>}
+        {site.socials.map((social, index) => <span key={index}>{index > 0 ? ', ' : ''}{social.url ? <a href={social.url} target="_blank" rel="noreferrer">{social.label}</a> : social.label}</span>)}{site.socials.length > 0 && '.'}
+      </p>}
+    </div>
+    <section className="about-section about-filters" aria-labelledby="about-filter-heading">
+      <h2 id="about-filter-heading">FILTER</h2>
+      <ul>{projectTypes.map((type) => <li key={type}><a href={portfolioHref(`${collectionPath}${currentType === type ? '' : `?type=${encodeURIComponent(type)}`}`)} aria-current={currentType === type ? 'true' : undefined}>{type}</a></li>)}</ul>
+      {currentType && <a className="filter-clear" href={portfolioHref(collectionPath)}>Show all</a>}
+    </section>
+    {site.ascii && <div className="about-section about-ascii"><p>{site.ascii}</p></div>}
+  </aside>;
 }

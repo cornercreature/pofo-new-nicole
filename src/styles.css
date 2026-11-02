@@ -244,3 +244,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .site-content, .about-panel, .project-grid, .project-detail { transition: none; }
 }
+
+/* CMS-backed content keeps the two-column detail layout and collapses empty fields. */
+.project-heading { min-height: 0; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 0.0625rem dashed; }
+.project-credits { min-height: 0; white-space: pre-line; }
+.project-credits:not(:empty) { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 0.0625rem dashed; }
+.project-information { overflow-wrap: anywhere; }
+.project-description, .about-bio p, .about-ascii p { white-space: pre-wrap; }
+.project-natural:has(img) { aspect-ratio: auto; background: transparent; }
+.project-natural img { height: auto; object-fit: contain; }
+.project-video { display: block; width: 100%; }
+.project-embed { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.about-filters a[aria-current] { color: #000; text-decoration: underline; }
+.filter-clear { display: inline-block; margin-top: 1rem; font-size: .875rem; }
+.empty-projects { padding: 1rem var(--page-inset) 3rem; }

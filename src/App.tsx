@@ -3,74 +3,65 @@ import { ProjectImage } from './components/ProjectImage';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { PlayPage } from './components/PlayPage';
-import { getProjectPath, projects, playProjects, type Project } from './data/projects';
+import { getEmbedUrl, getProjectPath, type Project } from './data/projects';
+import { isDraftPreview, portfolioHref, useContent } from './data/ContentContext';
 import { useAboutPanel } from './hooks/useAboutPanel';
 
-function HomePage() {
-  return (
-    <>
-      <main id="main-content">
-        <h1 className="visually-hidden">Selected work by Nicole Sun</h1>
-        <ul className="project-grid" aria-label="Selected projects">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} priority={index < 3} />
-          ))}
-        </ul>
-      </main>
-      <SiteFooter />
-    </>
-  );
+function HomePage({ projects }: { projects: Project[] }) {
+  return <>
+    <main id="main-content">
+      <h1 className="visually-hidden">Selected work by {useContent().site.name}</h1>
+      <ul className="project-grid" aria-label="Selected projects">
+        {projects.map((project, index) => <ProjectCard key={project.id} project={project} priority={index < 3} />)}
+      </ul>
+      {!projects.length && <p className="empty-projects">No projects in this category yet.</p>}
+    </main>
+    <SiteFooter />
+  </>;
 }
 
 function ProjectPage({ project }: { project: Project }) {
-  return (
-    <main id="main-content" className="project-detail">
-      <aside className="project-information">
-        <div className="project-heading">
-          <h1>{project.title}</h1>
-          <p aria-hidden="true">-------------------------------------</p>
-        </div>
-        <div className="project-credits">
-          <p>AT RISD Design Guild</p>
-          <p>TEAM Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, &amp; Ryan Yan<br />@ RISD Design Guild</p>
-          <p>CLIENT Rhode Island School of Design<br /><span aria-hidden="true">------------------------------------</span></p>
-        </div>
-        <div className="project-role">
-          <p>*information about my role*</p>
-          <p aria-hidden="true">------------------------------------</p>
-        </div>
-        <div className="project-back">
-          <a href={project.collection === 'play' ? '/play' : '/'}>← back</a>
-          <p aria-hidden="true">------------------------------------</p>
-        </div>
-      </aside>
-      <div className="project-gallery">
-        <ProjectImage image={project.thumbnail} priority className="project-hero" />
-        <p className="project-description">The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?</p>
-        <ProjectImage image={null} className="project-secondary" />
+  return <main id="main-content" className="project-detail">
+    <aside className="project-information">
+      <div className="project-heading"><h1>{project.title}</h1></div>
+      <div className="project-credits">
+        {project.client && <p>CLIENT {project.client}</p>}
+        {project.team && <p>TEAM {project.team}</p>}
+        {project.type && <p>TYPE {project.type}</p>}
       </div>
-    </main>
-  );
+      <div className="project-back"><a href={portfolioHref(project.collection === 'play' ? '/play' : '/')}>← back</a></div>
+    </aside>
+    <div className="project-gallery">
+      {project.blocks.map((block, index) => {
+        switch (block.kind) {
+          case 'image': return <ProjectImage key={block.id} image={block.image} priority={index === 0} className={`project-${block.layout}`} />;
+          case 'text': return block.text ? <p key={block.id} className="project-description">{block.text}</p> : null;
+          case 'video': return block.src ? <video key={block.id} className="project-video" src={block.src} aria-label={block.title || project.title} controls playsInline preload="metadata" /> : null;
+          case 'embed': {
+            const src = getEmbedUrl(block.url);
+            return src ? <iframe key={block.id} className="project-embed" src={src} title={block.title || project.title} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : null;
+          }
+        }
+      })}
+    </div>
+  </main>;
 }
 
 export function App() {
   const about = useAboutPanel();
+  const content = useContent();
   const pathname = window.location.pathname.replace(/\/$/, '') || '/';
-  const project = [...projects, ...playProjects].find((entry) => pathname === getProjectPath(entry));
-  document.title = project ? `${project.title} — Nicole Sun` : `Nicole Sun — ${pathname === '/play' ? 'Play' : 'Work'}`;
-
-  return (
-    <div className="site-shell" data-about-open={about.isOpen}>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <SiteHeader about={about} />
-      <div className="site-content">
-        {pathname === '/' ? <HomePage /> : pathname === '/play' ? <PlayPage /> : project ? <ProjectPage project={project} /> : (
-          <main id="main-content" className="not-found">
-            <h1>Page not found</h1>
-            <a href="/">← Back to work</a>
-          </main>
-        )}
-      </div>
+  const project = content.projects.find((entry) => pathname === getProjectPath(entry));
+  const type = new URLSearchParams(location.search).get('type');
+  const entries = content.projects.filter((entry) => (isDraftPreview || entry.visible) && (!type || entry.type === type));
+  document.title = project ? `${project.title} — ${content.site.name}` : `${content.site.name} — ${pathname === '/play' ? content.site.playLabel : content.site.workLabel}`;
+  return <div className="site-shell" data-about-open={about.isOpen}>
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader about={about} />
+    <div className="site-content">
+      {pathname === '/' ? <HomePage projects={entries.filter((entry) => entry.collection === 'work')} /> : pathname === '/play' ? <PlayPage projects={entries.filter((entry) => entry.collection === 'play')} /> : project ? <ProjectPage project={project} /> : (
+        <main id="main-content" className="not-found"><h1>Page not found</h1><a href={portfolioHref('/')}>← Back to work</a></main>
+      )}
     </div>
-  );
+  </div>;
 }

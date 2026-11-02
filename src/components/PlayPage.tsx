@@ -1,9 +1,9 @@
-import { playCategories, playProjects, type PlayCategory } from '../data/projects';
+import { playCategories, type PlayCategory, type Project } from '../data/projects';
 import { PlayCategoryMarker } from './PlayCategoryMarker';
 import { ProjectCard } from './ProjectCard';
 import { SiteFooter } from './SiteFooter';
 
-export function PlayPage() {
+export function PlayPage({ projects }: { projects: Project[] }) {
   return (
     <>
       <main id="main-content" className="play-page">
@@ -17,10 +17,11 @@ export function PlayPage() {
           ))}
         </ul>
         <ul className="play-grid" aria-label="Play projects">
-          {playProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} priority={index < 5} />
           ))}
         </ul>
+        {!projects.length && <p className="empty-projects">No projects in this category yet.</p>}
       </main>
       <SiteFooter />
     </>

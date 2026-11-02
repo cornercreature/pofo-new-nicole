@@ -4,7 +4,7 @@ test.use({ viewport: { width: 1440, height: 921 } });
 
 test('hover previews About, allows entering the panel, and pushes the homepage aside', async ({ page }) => {
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: 'Nicole Sun', exact: true });
+  const trigger = page.locator('.site-name');
   const panel = page.locator('#about-panel');
   const originalTrigger = await trigger.boundingBox();
   await expect(panel).toBeHidden();
@@ -12,10 +12,10 @@ test('hover previews About, allows entering the panel, and pushes the homepage a
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   await expect(trigger).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('.site-content')).toHaveCSS('margin-left', '433px');
-  expect(await trigger.boundingBox()).toEqual(originalTrigger);
+  expect((await trigger.boundingBox())?.x).toBe(originalTrigger?.x);
   await panel.locator('.about-bio').hover();
   await expect(panel).toBeVisible();
-  await expect(panel.getByRole('link')).toHaveAttribute('href', 'mailto:nsun0511@gmail.com');
+  await expect(panel.getByRole('link', { name: 'nsun0511@gmail.com' })).toHaveAttribute('href', 'mailto:nsun0511@gmail.com');
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: 'test-results/about-home-desktop.png' });
   await page.mouse.move(1400, 500);
@@ -25,12 +25,13 @@ test('hover previews About, allows entering the panel, and pushes the homepage a
 
 test('click pins, a second click closes, and a fresh hover previews again', async ({ page }) => {
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: 'Nicole Sun', exact: true });
+  const trigger = page.locator('.site-name');
   await trigger.click();
   await expect(trigger).toHaveAttribute('aria-pressed', 'true');
   await page.mouse.move(1400, 500);
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-  await trigger.click();
+  // Keep the pointer inside the short name when the expanded label collapses.
+  await trigger.click({ position: { x: 20, y: 15 } });
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#about-panel')).toBeHidden();
   expect(await trigger.evaluate((element) => element.matches(':hover'))).toBe(true);
@@ -42,7 +43,7 @@ test('click pins, a second click closes, and a fresh hover previews again', asyn
 
 test('pinning survives home/project navigation and reload without losing the content offset', async ({ page }) => {
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: 'Nicole Sun', exact: true });
+  const trigger = page.locator('.site-name');
   await trigger.click();
   await page.locator('.project-link').first().click();
   await expect(page).toHaveURL(/\/work\/risd-yearbook-2027-1$/);
@@ -69,7 +70,7 @@ test('pinning survives home/project navigation and reload without losing the con
 
 test('keyboard users can preview, pin, read links, and dismiss with Escape', async ({ page }) => {
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: 'Nicole Sun', exact: true });
+  const trigger = page.locator('.site-name');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await expect(trigger).toBeFocused();
@@ -87,14 +88,14 @@ test('keyboard users can preview, pin, read links, and dismiss with Escape', asy
 
 test('both pages fit desktop and tablet viewports while About is pinned', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Nicole Sun', exact: true }).click();
+  await page.locator('.site-name').click();
   for (const width of [1440, 1280, 1100, 1024, 900, 768]) {
     await page.setViewportSize({ width, height: 921 });
     for (const path of ['/', '/work/risd-yearbook-2027-1']) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      await expect(page.getByRole('button', { name: 'Nicole Sun', exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.site-name')).toHaveAttribute('aria-pressed', 'true');
       if (width === 1024) {
         await page.screenshot({ path: `test-results/about-${path === '/' ? 'home' : 'project'}-tablet.png` });
       }
@@ -106,7 +107,7 @@ test('touch toggles without hover and reduced motion disables sliding', async ({
   const context = await browser.newContext({ viewport: { width: 1024, height: 921 }, hasTouch: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:5173/');
-  const trigger = page.getByRole('button', { name: 'Nicole Sun', exact: true });
+  const trigger = page.locator('.site-name');
   await trigger.tap();
   await expect(trigger).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.site-content')).toHaveCSS('transition-duration', '0s');

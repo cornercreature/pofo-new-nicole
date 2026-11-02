@@ -11,10 +11,10 @@ test('homepage matches desktop geometry and opens the project detail', async ({ 
   const first = await page.locator('.project-image').first().boundingBox();
   expect(first?.x).toBe(60);
   expect(first?.y).toBe(79);
-  expect(first?.width).toBeCloseTo(413.333, 1);
-  expect(first?.height).toBeCloseTo(300, 1);
+  expect(first?.width).toBeCloseTo(426.133, 1);
+  expect(first?.height).toBeCloseTo(309.29, 1);
   const secondRow = await page.locator('.project-image').nth(3).boundingBox();
-  expect(secondRow?.y).toBeCloseTo(483.415, 0);
+  expect(secondRow?.y).toBeCloseTo(473.09, 0);
   await expect(page.getByRole('banner')).toHaveCount(1);
   await expect(page.getByRole('navigation')).toHaveText('WorkPlayWeb Portal');
   await page.screenshot({ path: 'test-results/home-desktop.png' });

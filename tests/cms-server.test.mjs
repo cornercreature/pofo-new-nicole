@@ -1,0 +1,62 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, readFile, writeFile, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createStore, validateContent } from '../cms/store.mjs';
+const seed = JSON.parse(await readFile(new URL('../content/published.json', import.meta.url), 'utf8'));
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=', 'base64');
+async function fixture(t) {
+  const root = await mkdtemp(join(tmpdir(), 'portfolio-cms-'));
+  await mkdir(join(root, 'content'));
+  await writeFile(join(root, 'content/published.json'), JSON.stringify(seed));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  return { root, store: createStore(root), published: async () => JSON.parse(await readFile(join(root, 'content/published.json'), 'utf8')) };
+}
+test('draft save is durable, leaves publication unchanged, and rejects stale editors', async (t) => {
+  const { root, store, published } = await fixture(t);
+  const initial = await store.read();
+  initial.content.projects[0].title = 'PRIVATE DRAFT TITLE';
+  const next = await store.save(initial.content, initial.revision);
+  assert.equal((await createStore(root).read()).content.projects[0].title, 'PRIVATE DRAFT TITLE');
+  assert.notEqual((await published()).projects[0].title, 'PRIVATE DRAFT TITLE');
+  await assert.rejects(store.save(initial.content, initial.revision), /another editor/);
+  await assert.rejects(store.publish(initial.revision), /another editor/);
+  await store.publish(next.revision);
+  assert.equal((await published()).projects[0].title, 'PRIVATE DRAFT TITLE');
+});
+test('publishing copies only included media and removes unpublished media from public output', async (t) => {
+  const { root, store, published } = await fixture(t);
+  const publicUpload = await store.upload(png, 'published.png');
+  const hiddenUpload = await store.upload(png, 'PRIVATE-DRAFT-IMAGE.png');
+  const state = await store.read();
+  state.content.projects[0].thumbnail = { src: publicUpload.src, alt: 'Public' };
+  state.content.projects[1].visible = false;
+  state.content.projects[1].title = 'PRIVATE HIDDEN PROJECT';
+  state.content.projects[1].thumbnail = { src: hiddenUpload.src, alt: 'Private' };
+  const saved = await store.save(state.content, state.revision);
+  await store.publish(saved.revision);
+  const publicMedia = await readdir(join(root, 'public/media'));
+  assert.deepEqual(publicMedia, [publicUpload.src.slice(7)]);
+  assert.equal((await published()).projects.some((item) => item.title === 'PRIVATE HIDDEN PROJECT'), false);
+  saved.content.projects[0].thumbnail = null;
+  const removed = await store.save(saved.content, saved.revision);
+  await store.publish(removed.revision);
+  assert.deepEqual(await readdir(join(root, 'public/media')), []);
+  assert.equal((await store.media()).length, 2);
+  assert.ok((await readdir(join(root, '.cms/backups'))).length >= 2);
+});
+test('validation rejects unsafe URLs, duplicate routes, missing files, and disguised uploads', async (t) => {
+  const { store } = await fixture(t);
+  const state = await store.read();
+  const content = structuredClone(state.content);
+  content.site.portalUrl = 'javascript:alert(1)';
+  assert.throws(() => validateContent(content), /http/);
+  content.site.portalUrl = '';
+  content.projects[1].slug = content.projects[0].slug;
+  assert.throws(() => validateContent(content), /Duplicate/);
+  await assert.rejects(store.upload(Buffer.from('<script>alert(1)</script>'), 'fake.png'), /Upload a/);
+  state.content.projects[0].thumbnail = { src: '/media/12345678-1234-1234-1234-123456789012-missing.png', alt: '' };
+  await assert.rejects(store.save(state.content, state.revision), /Missing upload/);
+  assert.equal((await store.read()).revision, state.revision);
+});

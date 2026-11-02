@@ -1,48 +1,78 @@
-# Nicole Sun — Portfolio
+# Nicole Sun — Portfolio & local CMS
 
-React + TypeScript + Vite, with plain CSS. The repository was empty when implementation began.
+React + TypeScript + Vite, with a local Node.js content editor. The public portfolio is a static build; the CMS does not need to run on the public host.
 
-## Run
+## Open the CMS
 
 ```sh
 npm install
-npm run dev
+npm run cms
 ```
 
-Open http://127.0.0.1:5173. The editor also has a **Portfolio: dev** task.
+The editor opens at **http://127.0.0.1:5180/cms/**. Keep the terminal running while you edit. You can also run the **Portfolio: CMS** editor task and open that address yourself. To start without automatically opening a browser:
+
+```sh
+npm run cms -- --no-open
+```
+
+The CMS serves its own portfolio preview, so you do not need a separate `npm run dev` process. It listens only on your computer. If port 5180 is occupied, set `CMS_PORT` to a different unused port before starting.
+
+## Editing and publishing
+
+1. Choose **Work** or **Play**, then select a project or press **+** to create one. Arrow buttons change the grid order.
+2. Edit **Project Name, Client, Team, Type**, thumbnail, and content blocks. Empty optional information fields collapse. Type controls the About filters and the subtitle on Work cards. Play also has a **Things I made / Things I Like** category.
+3. Add image, text, video, or YouTube/Vimeo blocks. Drag their handles or use arrows to reorder them. They remain in the right-hand gallery beside the project information. The thumbnail is independent of the gallery.
+4. Preview unsaved edits beside the editor. Desktop/tablet/mobile previews are scaled views of the actual website. **Open saved draft** opens a separate tab showing the last saved version.
+5. Choose **Save draft**. Nothing public changes. Unsaved changes trigger a warning if you leave the editor.
+6. Check **Include this project in the next publish** for entries you want on the site. New projects start hidden.
+7. Choose **Publish saved changes**, review the confirmation, then confirm. Publishing applies all saved site edits and included projects together. Hidden projects stay private. Deleting a project takes effect publicly on the next publish.
+8. Build and deploy separately to update the live website:
 
 ```sh
 npm run build
-npm exec playwright install chromium
-npm test
+npm run preview
 ```
 
-The browser checks cover the 1440px layout geometry, shared navigation, project links, responsive overflow at 768–1920px, and About interactions (hover, pinning across pages, keyboard dismissal, touch, and reduced motion). Screenshots are generated in the ignored `test-results/` directory.
+Deploy the resulting `dist/` folder. Configure the host to serve `index.html` for both `/work/*` and `/play/*`, including `/play`, so directly opened project links work. Publishing in the CMS does **not** deploy the website.
 
-## Design and content
+**Site content** edits the name, expanded header name, biography, email, social links, extra/ASCII text, navigation labels, Web Portal link, and footer labels. Empty social URLs remain text labels. Footer actions remain placeholders.
 
-- [Homepage reference](https://www.figma.com/design/K62Ikcu7l63D1X9tbLjT4B/Untitled?node-id=37-56)
-- [Project reference](https://www.figma.com/design/K62Ikcu7l63D1X9tbLjT4B/Untitled?node-id=40-768)
-- [Project content](./src/data/projects.ts) supplies nine placeholder entries matching Figma. Change `thumbnail` from `null` to `{ src, alt }` to render an image. Optional `srcSet` and `objectPosition` support responsive images and crop control. The CMS itself is deferred.
-- [Shared components](./src/components/) include the header, footer, project cards, and image slot.
-- [Styles](./src/styles.css) contain the design tokens and layout. The empty fourth homepage grid row is preserved as space before the footer.
+## Media and local storage
 
-Every page uses the project-style header, rendered once in the shared app layout. All text uses ABC Areal Semi Mono Regular, self-hosted from [the Regular webfont](./public/fonts/ABCArealSemiMono-Regular.woff2) and registered once with `@font-face` in the shared stylesheet.
+- Upload PNG, JPEG, GIF, WebP, AVIF, MP4, or WebM files, up to 100 MB each. A file selector lets you reuse previous uploads.
+- Image blocks can keep original proportions or use the existing hero/wide crop. Alternative text and crop focus are editable.
+- External embeds accept specific YouTube or Vimeo video links, not arbitrary HTML. They require an internet connection and permission from the provider to embed the video.
+- Drafts, original uploads, and automatic pre-save/pre-publish backups are stored under `.cms/`. **Back up that folder** if you want to keep unpublished work; it is intentionally ignored by Git and excluded from production builds.
+- [content/published.json](./content/published.json) holds the published snapshot. Publishing copies only referenced media for included projects into `public/media/`. Removed media stays in the local upload library but is removed from the public media folder.
+- Commit published content and public media along with your site changes. Large video collections may eventually need separate media hosting.
+- The CMS rejects stale saves from a second tab; reload that editor to get the latest draft. Copy any edits you want to retain before reloading.
 
-## About panel
+## Code structure
 
-Hover over **Nicole Sun** to preview About; the panel stays open while the pointer is over the name or panel. Click the name to pin it. Click again or press Escape to close it. A second click keeps the panel closed until a fresh hover; keyboard focus and Enter/Space also work. **Work** remains the homepage link.
+- [cms/main.tsx](./cms/main.tsx): editor UI and side-by-side preview.
+- [cms/server.mjs](./cms/server.mjs): local HTTP API, upload serving, and Vite preview integration.
+- [cms/store.mjs](./cms/store.mjs): validation, atomic saves, revision checks, backups, and publishing.
+- [src/data/projects.ts](./src/data/projects.ts): shared content types, categories, project paths, and embed URL handling.
+- [src/data/ContentContext.tsx](./src/data/ContentContext.tsx): published content and development-only draft previews.
+- [src/App.tsx](./src/App.tsx): page selection and project detail layout.
+- [src/components/](./src/components/): shared header, About panel, footer, cards, image slots, and Play grid.
+- [src/styles.css](./src/styles.css): portfolio layout and typography. [cms/styles.css](./cms/styles.css) styles only the editor.
 
-[AboutPanel](./src/components/AboutPanel.tsx) owns the biography and placeholder categories. [useAboutPanel](./src/hooks/useAboutPanel.ts) owns interaction state and saves only the pinned state in session storage, preserving it through navigation and reload in the same tab. [App](./src/App.tsx) applies the shared content offset, while the stylesheet adapts the homepage grid and project layout. The fixed panel layers above navigation, with the stationary name button above the panel.
+The initial published snapshot retains the existing nine Work and 25 Play placeholders. They are classified as Publication to match their yearbook content. Replace them through the editor.
 
-Desktop/tablet content slides aside over 200ms; reduced-motion preferences disable the animation. At narrow tablet widths the gallery uses fewer columns and project credits stack above images. The provisional small-screen fallback uses a full-width overlay; mobile art direction remains deferred.
+## Development and checks
 
-The biography and email follow Figma. Social profile names, filters, and the ASCII area remain placeholders until URLs, categories, and artwork are provided.
+```sh
+npm run dev        # portfolio only: http://127.0.0.1:5173
+npm run build      # type-check editor + portfolio; build portfolio only
+npm test           # portfolio browser regression checks
+npm run test:cms   # storage/API and editor browser checks using temporary content
+```
 
-## Decisions awaiting design input
+If Chromium is not installed for Playwright, run `npm exec playwright install chromium`. Tests use disposable content directories and do not edit your drafts or published projects. Screenshots go into the ignored `test-results/` directory.
 
-- Provisional tablet layout: two columns below 1100px, proportional images, 40px side margins. A minimal single column below 700px prevents overflow; mobile art direction is deferred.
-- Play, Web Portal, Metadata, and Background Color Slider remain text labels until their destinations and behavior are specified.
-- Project cards open the supplied detail layout. The repeated yearbook content, mixed 2025/2027 dates, and role placeholder are preserved from the reference.
+## About behavior
 
-For deployment, configure the host to serve `index.html` for `/work/*` so directly opened project URLs work.
+Hover over the name to preview About. Hovering the panel keeps it open. Click the name to pin it; click again or press Escape to close it. A second click suppresses reopening until the pointer leaves and re-enters. Pinning persists across page navigation in the same tab.
+
+Type filters apply to the current collection; from a detail page they return to that collection filtered by Type. Click the selected type again, or **Show all**, to clear it. Desktop/tablet content slides aside, with reduced-motion support. Mobile art direction is still provisional.

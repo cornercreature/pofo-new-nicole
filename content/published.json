@@ -1,0 +1,1086 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Nicole Sun",
+    "expandedName": "Nicole Sun is a designer/digital maker",
+    "bio": "Class of 2027 GD BFA at the Rhode Island School of Design and designer at RISD Design Guild. Previously on projects with RELATED DEPARTMENT, NIKE, and UCCA.",
+    "email": "nsun0511@gmail.com",
+    "socials": [
+      {
+        "label": "instagram",
+        "url": ""
+      },
+      {
+        "label": "are.na",
+        "url": ""
+      },
+      {
+        "label": "LinkedIn",
+        "url": ""
+      }
+    ],
+    "ascii": "*fun ascii here*",
+    "workLabel": "Work",
+    "playLabel": "Play",
+    "portalLabel": "Web Portal",
+    "portalUrl": "",
+    "footerLeft": "Metadata",
+    "footerRight": "Background Color Slider"
+  },
+  "projects": [
+    {
+      "id": "project-1",
+      "slug": "risd-yearbook-2027-1",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "project-2",
+      "slug": "risd-yearbook-2027-2",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "project-3",
+      "slug": "risd-yearbook-2027-3",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "project-4",
+      "slug": "risd-yearbook-2027-4",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "project-5",
+      "slug": "risd-yearbook-2027-5",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "project-6",
+      "slug": "risd-yearbook-2027-6",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "project-7",
+      "slug": "risd-yearbook-2027-7",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "project-8",
+      "slug": "risd-yearbook-2027-8",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "project-9",
+      "slug": "risd-yearbook-2027-9",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "work",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-1",
+      "slug": "play-1",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-2",
+      "slug": "play-2",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-3",
+      "slug": "play-3",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-4",
+      "slug": "play-4",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-5",
+      "slug": "play-5",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-6",
+      "slug": "play-6",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-7",
+      "slug": "play-7",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-8",
+      "slug": "play-8",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-9",
+      "slug": "play-9",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-10",
+      "slug": "play-10",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-11",
+      "slug": "play-11",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-12",
+      "slug": "play-12",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-13",
+      "slug": "play-13",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-14",
+      "slug": "play-14",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-15",
+      "slug": "play-15",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-16",
+      "slug": "play-16",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-17",
+      "slug": "play-17",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-18",
+      "slug": "play-18",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-19",
+      "slug": "play-19",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-20",
+      "slug": "play-20",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-21",
+      "slug": "play-21",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-22",
+      "slug": "play-22",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-23",
+      "slug": "play-23",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-24",
+      "slug": "play-24",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "play-25",
+      "slug": "play-25",
+      "title": "RISD YEARBOOK 2027",
+      "collection": "play",
+      "category": "made",
+      "type": "Publication",
+      "client": "Rhode Island School of Design",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "visible": true,
+      "thumbnail": null,
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
+        }
+      ]
+    }
+  ]
+}
