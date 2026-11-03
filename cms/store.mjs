@@ -85,6 +85,7 @@ export function validateContent(value) {
     const path = `${project.collection}/${project.slug}`;
     assert(!paths.has(path), `Duplicate project URL: ${path}`); paths.add(path);
     project.thumbnail = image(entry.thumbnail, true);
+    project.hoverImage = entry.collection === 'work' ? image(entry.hoverImage ?? null, true) : null;
     assert(Array.isArray(entry.blocks) && entry.blocks.length <= 200, 'Maximum 200 blocks per project.');
     project.blocks = entry.blocks.map(block);
     assert(new Set(project.blocks.map((item) => item.id)).size === project.blocks.length, 'Block IDs must be unique within a project.');
@@ -97,6 +98,7 @@ export function referencedMedia(content) {
   const paths = new Set();
   for (const project of content.projects) {
     if (project.thumbnail) paths.add(project.thumbnail.src);
+    if (project.collection === 'work' && project.hoverImage) paths.add(project.hoverImage.src);
     for (const block of project.blocks) {
       if (block.kind === 'image' && block.image) paths.add(block.image.src);
       if (block.kind === 'video' && block.src) paths.add(block.src);

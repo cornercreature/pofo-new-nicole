@@ -18,7 +18,7 @@ export interface Project {
   id: string; slug: string; title: string; collection: 'work' | 'play'; category: PlayCategory;
   // Single strings remain supported for existing published content and local drafts.
   type: ProjectType[] | ProjectType | ''; year?: string; client: string; team: string; description?: string; visible: boolean;
-  thumbnail: ProjectMediaData | null; blocks: ContentBlock[];
+  thumbnail: ProjectMediaData | null; hoverImage?: ProjectMediaData | null; blocks: ContentBlock[];
 }
 export interface SiteContent {
   name: string; expandedName: string; bio: string; email: string;

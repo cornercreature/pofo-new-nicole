@@ -1,5 +1,6 @@
 import { ProjectCard } from './components/ProjectCard';
 import { ProjectImage } from './components/ProjectImage';
+import { AutoplayVideo } from './components/AutoplayVideo';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { PlayPage } from './components/PlayPage';
@@ -38,7 +39,7 @@ function ProjectPage({ project }: { project: Project }) {
         switch (block.kind) {
           case 'image': return <ProjectImage key={block.id} image={block.image} priority={index === 0} className={`project-${block.layout}`} aspectRatio={block.layout === 'custom' ? block.cropAspectRatio : undefined} />;
           case 'text': return block.text ? <p key={block.id} className="project-description">{block.text}</p> : null;
-          case 'video': return block.src ? <video key={block.id} className="project-video" src={block.src} aria-label={block.title || project.title} controls playsInline preload="metadata" /> : null;
+          case 'video': return block.src ? <AutoplayVideo key={block.id} className="project-video" src={block.src} aria-label={block.title || project.title} controls preload="metadata" /> : null;
           case 'embed': {
             const src = getEmbedUrl(block.url);
             return src ? <iframe key={block.id} className="project-embed" src={src} title={block.title || project.title} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : null;

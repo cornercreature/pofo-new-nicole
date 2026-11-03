@@ -103,11 +103,11 @@ function Editor() {
     } catch (error) { setError((error as Error).message); }
     finally { setUploads((count) => count - 1); }
   }
-  function mediaPicker(kind: 'image' | 'video' | 'media', src: string, onChange: (src: string) => void, label: string, showPreview = true) {
+  function mediaPicker(kind: 'image' | 'video' | 'media', src: string, onChange: (src: string) => void, label: string, showPreview = true, uploadLabel = `Upload ${kind}`) {
     return <div className="media-picker">
       <Field label={label}><select value={src} onChange={(event) => onChange(event.target.value)}><option value="">No file selected</option>{media.filter((item) => kind === 'media' || item.kind === kind).map((item) => <option key={item.src} value={item.src}>{item.name}</option>)}</select></Field>
-      <Field label={`Upload ${kind}`} hint="Stored locally. Up to 100 MB per file."><input type="file" disabled={busy || uploads > 0} accept={kind === 'media' ? '.png,.jpg,.jpeg,.gif,.webp,.avif,.mp4,.webm' : kind === 'image' ? '.png,.jpg,.jpeg,.gif,.webp,.avif' : '.mp4,.webm'} onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload(file, (item) => onChange(item.src)); event.target.value = ''; }} /></Field>
-      {src && showPreview && (kind === 'image' ? <img className="media-thumb" src={src} alt="Selected upload" /> : <video className="media-thumb" src={src} controls preload="metadata" />)}
+      <Field label={uploadLabel} hint="Stored locally. Up to 100 MB per file."><input type="file" disabled={busy || uploads > 0} accept={kind === 'media' ? '.png,.jpg,.jpeg,.gif,.webp,.avif,.mp4,.webm' : kind === 'image' ? '.png,.jpg,.jpeg,.gif,.webp,.avif' : '.mp4,.webm'} onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload(file, (item) => onChange(item.src)); event.target.value = ''; }} /></Field>
+      {src && showPreview && (kind === 'image' ? <img className="media-thumb" src={src} alt="Selected upload" /> : <video className="media-thumb" src={src} controls autoPlay muted loop playsInline preload="metadata" />)}
     </div>;
   }
   function imageEditor(value: ProjectImageData | null, onChange: (image: ProjectImageData | null) => void, label: string, aspectRatio?: number, onAspectRatioChange?: (ratio: number) => void) {
@@ -119,17 +119,18 @@ function Editor() {
       </>}
     </>;
   }
-  function thumbnailEditor() {
+  function cardMediaEditor(field: 'thumbnail' | 'hoverImage') {
     if (!project) return null;
-    const value = project.thumbnail;
+    const value = project[field];
+    const label = field === 'thumbnail' ? 'Thumbnail file' : 'Hover media file';
     return <>
-      {mediaPicker('media', value?.src || '', (src) => updateProject({ thumbnail: src ? {
+      {mediaPicker('media', value?.src || '', (src) => updateProject({ [field]: src ? {
         src, alt: value?.alt || '', objectPosition: value?.objectPosition || '50% 50%',
         ...( /\.(mp4|webm)$/i.test(src) ? { kind: 'video' as const } : {}),
-      } : null }), 'Thumbnail file', false)}
+      } : null }), label, false, field === 'hoverImage' ? 'Upload hover media' : 'Upload media')}
       {value && <>
-        <CropFocus image={value} aspectRatio={project.collection === 'play' ? 233 / 186 : 62 / 45} label="Thumbnail file" onChange={(thumbnail: ProjectMediaData) => updateProject({ thumbnail })} />
-        <Field label={isVideoMedia(value) ? 'Video description' : 'Image description'} hint="Describe the preview for screen readers."><input value={value.alt} onChange={(event) => updateProject({ thumbnail: { ...value, alt: event.target.value } })} /></Field>
+        <CropFocus image={value} aspectRatio={project.collection === 'play' ? 233 / 186 : 62 / 45} label={label} onChange={(media: ProjectMediaData) => updateProject({ [field]: media })} />
+        <Field label={isVideoMedia(value) ? 'Video description' : 'Image description'} hint="Describe the preview for screen readers."><input value={value.alt} onChange={(event) => updateProject({ [field]: { ...value, alt: event.target.value } })} /></Field>
       </>}
     </>;
   }
@@ -174,7 +175,8 @@ function Editor() {
           <fieldset className="type-options"><legend>Type</legend><p className="field-note">Select all that apply. Leave unchecked for no type.</p><div className="type-choices">{projectTypes.map((type) => <label key={type} className="checkbox-field"><input type="checkbox" checked={getProjectTypes(project).includes(type)} onChange={(event) => updateProject({ type: event.target.checked ? [...getProjectTypes(project), type] : getProjectTypes(project).filter((selected) => selected !== type) })} />{type}</label>)}</div></fieldset>
           {project.collection === 'play' && <Field label="Play category"><select value={project.category} onChange={(event) => updateProject({ category: event.target.value as Project['category'] })}><option value="made">Things I made</option><option value="liked">Things I Like</option></select></Field>}
           <Field label="Client"><input value={project.client} onChange={(event) => updateProject({ client: event.target.value })} /></Field><Field label="Team"><textarea rows={3} value={project.team} onChange={(event) => updateProject({ team: event.target.value })} /></Field><Field label="Project description" hint="Appears below the project type, above the back button."><textarea rows={6} value={project.description ?? ''} onChange={(event) => updateProject({ description: event.target.value })} /></Field><Field label="URL slug" hint="Changing this changes the project link."><input value={project.slug} onChange={(event) => { updateProject({ slug: event.target.value }); setPreviewPath(getProjectPath({ ...project, slug: event.target.value })); }} /></Field><label className="checkbox-field"><input type="checkbox" checked={project.visible} onChange={(event) => updateProject({ visible: event.target.checked })} />Include this project in the next publish</label><p className="field-note">Empty information fields collapse on the website.</p></section>
-          <section className="editor-section"><h2>Grid thumbnail</h2><p className="field-note">Image or MP4/WebM video. Videos loop silently on project cards. Separate from your project gallery.</p>{thumbnailEditor()}</section>
+          <section className="editor-section"><h2>Grid thumbnail</h2><p className="field-note">Image or MP4/WebM video. Videos loop silently on project cards. Separate from your project gallery.</p>{cardMediaEditor('thumbnail')}</section>
+          {project.collection === 'work' && <section className="editor-section"><h2>Hover media</h2><p className="field-note">Optional image or MP4/WebM video. Replaces the thumbnail on hover or keyboard focus; videos play silently and loop. Touch screens keep the primary thumbnail. Choose “No file selected” to remove it.</p>{cardMediaEditor('hoverImage')}</section>}
           <section className="editor-section"><h2>Project content <span className="count">{project.blocks.length}</span></h2><p className="field-note">Drag the handles or use the arrows to reorder blocks.</p>{project.blocks.map(blockEditor)}<div className="add-blocks">{(['image', 'text', 'video', 'embed'] as const).map((kind) => <button key={kind} onClick={() => addBlock(kind)}>+ {kind}</button>)}</div></section>
           <button className="danger delete-project" onClick={() => { if (confirm(`Delete “${project.title}” from the draft? The published version stays until you publish again.`)) { setContent({ ...content, projects: content.projects.filter((entry) => entry.id !== project.id) }); setSelection('site'); setPreviewPath('/'); } }}>Delete project</button>
         </> : <><div className="section-intro"><span className="eyebrow">YOUR PORTFOLIO</span><h1>Site content</h1><p>The words and links that connect everything.</p></div><section className="editor-section"><h2>About you</h2><Field label="Name"><input value={content.site.name} onChange={(event) => updateSite({ name: event.target.value })} /></Field><Field label="Expanded header name"><input value={content.site.expandedName} onChange={(event) => updateSite({ expandedName: event.target.value })} /></Field><Field label="Biography"><textarea rows={6} value={content.site.bio} onChange={(event) => updateSite({ bio: event.target.value })} /></Field><Field label="Email"><input type="email" value={content.site.email} onChange={(event) => updateSite({ email: event.target.value })} /></Field></section>

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
+import { AutoplayVideo } from './AutoplayVideo';
 import { isVideoMedia, type ProjectMediaData } from '../data/projects';
 
 interface ProjectImageProps {
@@ -6,33 +7,17 @@ interface ProjectImageProps {
   priority?: boolean;
   className?: string;
   aspectRatio?: number;
+  hoverImage?: ProjectMediaData | null;
+  hoverActive?: boolean;
 }
 
-export function ProjectImage({ image, priority = false, className = '', aspectRatio }: ProjectImageProps) {
-  const clip = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const video = clip.current;
-    if (!video) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false;
-    const update = () => {
-      if (visible && !document.hidden && !motion.matches) void video.play().catch(() => {});
-      else video.pause();
-    };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
-    observer.observe(video);
-    motion.addEventListener('change', update);
-    document.addEventListener('visibilitychange', update);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener('change', update);
-      document.removeEventListener('visibilitychange', update);
-      video.pause();
-    };
-  }, [image?.src]);
+export function ProjectImage({ image, priority = false, className = '', aspectRatio, hoverImage, hoverActive = false }: ProjectImageProps) {
+  const [loadedHoverSrc, setLoadedHoverSrc] = useState<string | null>(null);
+  const hoverReady = !!hoverImage && loadedHoverSrc === hoverImage.src;
+  const hoverClass = `project-hover-image${hoverReady ? ' is-ready' : ''}`;
   return (
     <div className={`project-image ${className}`} style={aspectRatio ? { aspectRatio } : undefined}>
-      {image && (isVideoMedia(image) ? <video ref={clip} src={image.src} aria-label={image.alt || 'Project video preview'} muted loop playsInline preload="metadata" style={{ objectPosition: image.objectPosition }} /> : (
+      {image && (isVideoMedia(image) ? <AutoplayVideo active={!hoverActive || !hoverReady} src={image.src} aria-label={image.alt || 'Project video preview'} muted loop playsInline preload="metadata" style={{ objectPosition: image.objectPosition }} /> : (
         <img
           src={image.src}
           srcSet={image.srcSet}
@@ -43,6 +28,24 @@ export function ProjectImage({ image, priority = false, className = '', aspectRa
           style={{ objectPosition: image.objectPosition }}
         />
       ))}
+      {hoverImage && (isVideoMedia(hoverImage) ? <AutoplayVideo
+        active={hoverActive}
+        className={hoverClass}
+        src={hoverImage.src} aria-hidden="true" preload="metadata"
+        style={{ objectPosition: hoverImage.objectPosition }}
+        onLoadedData={() => setLoadedHoverSrc(hoverImage.src)}
+        onError={() => setLoadedHoverSrc(null)}
+      /> : <img
+        className={hoverClass}
+        src={hoverImage.src}
+        srcSet={hoverImage.srcSet}
+        sizes="(max-width: 43.6875rem) calc(100vw - 2.5rem), (max-width: 68.6875rem) calc((100vw - 7.5rem) / 2), calc((100vw - 12.5rem) / 3)"
+        alt="" aria-hidden="true"
+        loading={priority ? 'eager' : 'lazy'} decoding="async"
+        style={{ objectPosition: hoverImage.objectPosition }}
+        onLoad={() => setLoadedHoverSrc(hoverImage.src)}
+        onError={() => setLoadedHoverSrc(null)}
+      />)}
     </div>
   );
 }

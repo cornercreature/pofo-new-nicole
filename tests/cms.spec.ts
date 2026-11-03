@@ -191,7 +191,7 @@ test('crop focus and height drag, preserve width, support keyboard adjustment an
   await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
 });
 
-test('video thumbnails upload, crop, play in both grids and persist through publication', async ({ page, request }) => {
+test('videos autoplay in cards and galleries, support hover video, and persist through publication', async ({ page, request, browser }) => {
   await page.goto('/cms/');
   const bytes = await page.evaluate(async () => {
     const canvas = document.createElement('canvas');
@@ -236,7 +236,7 @@ test('video thumbnails upload, crop, play in both grids and persist through publ
   await page.getByLabel('Preview page', { exact: true }).selectOption('/');
   const preview = page.frameLocator('iframe[title="Live portfolio preview"]');
   const card = preview.locator('.project-card').filter({ has: preview.getByRole('heading', { name: 'Motion preview study', exact: true }) });
-  const clip = card.locator('video');
+  const clip = card.locator('video:not(.project-hover-image)');
   await clip.scrollIntoViewIfNeeded();
   await expect(clip).toHaveAttribute('aria-label', 'Animated color study');
   await expect(clip).toHaveCSS('object-position', '40% 50%');
@@ -245,6 +245,46 @@ test('video thumbnails upload, crop, play in both grids and persist through publ
   await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
+  const hoverSection = page.locator('.editor-section').filter({ has: page.getByRole('heading', { name: 'Hover media', exact: true }) });
+  await hoverSection.getByLabel('Hover media file', { exact: true }).selectOption({ label: 'motion-preview.webm' });
+  const hoverClip = card.locator('video.project-hover-image');
+  await page.mouse.move(0, 0);
+  await expect.poll(() => hoverClip.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  await card.locator('.project-link').hover();
+  await expect(hoverClip).toHaveCSS('opacity', '1');
+  await expect.poll(() => hoverClip.evaluate((video: HTMLVideoElement) => video.muted && video.loop && !video.paused)).toBe(true);
+  await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  await page.mouse.move(0, 0);
+  await expect.poll(() => hoverClip.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
+  await page.keyboard.press('Tab');
+  await card.locator('.project-link').focus();
+  await expect(hoverClip).toHaveCSS('opacity', '1');
+  await expect.poll(() => hoverClip.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
+
+  await page.getByRole('button', { name: '+ video', exact: true }).click();
+  const videoBlock = page.locator('.block-card').last();
+  await videoBlock.getByLabel('Video file', { exact: true }).selectOption({ label: 'motion-preview.webm' });
+  await videoBlock.getByLabel('Video title', { exact: true }).fill('Autoplay gallery study');
+  await page.getByLabel('Preview page', { exact: true }).selectOption('/work/motion-preview-study');
+  const galleryClip = preview.locator('.project-gallery video');
+  await galleryClip.scrollIntoViewIfNeeded();
+  await expect.poll(() => galleryClip.evaluate((video: HTMLVideoElement) => video.readyState >= 2 && video.muted && video.loop && video.controls && !video.paused)).toBe(true);
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+  const workState = await (await request.get('/api/content')).json();
+  expect(workState.content.projects.find((project: Project) => project.slug === 'motion-preview-study').hoverImage.kind).toBe('video');
+  const touch = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  try {
+    const visitor = await touch.newPage();
+    await visitor.goto('http://127.0.0.1:5175/?cms-preview=1');
+    const link = visitor.getByRole('link', { name: /Motion preview study/ });
+    await link.scrollIntoViewIfNeeded();
+    await expect(link.locator('video.project-hover-image')).toHaveCSS('opacity', '0');
+    await expect.poll(() => link.locator('video.project-hover-image').evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+    await link.tap();
+    await expect(visitor).toHaveURL('http://127.0.0.1:5175/work/motion-preview-study?cms-preview=1');
+  } finally { await touch.close(); }
   await page.getByLabel('Collection', { exact: true }).selectOption('play');
   await page.getByLabel('Preview page', { exact: true }).selectOption('/play');
   await expect(preview.locator('.play-grid video')).toHaveCount(1);
@@ -266,4 +306,67 @@ test('video thumbnails upload, crop, play in both grids and persist through publ
   await expect(page.getByRole('link', { name: /Motion preview study/ }).locator('video')).toHaveCount(1);
   await page.getByRole('link', { name: /Motion preview study/ }).click();
   await expect(page).toHaveURL('/play/motion-preview-study?cms-preview=1');
+});
+
+test('Work hover images preview, save, support keyboard focus, and keep touch and Play unchanged', async ({ page, browser, request }) => {
+  await page.goto('/cms/');
+  await page.getByRole('button', { name: 'Add project', exact: true }).click();
+  await page.getByLabel('Project Name', { exact: true }).fill('Hover image study');
+  await page.getByLabel('URL slug', { exact: true }).fill('hover-image-study');
+  await page.getByLabel('Upload media', { exact: true }).setInputFiles({ name: 'primary.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=', 'base64') });
+  const section = page.locator('.editor-section').filter({ has: page.getByRole('heading', { name: 'Hover media', exact: true }) });
+  await section.getByLabel('Upload hover media', { exact: true }).setInputFiles({ name: 'alternate.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAHgAAAAoCAIAAAC6iKlyAAAAdElEQVR4nO3QwQkAIBADQUuz/6a0Cw/WgfyXzDp7j2ymOhden/0FXQ+DBt0KgwbdCoMG3QqDBt0KgwbdCoMG3QqDBt0KgwbdCoMG3QqDBt0KgwbdCoMG3QqDBt0KgwbdCoMG3QqDBt0KgwbdCoMG3QqDBt0KgwbdCoMG3QqDfrQLR1QO5chMuosAAAAASUVORK5CYII=', 'base64') });
+  await section.getByRole('button', { name: 'Crop focus for Hover media file', exact: true }).press('Shift+ArrowRight');
+  await page.getByLabel('Preview page', { exact: true }).selectOption('/');
+  const preview = page.frameLocator('iframe[title="Live portfolio preview"]');
+  const link = preview.getByRole('link', { name: /Hover image study/ });
+  const alternate = link.locator('.project-hover-image');
+  await expect(alternate).toHaveClass(/is-ready/);
+  await expect(alternate).toHaveCSS('object-position', '60% 50%');
+  await page.mouse.move(0, 0);
+  await expect(alternate).toHaveCSS('opacity', '0');
+  const before = (await link.locator('.project-image').boundingBox())!;
+  await link.hover();
+  await expect(alternate).toHaveCSS('opacity', '1');
+  expect((await link.locator('.project-image').boundingBox())!.height).toBe(before.height);
+  await page.mouse.move(0, 0);
+  await expect(alternate).toHaveCSS('opacity', '0');
+  await page.keyboard.press('Tab');
+  await link.focus();
+  await expect(alternate).toHaveCSS('opacity', '1');
+  await page.getByLabel('Include this project').check();
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+  await page.reload();
+  await page.locator('.project-select').filter({ hasText: 'Hover image study' }).click();
+  await expect(section.locator('.crop-focus-preview img')).toHaveCSS('object-position', '60% 50%');
+  await page.getByRole('button', { name: 'Publish saved changes', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm publish', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: /Published \d+ projects locally/ })).toBeVisible();
+  const saved = await (await request.get('/api/content')).json();
+  const hoverImage = saved.content.projects.find((project: Project) => project.slug === 'hover-image-study').hoverImage;
+  expect(hoverImage.objectPosition).toBe('60% 50%');
+  expect((await request.get(hoverImage.src)).status()).toBe(200);
+
+  const touch = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  try {
+    const visitor = await touch.newPage();
+    await visitor.goto('http://127.0.0.1:5175/?cms-preview=1');
+    const card = visitor.getByRole('link', { name: /Hover image study/ });
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator('.project-hover-image')).toHaveCSS('opacity', '0');
+    expect(await visitor.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches)).toBe(false);
+    await card.tap();
+    await expect(visitor).toHaveURL('http://127.0.0.1:5175/work/hover-image-study?cms-preview=1');
+  } finally { await touch.close(); }
+
+  await page.getByLabel('Collection', { exact: true }).selectOption('play');
+  await expect(section).toHaveCount(0);
+  await page.getByLabel('Preview page', { exact: true }).selectOption('/play');
+  await expect(preview.locator('.play-grid .project-hover-image')).toHaveCount(0);
+  await page.getByLabel('Collection', { exact: true }).selectOption('work');
+  await section.getByLabel('Hover media file', { exact: true }).selectOption('');
+  await expect(section.locator('.crop-focus-preview')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
 });

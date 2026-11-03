@@ -13,6 +13,7 @@ async function fixture(t) {
   // Keep storage tests independent of media added to the real portfolio.
   for (const project of content.projects) {
     project.thumbnail = null;
+    project.hoverImage = null;
     for (const block of project.blocks) {
       if (block.kind === 'image') block.image = null;
       if (block.kind === 'video') block.src = '';
@@ -155,4 +156,45 @@ test('custom image crop height and focus persist, validate bounds, and reset to 
   saved.content.projects[0].blocks[0].layout = 'natural';
   const reset = await store.save(saved.content, saved.revision);
   assert.equal(reset.content.projects[0].blocks[0].cropAspectRatio, undefined);
+});
+
+test('optional Work hover images save, publish only when included, and remove cleanly', async (t) => {
+  const { store, published } = await fixture(t);
+  const hover = await store.upload(png, 'hover.png');
+  const privateHover = await store.upload(png, 'private-hover.png');
+  const state = await store.read();
+  assert.equal(state.content.projects[0].hoverImage, null);
+  state.content.projects[0].hoverImage = { src: hover.src, alt: 'Alternate view', objectPosition: '75% 25%' };
+  state.content.projects[1].visible = false;
+  state.content.projects[1].hoverImage = { src: privateHover.src, alt: '', objectPosition: '50% 50%' };
+  const play = state.content.projects.find((project) => project.collection === 'play');
+  play.hoverImage = { src: privateHover.src, alt: '', objectPosition: '50% 50%' };
+  const saved = await store.save(state.content, state.revision);
+  assert.deepEqual((await store.read()).content.projects[0].hoverImage, state.content.projects[0].hoverImage);
+  assert.equal(saved.content.projects.find((project) => project.collection === 'play').hoverImage, null);
+  await store.publish(saved.revision);
+  assert.deepEqual((await published()).projects[0].hoverImage, state.content.projects[0].hoverImage);
+  assert.deepEqual(await readdir(store.mediaDir), [hover.src.slice(7)]);
+  const invalid = structuredClone(saved.content);
+  invalid.projects[0].hoverImage = { kind: 'video', src: '/media/12345678-1234-1234-1234-123456789012-image.png', alt: '' };
+  assert.throws(() => validateContent(invalid), /MP4 or WebM/);
+  saved.content.projects[0].hoverImage = null;
+  const removed = await store.save(saved.content, saved.revision);
+  await store.publish(removed.revision);
+  assert.deepEqual(await readdir(store.mediaDir), []);
+  assert.equal((await published()).projects[0].hoverImage, null);
+  assert.equal((await store.media()).length, 2);
+});
+
+test('Work hover videos retain their kind and crop through save and publication', async (t) => {
+  const { store, published } = await fixture(t);
+  const upload = await store.upload(Buffer.from([26, 69, 223, 163, 0, 0, 0, 0]), 'hover.webm');
+  const state = await store.read();
+  const hover = { kind: 'video', src: upload.src, alt: 'Motion preview', objectPosition: '20% 80%' };
+  state.content.projects[0].hoverImage = hover;
+  const saved = await store.save(state.content, state.revision);
+  assert.deepEqual((await store.read()).content.projects[0].hoverImage, hover);
+  await store.publish(saved.revision);
+  assert.deepEqual((await published()).projects[0].hoverImage, hover);
+  assert.deepEqual(await readdir(store.mediaDir), [upload.src.slice(7)]);
 });
