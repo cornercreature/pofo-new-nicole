@@ -20,7 +20,7 @@ The CMS serves its own portfolio preview, so you do not need a separate `npm run
 ## Editing and publishing
 
 1. Choose **Work** or **Play**, then select a project or press **+** to create one. Arrow buttons change the grid order.
-2. Edit **Project Name, Client, Team, Type, Project description**, thumbnail, and content blocks. Empty optional information fields collapse. Type controls the About filters and the subtitle on Work cards. Play also has a **Things I made / Things I Like** category.
+2. Edit **Project Name, Client, Team, Year, Type, Project description**, thumbnail, and content blocks. Empty optional information fields collapse. Select multiple Type checkboxes as needed; each selected type matches the About filters, and Work cards list all selected types. Year is optional and appears in project details. Play also has a **Things I made / Things I Like** category.
 3. Add image, text, video, or YouTube/Vimeo blocks. Drag their handles or use arrows to reorder them. They remain in the right-hand gallery beside the project information. The thumbnail is independent of the gallery. Project description appears in the information column below Type, between dividers above the back button.
 4. Preview unsaved edits beside the editor. Desktop/tablet/mobile previews are scaled views of the actual website. **Open saved draft** opens a separate tab showing the last saved version.
 5. Choose **Save draft**. Nothing public changes. Unsaved changes trigger a warning if you leave the editor.
@@ -35,12 +35,13 @@ npm run preview
 
 Deploy the resulting `dist/` folder. Configure the host to serve `index.html` for both `/work/*` and `/play/*`, including `/play`, so directly opened project links work. Publishing in the CMS does **not** deploy the website.
 
-**Site content** edits the name, expanded header name, biography, email, social links, navigation labels, Web Portal link, and footer labels. Empty social URLs remain text labels. Footer actions remain placeholders.
+**Site content** edits the name, expanded header name, biography, email, social links, navigation labels, and Web Portal link. Empty social URLs remain text labels. Every page has live footer clocks: New York time (including daylight saving) “for me” and the visitor’s browser timezone “for you”, both in hours and minutes with AM/PM. The clocks update automatically and do not request location access.
 
 ## Media and local storage
 
 - Upload PNG, JPEG, GIF, WebP, AVIF, MP4, or WebM files, up to 100 MB each. A file selector lets you reuse previous uploads.
-- Image blocks can keep original proportions or use the existing hero/wide crop. Alternative text and crop focus are editable.
+- Grid thumbnails accept images or MP4/WebM videos. Video thumbnails play muted and loop while visible, pause offscreen, and respect reduced-motion preferences. Gallery video blocks retain playback controls.
+- Gallery photos can keep original proportions, use Hero/Wide presets, or use a custom crop height. Drag the bottom edge of each photo’s CMS preview to resize its crop; the gallery width stays fixed and the proportions scale with screen width. Alternative text is editable. Drag the crop preview to reposition image/video thumbnail and Hero/Wide crops, or focus it and use arrow keys (Shift for larger steps). Center resets the crop. Original proportions resets the custom height and displays the full image. On desktop/tablet, the gallery scrolls independently beside project information; continued scrolling at its end reaches the full-width footer. Mobile uses normal page scrolling.
 - External embeds accept specific YouTube or Vimeo video links, not arbitrary HTML. They require an internet connection and permission from the provider to embed the video.
 - Drafts, original uploads, and automatic pre-save/pre-publish backups are stored under `.cms/`. **Back up that folder** if you want to keep unpublished work; it is intentionally ignored by Git and excluded from production builds.
 - [content/published.json](./content/published.json) holds the published snapshot. Publishing copies only referenced media for included projects into `public/media/`. Removed media stays in the local upload library but is removed from the public media folder.

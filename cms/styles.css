@@ -128,8 +128,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .field-note { margin-bottom: 1rem; }
 .field-row { display: flex; gap: 1rem; }
 .checkbox-field { display: flex; align-items: flex-start; gap: .625rem; font-size: .875rem; line-height: 1.4; margin-bottom: 1rem; }
+.type-options { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+.type-options legend { font-size: .875rem; padding: 0; margin-bottom: .5rem; }
+.type-choices { display: flex; flex-wrap: wrap; gap: .625rem 1rem; }
+.type-choices .checkbox-field { margin: 0; }
 .checkbox-field input { accent-color: #000; margin-top: .125rem; flex: none; }
 .media-thumb { width: 100%; max-height: 11rem; object-fit: contain; background: var(--cms-placeholder); margin-bottom: 1rem; }
+.crop-focus { margin-bottom: 1.25rem; }
+.crop-focus-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; font-size: .875rem; }
+.crop-focus-preview { display: block; position: relative; width: 100%; padding: 0; overflow: hidden; border-radius: var(--cms-radius); background: var(--cms-placeholder); cursor: grab; touch-action: none; user-select: none; }
+.crop-focus-preview:active { cursor: grabbing; }
+.crop-focus-preview .media-thumb { display: block; width: 100%; height: 100%; max-height: none; margin: 0; object-fit: cover; pointer-events: none; }
+.crop-height-handle { display: block; width: 100%; padding: .375rem; border-style: dashed; border-top: 0; border-radius: 0 0 var(--cms-radius) var(--cms-radius); cursor: ns-resize; touch-action: none; user-select: none; font-size: .75rem; }
+.crop-focus .field-note { margin-top: .5rem; margin-bottom: 0; }
 .block-card { border: .0625rem solid var(--cms-border); padding: 1rem; margin-bottom: 1rem; background: #fff; }
 .block-heading { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.25rem; padding-bottom: .75rem; border-bottom: .0625rem dashed var(--cms-border); }
 .block-heading strong { text-transform: capitalize; font-size: .875rem; }

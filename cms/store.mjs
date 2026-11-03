@@ -3,7 +3,7 @@ import { join, basename } from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 
 export class CmsError extends Error { constructor(message, status = 400) { super(message); this.status = status; } }
-const types = ['', 'Identity', 'Publication', 'Motion', 'Digital', 'Product'];
+const types = ['Identity', 'Publication', 'Motion', 'Digital', 'Product'];
 const mediaPattern = /^\/media\/([a-f0-9-]{36}-[a-zA-Z0-9._-]+)$/;
 const assert = (condition, message) => { if (!condition) throw new CmsError(message); };
 const string = (value, name, max = 20000) => { assert(typeof value === 'string' && value.length <= max, `${name} must be text (maximum ${max} characters).`); return value; };
@@ -15,20 +15,27 @@ function httpUrl(value, name) {
   return value;
 }
 function source(value) { string(value, 'Media path', 300); assert(mediaPattern.test(value), 'Choose an uploaded media file.'); return value; }
-function image(value) {
+function image(value, allowVideo = false) {
   if (value === null) return null;
   assert(value && typeof value === 'object', 'Invalid image.');
   const src = source(value.src);
-  assert(/\.(png|jpe?g|gif|webp|avif)$/i.test(src), 'Choose an image file.');
+  const isVideo = allowVideo && value.kind === 'video';
+  assert((isVideo ? /\.(mp4|webm)$/i : /\.(png|jpe?g|gif|webp|avif)$/i).test(src), isVideo ? 'Choose an MP4 or WebM video.' : 'Choose an image file.');
   const objectPosition = value.objectPosition || '50% 50%';
   assert(/^\d{1,3}% \d{1,3}%$/.test(objectPosition) && objectPosition.split(' ').every((part) => parseInt(part) <= 100), 'Image position must be between 0 and 100%.');
-  return { src, alt: string(value.alt, 'Image description', 2000), objectPosition };
+  return { ...(isVideo ? { kind: 'video' } : {}), src, alt: string(value.alt, isVideo ? 'Video description' : 'Image description', 2000), objectPosition };
 }
 function block(value) {
   assert(value && typeof value === 'object', 'Invalid content block.');
   const id = string(value.id, 'Block ID', 100);
   switch (value.kind) {
-    case 'image': assert(['natural', 'hero', 'secondary'].includes(value.layout), 'Invalid image layout.'); return { id, kind: 'image', image: image(value.image), layout: value.layout };
+    case 'image': {
+      assert(['natural', 'hero', 'secondary', 'custom'].includes(value.layout), 'Invalid image layout.');
+      const ratio = value.cropAspectRatio;
+      assert(ratio === undefined || typeof ratio === 'number' && Number.isFinite(ratio) && ratio >= 0.125 && ratio <= 8, 'Crop proportions must be between 1:8 and 8:1.');
+      assert(value.layout !== 'custom' || ratio !== undefined, 'Choose a height for the custom crop.');
+      return { id, kind: 'image', image: image(value.image), layout: value.layout, ...(value.layout === 'custom' ? { cropAspectRatio: ratio } : {}) };
+    }
     case 'text': return { id, kind: 'text', text: string(value.text, 'Text block') };
     case 'video': {
       const src = value.src ? source(value.src) : '';
@@ -63,18 +70,21 @@ export function validateContent(value) {
     assert(entry && typeof entry === 'object', 'Invalid project.');
     const project = {};
     for (const key of ['id', 'slug', 'title', 'client', 'team']) project[key] = string(entry[key], key);
+    project.year = string(entry.year === undefined ? '' : entry.year, 'Year', 100);
     project.description = string(entry.description === undefined ? '' : entry.description, 'Project description');
     assert(project.id && !ids.has(project.id), 'Project IDs must be unique.'); ids.add(project.id);
     assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) && project.slug.length < 150, 'URL slug must use lowercase letters, numbers, and hyphens.');
     assert(project.title.trim(), 'Project Name is required.');
     assert(['work', 'play'].includes(entry.collection), 'Choose Work or Play.');
     assert(['made', 'liked'].includes(entry.category), 'Choose a Play category.');
-    assert(types.includes(entry.type), 'Choose a valid project Type.');
+    const selectedTypes = Array.isArray(entry.type) ? entry.type : entry.type === '' ? [] : [entry.type];
+    assert(selectedTypes.every((type) => types.includes(type)), 'Choose valid project Types.');
+    project.type = [...new Set(selectedTypes)];
     assert(typeof entry.visible === 'boolean', 'Invalid publication setting.');
-    Object.assign(project, { collection: entry.collection, category: entry.category, type: entry.type, visible: entry.visible });
+    Object.assign(project, { collection: entry.collection, category: entry.category, visible: entry.visible });
     const path = `${project.collection}/${project.slug}`;
     assert(!paths.has(path), `Duplicate project URL: ${path}`); paths.add(path);
-    project.thumbnail = image(entry.thumbnail);
+    project.thumbnail = image(entry.thumbnail, true);
     assert(Array.isArray(entry.blocks) && entry.blocks.length <= 200, 'Maximum 200 blocks per project.');
     project.blocks = entry.blocks.map(block);
     assert(new Set(project.blocks.map((item) => item.id)).size === project.blocks.length, 'Block IDs must be unique within a project.');

@@ -9,7 +9,16 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'portfolio-cms-'));
   await mkdir(join(root, 'content'));
-  await writeFile(join(root, 'content/published.json'), JSON.stringify(seed));
+  const content = structuredClone(seed);
+  // Keep storage tests independent of media added to the real portfolio.
+  for (const project of content.projects) {
+    project.thumbnail = null;
+    for (const block of project.blocks) {
+      if (block.kind === 'image') block.image = null;
+      if (block.kind === 'video') block.src = '';
+    }
+  }
+  await writeFile(join(root, 'content/published.json'), JSON.stringify(content));
   t.after(() => rm(root, { recursive: true, force: true }));
   return { root, store: createStore(root), published: async () => JSON.parse(await readFile(join(root, 'content/published.json'), 'utf8')) };
 }
@@ -40,6 +49,39 @@ test('project descriptions support older content and persist through save and pu
   assert.equal((await published()).projects[0].description, description);
   legacy.projects[0].description = { invalid: true };
   assert.throws(() => validateContent(legacy), /Project description must be text/);
+});
+test('multiple types and year survive saving and publishing while legacy types still load', async (t) => {
+  const legacy = structuredClone(seed);
+  legacy.projects[0].type = 'Publication';
+  delete legacy.projects[0].year;
+  const normalized = validateContent(legacy).projects[0];
+  assert.deepEqual(normalized.type, ['Publication']);
+  assert.equal(normalized.year, '');
+  legacy.projects[0].type = '';
+  assert.deepEqual(validateContent(legacy).projects[0].type, []);
+  const { root, store, published } = await fixture(t);
+  const initial = await store.read();
+  initial.content.projects[0].type = ['Digital', 'Identity'];
+  initial.content.projects[0].year = '2026';
+  const saved = await store.save(initial.content, initial.revision);
+  const reloaded = (await createStore(root).read()).content.projects[0];
+  assert.deepEqual(reloaded.type, ['Digital', 'Identity']);
+  assert.equal(reloaded.year, '2026');
+  await store.publish(saved.revision);
+  assert.deepEqual((await published()).projects[0].type, ['Digital', 'Identity']);
+  assert.equal((await published()).projects[0].year, '2026');
+  saved.content.projects[0].type = [];
+  saved.content.projects[0].year = '';
+  const cleared = await store.save(saved.content, saved.revision);
+  assert.deepEqual(cleared.content.projects[0].type, []);
+  assert.equal(cleared.content.projects[0].year, '');
+  legacy.projects[0].type = ['Digital', 'Digital'];
+  assert.deepEqual(validateContent(legacy).projects[0].type, ['Digital']);
+  legacy.projects[0].type = ['Digital', 'Unknown'];
+  assert.throws(() => validateContent(legacy), /valid project Types/);
+  legacy.projects[0].type = [];
+  legacy.projects[0].year = 2026;
+  assert.throws(() => validateContent(legacy), /Year must be text/);
 });
 test('publishing copies only included media and removes unpublished media from public output', async (t) => {
   const { root, store, published } = await fixture(t);
@@ -75,4 +117,42 @@ test('validation rejects unsafe URLs, duplicate routes, missing files, and disgu
   state.content.projects[0].thumbnail = { src: '/media/12345678-1234-1234-1234-123456789012-missing.png', alt: '' };
   await assert.rejects(store.save(state.content, state.revision), /Missing upload/);
   assert.equal((await store.read()).revision, state.revision);
+});
+
+test('video thumbnails save and publish as videos while image blocks remain images', async (t) => {
+  const { store, published } = await fixture(t);
+  const upload = await store.upload(Buffer.from([26, 69, 223, 163, 0, 0, 0, 0]), 'preview.webm');
+  const state = await store.read();
+  state.content.projects[0].thumbnail = { kind: 'video', src: upload.src, alt: 'Motion study', objectPosition: '20% 70%' };
+  const saved = await store.save(state.content, state.revision);
+  assert.deepEqual(saved.content.projects[0].thumbnail, state.content.projects[0].thumbnail);
+  await store.publish(saved.revision);
+  assert.deepEqual((await published()).projects[0].thumbnail, state.content.projects[0].thumbnail);
+  assert.ok((await readdir(store.mediaDir)).includes(upload.src.slice(7)));
+  const invalid = structuredClone(saved.content);
+  invalid.projects[0].thumbnail = { ...invalid.projects[0].thumbnail, src: '/media/12345678-1234-1234-1234-123456789012-image.png' };
+  assert.throws(() => validateContent(invalid), /MP4 or WebM/);
+  invalid.projects[0].thumbnail = null;
+  invalid.projects[0].blocks = [{ id: 'image-only', kind: 'image', layout: 'hero', image: state.content.projects[0].thumbnail }];
+  assert.throws(() => validateContent(invalid), /image file/);
+});
+
+test('custom image crop height and focus persist, validate bounds, and reset to original proportions', async (t) => {
+  const { store, published } = await fixture(t);
+  const upload = await store.upload(png, 'custom-crop.png');
+  const state = await store.read();
+  const block = { id: 'custom-height', kind: 'image', image: { src: upload.src, alt: '', objectPosition: '25% 75%' }, layout: 'custom', cropAspectRatio: 1.2345 };
+  state.content.projects[0].blocks = [block];
+  const saved = await store.save(state.content, state.revision);
+  await store.publish(saved.revision);
+  assert.deepEqual((await published()).projects[0].blocks[0], block);
+  for (const value of [0, -1, 9, null, '1.5', Infinity, NaN]) {
+    state.content.projects[0].blocks[0].cropAspectRatio = value;
+    assert.throws(() => validateContent(state.content), /Crop proportions/);
+  }
+  delete state.content.projects[0].blocks[0].cropAspectRatio;
+  assert.throws(() => validateContent(state.content), /Choose a height/);
+  saved.content.projects[0].blocks[0].layout = 'natural';
+  const reset = await store.save(saved.content, saved.revision);
+  assert.equal(reset.content.projects[0].blocks[0].cropAspectRatio, undefined);
 });

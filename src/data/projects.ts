@@ -1,20 +1,24 @@
 export const projectTypes = ['Identity', 'Publication', 'Motion', 'Digital', 'Product'] as const;
 export type ProjectType = typeof projectTypes[number];
 export interface ProjectImageData { src: string; alt: string; srcSet?: string; objectPosition?: string; }
+export interface ProjectVideoData { kind: 'video'; src: string; alt: string; objectPosition?: string; }
+export type ProjectMediaData = ProjectImageData | ProjectVideoData;
+export function isVideoMedia(media: ProjectMediaData): media is ProjectVideoData { return 'kind' in media && media.kind === 'video'; }
 export const playCategories = {
   made: { label: 'Things I made', marker: '/images/play-made.svg' },
   liked: { label: 'Things I Like', marker: '/images/play-liked.svg' },
 } as const;
 export type PlayCategory = keyof typeof playCategories;
 export type ContentBlock =
-  | { id: string; kind: 'image'; image: ProjectImageData | null; layout: 'natural' | 'hero' | 'secondary' }
+  | { id: string; kind: 'image'; image: ProjectImageData | null; layout: 'natural' | 'hero' | 'secondary' | 'custom'; cropAspectRatio?: number }
   | { id: string; kind: 'text'; text: string }
   | { id: string; kind: 'video'; src: string; title: string }
   | { id: string; kind: 'embed'; url: string; title: string };
 export interface Project {
   id: string; slug: string; title: string; collection: 'work' | 'play'; category: PlayCategory;
-  type: ProjectType | ''; client: string; team: string; description?: string; visible: boolean;
-  thumbnail: ProjectImageData | null; blocks: ContentBlock[];
+  // Single strings remain supported for existing published content and local drafts.
+  type: ProjectType[] | ProjectType | ''; year?: string; client: string; team: string; description?: string; visible: boolean;
+  thumbnail: ProjectMediaData | null; blocks: ContentBlock[];
 }
 export interface SiteContent {
   name: string; expandedName: string; bio: string; email: string;
@@ -23,6 +27,9 @@ export interface SiteContent {
   footerLeft: string; footerRight: string;
 }
 export interface PortfolioContent { version: 1; site: SiteContent; projects: Project[]; }
+export function getProjectTypes(project: Pick<Project, 'type'>): ProjectType[] {
+  return Array.isArray(project.type) ? project.type : project.type ? [project.type] : [];
+}
 export function getProjectPath(project: Project): string { return `/${project.collection}/${project.slug}`; }
 
 // Embed known video providers, never arbitrary HTML.

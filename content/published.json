@@ -30,21 +30,32 @@
   "projects": [
     {
       "id": "project-1",
-      "slug": "risd-yearbook-2027",
+      "slug": "risd-yearbook-2026",
       "title": "RISD YEARBOOK 2026",
       "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "team": "Annabel Gillespie, Anushka Parikh, Coco Li, Francine Zhang, Grace Zhao, Hyunmin Kim, Kay Kim, Maggie Xian, Mary-Elizabeth Boatey, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, Rachel Shin, Runping Mao Wei, Shiyan Zhu",
+      "year": "2026",
       "description": "As part of the team behind the RISD Class of 2026 yearbook, I collaboratively worked on thematic ideation, creative direction, designing spreads, typesetting interviews, and directing photography, among other tasks to bring this project to life.",
+      "type": [
+        "Publication"
+      ],
       "collection": "work",
       "category": "made",
-      "type": "Publication",
       "visible": true,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/05b76944-1ef4-4ee1-806d-3f5cac208f37-2026DOCUMENTATION-070-2-1.png",
+        "alt": "",
+        "objectPosition": "50% 60%"
+      },
       "blocks": [
         {
           "id": "hero",
           "kind": "image",
-          "image": null,
+          "image": {
+            "src": "/media/15d3dbb3-b9fe-47a7-8dd9-d2bf554174c2-4.png",
+            "alt": "",
+            "objectPosition": "50% 47%"
+          },
           "layout": "hero"
         },
         {
@@ -55,21 +66,99 @@
         {
           "id": "secondary",
           "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "image": {
+            "src": "/media/7f0fe906-82fd-46bd-85f2-3aef994006a6-3.png",
+            "alt": "",
+            "objectPosition": "50% 36%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.9694
+        },
+        {
+          "id": "da5c7ee7-4a74-45d4-ae19-ed0178b3a67e",
+          "kind": "video",
+          "src": "/media/e45ff7f7-8ee1-4e19-a127-a5e5b3c6aea7-Yearbook_GIF.mp4",
+          "title": ""
+        },
+        {
+          "id": "fee8aef0-e053-4f4a-b312-7ed2fc985e36",
+          "kind": "image",
+          "image": {
+            "src": "/media/66bc1c5d-178d-45ea-bfab-c0b655f33be8-5.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "a63d29f7-b955-4737-9de1-d766491f0cfa",
+          "kind": "image",
+          "image": {
+            "src": "/media/7a14373a-b881-4320-89a1-35367b367c95-6.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.255
+        },
+        {
+          "id": "7280e737-102f-4ec7-9241-197557f8e2d7",
+          "kind": "image",
+          "image": {
+            "src": "/media/21580c74-3071-4e90-bd15-d1f50b854e35-7.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "383226d7-7316-4b54-9e10-3bf8ba667264",
+          "kind": "image",
+          "image": {
+            "src": "/media/a60227d4-fc7e-4418-bc21-d9be8bda780c-8.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "8625cbd0-8f66-4999-9abf-77df13bedd6e",
+          "kind": "image",
+          "image": {
+            "src": "/media/b331a817-dc8a-40af-9a84-0d7a4a90b4ae-2027.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "2152af19-4505-47f5-b737-b8f1355c49f7",
+          "kind": "image",
+          "image": {
+            "src": "/media/409b3dfb-57f0-49ef-acc7-d9a3cd947296-1.png",
+            "alt": "",
+            "objectPosition": "50% 42%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.2743
         }
       ]
     },
     {
       "id": "project-2",
-      "slug": "risd-yearbook-2027-2",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
-      "description": "",
+      "slug": "open-m",
+      "title": "Open M Art Fair Hangzhou 2026",
+      "client": "abC",
+      "team": "AD Scarlett Xin Meng\nand Kellie Lin\n@ RELATED DEPARTMENT",
+      "year": "2026",
+      "description": "As a part of the team behind the design identity of Open M Art Fair, I designed various applications of the identity in assets of differing scales, including signage, staff passes, wristbands, event map pamphlets, subway advert motion graphics, branding installations, and more.",
+      "type": [
+        "Identity",
+        "Publication",
+        "Motion"
+      ],
       "collection": "work",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -78,11 +167,6 @@
           "kind": "image",
           "image": null,
           "layout": "hero"
-        },
-        {
-          "id": "description",
-          "kind": "text",
-          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
         },
         {
           "id": "secondary",
@@ -94,14 +178,17 @@
     },
     {
       "id": "project-3",
-      "slug": "risd-yearbook-2027-3",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
-      "description": "",
+      "slug": "nike",
+      "title": "NIKE Beijing Taikooli 先锋领跑",
+      "client": "NIKE",
+      "team": "AD Wang Meng\n@ FifTy Studio",
+      "year": "2025",
+      "description": "先锋领跑 was a NIKE event held at Beijing Taikooli to promote the air max muse and air superfly. I worked under my art director Wang Meng to apply NIKE VC guidelines to a china-market context, creating production-ready files for signage, as well as spatial and digital assets (even a dj deck!).",
+      "type": [
+        "Identity"
+      ],
       "collection": "work",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -127,13 +214,16 @@
     {
       "id": "project-4",
       "slug": "risd-yearbook-2027-4",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "title": "8N Advisory / Studio 8N",
+      "client": "Eitan Boiarsky",
+      "team": "Neat Rodanant\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Identity"
+      ],
       "collection": "work",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -158,14 +248,17 @@
     },
     {
       "id": "project-5",
-      "slug": "risd-yearbook-2027-5",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "slug": "grounding",
+      "title": "Grounding",
+      "client": "",
+      "team": "Runping Mao-Wei, Susan He",
+      "year": "",
       "description": "",
+      "type": [
+        "Digital"
+      ],
       "collection": "work",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -190,14 +283,17 @@
     },
     {
       "id": "project-6",
-      "slug": "risd-yearbook-2027-6",
-      "title": "RISD YEARBOOK 2027",
+      "slug": "risd-yearbook-2025",
+      "title": "RISD YEARBOOK 2025",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
-      "description": "",
+      "year": "",
+      "description": "As part of the team working on the RISD Class of 2025 yearbook, I collaboratively worked on photographic direction, cover brainstorming, and proofing to bring this project to life.\n\nThis project was awarded a 2026 Young Ones ADC Merit Award.",
+      "type": [
+        "Publication"
+      ],
       "collection": "work",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -222,14 +318,17 @@
     },
     {
       "id": "project-7",
-      "slug": "risd-yearbook-2027-7",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
-      "description": "",
+      "slug": "your-internet",
+      "title": "Your Internet",
+      "client": "",
+      "team": "",
+      "year": "",
+      "description": "Conceptually-based design and promotional material for an underground, algorithm-less social media and curation platform, that draws on web-1 influences to campaign for gen-z to embrace a slower internet experience. ",
+      "type": [
+        "Identity"
+      ],
       "collection": "work",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -242,7 +341,7 @@
         {
           "id": "description",
           "kind": "text",
-          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+          "text": "Inspired by 2000's and 90's internet aesthetics, Your Internet calls upon our obsession with nostalgia, play, and exclusivity to encourage the revival of leisurely slow web navigation, and the re-embrace of friend-network-based online interaction."
         },
         {
           "id": "secondary",
@@ -254,46 +353,17 @@
     },
     {
       "id": "project-8",
-      "slug": "risd-yearbook-2027-8",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
-      "description": "",
+      "slug": "volume-1-publication",
+      "title": "v.1 spring 2026 issue, Solid Liquid Gas",
+      "client": "v.1 publication",
+      "team": "Nadine Macapagal, Jiabao Wu",
+      "year": "2026",
+      "description": "As a senior designer on the v.1 editorial design team, I created the cover design, and worked with writers and editors to bring articles in the \"gas\" category of the paper to life.",
+      "type": [
+        "Publication"
+      ],
       "collection": "work",
       "category": "made",
-      "type": "Publication",
-      "visible": true,
-      "thumbnail": null,
-      "blocks": [
-        {
-          "id": "hero",
-          "kind": "image",
-          "image": null,
-          "layout": "hero"
-        },
-        {
-          "id": "description",
-          "kind": "text",
-          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
-        },
-        {
-          "id": "secondary",
-          "kind": "image",
-          "image": null,
-          "layout": "secondary"
-        }
-      ]
-    },
-    {
-      "id": "project-9",
-      "slug": "risd-yearbook-2027-9",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
-      "description": "",
-      "collection": "work",
-      "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -322,10 +392,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -354,10 +427,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -386,10 +462,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -418,10 +497,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -450,10 +532,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -482,10 +567,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -514,10 +602,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -546,10 +637,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -578,10 +672,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -610,10 +707,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -642,10 +742,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -674,10 +777,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -706,10 +812,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -738,10 +847,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -770,10 +882,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -802,10 +917,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -834,10 +952,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -866,10 +987,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -898,10 +1022,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -930,10 +1057,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -962,10 +1092,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -994,10 +1127,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -1026,10 +1162,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -1058,10 +1197,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [
@@ -1090,10 +1232,13 @@
       "title": "RISD YEARBOOK 2027",
       "client": "Rhode Island School of Design",
       "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
       "description": "",
+      "type": [
+        "Publication"
+      ],
       "collection": "play",
       "category": "made",
-      "type": "Publication",
       "visible": true,
       "thumbnail": null,
       "blocks": [

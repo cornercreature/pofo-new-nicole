@@ -1,7 +1,6 @@
 import { playCategories, type PlayCategory, type Project } from '../data/projects';
 import { PlayCategoryMarker } from './PlayCategoryMarker';
 import { ProjectCard } from './ProjectCard';
-import { SiteFooter } from './SiteFooter';
 
 export function PlayPage({ projects }: { projects: Project[] }) {
   return (
@@ -23,7 +22,6 @@ export function PlayPage({ projects }: { projects: Project[] }) {
         </ul>
         {!projects.length && <p className="empty-projects">No projects in this category yet.</p>}
       </main>
-      <SiteFooter />
     </>
   );
 }
