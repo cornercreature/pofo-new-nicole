@@ -166,14 +166,28 @@
       "collection": "work",
       "category": "made",
       "visible": true,
-      "thumbnail": null,
-      "hoverImage": null,
+      "thumbnail": {
+        "kind": "video",
+        "src": "/media/32e0bb8d-9d30-4546-b6df-97bddb2b8001-center-previewthumbnail.mp4",
+        "alt": "",
+        "objectPosition": "100% 92%"
+      },
+      "hoverImage": {
+        "src": "/media/b95f442d-17bb-408a-9f3f-bdaa11ae6de2-IMGL9855.jpg",
+        "alt": "",
+        "objectPosition": "60% 50%"
+      },
       "blocks": [
         {
           "id": "hero",
           "kind": "image",
-          "image": null,
-          "layout": "hero"
+          "image": {
+            "src": "/media/1a33f550-9bf1-4ed4-91ed-d5beb14176f7-640.gif",
+            "alt": "",
+            "objectPosition": "50% 53%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.7412
         },
         {
           "id": "secondary",
@@ -186,7 +200,7 @@
     {
       "id": "project-3",
       "slug": "nike",
-      "title": "NIKE Beijing Taikooli 先锋领跑",
+      "title": "NIKE 先锋领跑 (upon request)",
       "client": "NIKE",
       "team": "AD Wang Meng\n@ FifTy Studio",
       "year": "2025",
@@ -197,7 +211,11 @@
       "collection": "work",
       "category": "made",
       "visible": true,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/be341777-5fee-4896-90c9-08cda9cc949b---3.png",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
       "hoverImage": null,
       "blocks": [
         {
@@ -400,42 +418,6 @@
       ]
     },
     {
-      "id": "project-7",
-      "slug": "your-internet",
-      "title": "Your Internet",
-      "client": "",
-      "team": "",
-      "year": "",
-      "description": "Conceptually-based design and promotional material for an underground, algorithm-less social media and curation platform, that draws on web-1 influences to campaign for gen-z to embrace a slower internet experience. ",
-      "type": [
-        "Identity"
-      ],
-      "collection": "work",
-      "category": "made",
-      "visible": true,
-      "thumbnail": null,
-      "hoverImage": null,
-      "blocks": [
-        {
-          "id": "hero",
-          "kind": "image",
-          "image": null,
-          "layout": "hero"
-        },
-        {
-          "id": "description",
-          "kind": "text",
-          "text": "Inspired by 2000's and 90's internet aesthetics, Your Internet calls upon our obsession with nostalgia, play, and exclusivity to encourage the revival of leisurely slow web navigation, and the re-embrace of friend-network-based online interaction."
-        },
-        {
-          "id": "secondary",
-          "kind": "image",
-          "image": null,
-          "layout": "secondary"
-        }
-      ]
-    },
-    {
       "id": "project-8",
       "slug": "volume-1-publication",
       "title": "v.1 spring 2026 issue, Solid Liquid Gas",
@@ -472,15 +454,15 @@
       ]
     },
     {
-      "id": "project-6",
-      "slug": "risd-yearbook-2025",
-      "title": "RISD YEARBOOK 2025",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "id": "project-7",
+      "slug": "your-internet",
+      "title": "Your Internet",
+      "client": "",
+      "team": "",
       "year": "",
-      "description": "As part of the team working on the RISD Class of 2025 yearbook, I collaboratively worked on photographic direction, cover brainstorming, and proofing to bring this project to life.\n\nThis project was awarded a 2026 Young Ones ADC Merit Award.",
+      "description": "Conceptually-based design and promotional material for an underground, algorithm-less social media and curation platform, that draws on web-1 influences to campaign for gen-z to embrace a slower internet experience. ",
       "type": [
-        "Publication"
+        "Identity"
       ],
       "collection": "work",
       "category": "made",
@@ -497,13 +479,49 @@
         {
           "id": "description",
           "kind": "text",
-          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+          "text": "Inspired by 2000's and 90's internet aesthetics, Your Internet calls upon our obsession with nostalgia, play, and exclusivity to encourage the revival of leisurely slow web navigation, and the re-embrace of friend-network-based online interaction."
         },
         {
           "id": "secondary",
           "kind": "image",
           "image": null,
           "layout": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "d126a9e7-a740-4026-b00c-3915206d07d1",
+      "slug": "risd-newyear",
+      "title": "Happy RISD New Year 2026",
+      "client": "Rhode Island School of Design",
+      "team": "Punch Kulphisanrat\n",
+      "year": "2026",
+      "description": "A commissioned motion piece for RISD to ring in the new year. Used on mail to students, families, alumni, and board members, as well as on official social media. ",
+      "type": [
+        "Motion"
+      ],
+      "collection": "work",
+      "category": "made",
+      "visible": true,
+      "thumbnail": {
+        "kind": "video",
+        "src": "/media/8547445d-5387-4d0f-bb91-3bc1b5ddb3eb-nygcover.mp4",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "hoverImage": null,
+      "blocks": [
+        {
+          "id": "c3b39a0d-2f33-490b-8b7a-c47e99b3c74c",
+          "kind": "video",
+          "src": "/media/13875e4e-cc60-4a40-a292-cb172b6653fb-nygcover.mp4",
+          "title": ""
+        },
+        {
+          "id": "6d28ea26-1d7f-48a2-9f3d-6ea84b71ce80",
+          "kind": "video",
+          "src": "/media/89bac656-5cb1-4faa-98cf-a9188cf50d98-emailformat.mp4",
+          "title": ""
         }
       ]
     },
@@ -1408,38 +1426,38 @@
       ]
     },
     {
-      "id": "d126a9e7-a740-4026-b00c-3915206d07d1",
-      "slug": "risd-newyear",
-      "title": "Happy RISD New Year 2026",
+      "id": "project-6",
+      "slug": "risd-yearbook-2025",
+      "title": "RISD YEARBOOK 2025",
       "client": "Rhode Island School of Design",
-      "team": "Punch Kulphisanrat\n",
-      "year": "2026",
-      "description": "A commissioned motion piece for RISD to ring in the new year. Used on mail to students, families, alumni, and board members, as well as on official social media. ",
+      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "year": "",
+      "description": "As part of the team working on the RISD Class of 2025 yearbook, I collaboratively worked on photographic direction, cover brainstorming, and proofing to bring this project to life.\n\nThis project was awarded a 2026 Young Ones ADC Merit Award.",
       "type": [
-        "Motion"
+        "Publication"
       ],
       "collection": "work",
       "category": "made",
       "visible": true,
-      "thumbnail": {
-        "kind": "video",
-        "src": "/media/8547445d-5387-4d0f-bb91-3bc1b5ddb3eb-nygcover.mp4",
-        "alt": "",
-        "objectPosition": "50% 50%"
-      },
+      "thumbnail": null,
       "hoverImage": null,
       "blocks": [
         {
-          "id": "c3b39a0d-2f33-490b-8b7a-c47e99b3c74c",
-          "kind": "video",
-          "src": "/media/13875e4e-cc60-4a40-a292-cb172b6653fb-nygcover.mp4",
-          "title": ""
+          "id": "hero",
+          "kind": "image",
+          "image": null,
+          "layout": "hero"
         },
         {
-          "id": "6d28ea26-1d7f-48a2-9f3d-6ea84b71ce80",
-          "kind": "video",
-          "src": "/media/89bac656-5cb1-4faa-98cf-a9188cf50d98-emailformat.mp4",
-          "title": ""
+          "id": "description",
+          "kind": "text",
+          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": null,
+          "layout": "secondary"
         }
       ]
     }
