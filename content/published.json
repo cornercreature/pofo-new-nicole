@@ -420,7 +420,7 @@
     {
       "id": "project-8",
       "slug": "volume-1-publication",
-      "title": "v.1 spring 2026 issue, Solid Liquid Gas",
+      "title": "v.1 spring 2026 issue",
       "client": "v.1 publication",
       "team": "Nadine Macapagal, Jiabao Wu",
       "year": "2026",
@@ -428,7 +428,7 @@
       "type": [
         "Publication"
       ],
-      "collection": "work",
+      "collection": "play",
       "category": "made",
       "visible": true,
       "thumbnail": null,
@@ -1439,13 +1439,21 @@
       "collection": "work",
       "category": "made",
       "visible": true,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/7b1c87ef-caa6-4c3e-9f5b-32f37880ff92-one.jpg",
+        "alt": "",
+        "objectPosition": "50% 49%"
+      },
       "hoverImage": null,
       "blocks": [
         {
           "id": "hero",
           "kind": "image",
-          "image": null,
+          "image": {
+            "src": "/media/280873bd-d550-445b-953d-8d12763ee56b-three.jpg",
+            "alt": "",
+            "objectPosition": "50% 56%"
+          },
           "layout": "hero"
         },
         {
@@ -1454,10 +1462,63 @@
           "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
         },
         {
+          "id": "23fadb00-e8a5-4556-88ea-75fd8a876208",
+          "kind": "image",
+          "image": {
+            "src": "/media/1dc98eab-22fe-454c-9ec6-90cdd75c625b-seven.jpg",
+            "alt": "",
+            "objectPosition": "50% 100%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.3899
+        },
+        {
           "id": "secondary",
           "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "image": {
+            "src": "/media/54947c3e-5f36-4786-bae1-a5fb8556dc92-two.jpg",
+            "alt": "",
+            "objectPosition": "50% 16%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.5778
+        },
+        {
+          "id": "27478f8e-fa29-4846-9b0e-a17b6c1fa58d",
+          "kind": "video",
+          "src": "/media/d58fd962-78b7-4138-bb5c-40d5942f4979-thirteen.mp4",
+          "title": ""
+        },
+        {
+          "id": "fc435bd2-cc3a-44b0-9e63-1d3d3ce49a14",
+          "kind": "image",
+          "image": {
+            "src": "/media/e05f90d8-3326-4888-8118-30335632fb06-eleven.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "8a34059c-eb75-4fe1-9b9a-4ca0c7af15f4",
+          "kind": "image",
+          "image": {
+            "src": "/media/fa357412-dca3-4e7c-886d-3c8e0181bfc4-twelve.jpg",
+            "alt": "",
+            "objectPosition": "50% 38%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.8157
+        },
+        {
+          "id": "3d118c17-29b6-48bc-b5df-81cbe84c0f25",
+          "kind": "image",
+          "image": {
+            "src": "/media/bd44187f-9937-46b9-98a7-950416a92a5e-nine.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
         }
       ]
     }
