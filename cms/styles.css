@@ -142,6 +142,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .crop-height-handle { display: block; width: 100%; padding: .375rem; border-style: dashed; border-top: 0; border-radius: 0 0 var(--cms-radius) var(--cms-radius); cursor: ns-resize; touch-action: none; user-select: none; font-size: .75rem; }
 .crop-focus .field-note { margin-top: .5rem; margin-bottom: 0; }
 .block-card { border: .0625rem solid var(--cms-border); padding: 1rem; margin-bottom: 1rem; background: #fff; }
+.row-image-editor { border: 0; padding: 0; margin: 0; min-width: 0; }
+.row-image-editor legend { padding: 0; margin-bottom: 1rem; font-size: .875rem; }
+.row-image-editor + .row-image-editor { border-top: .0625rem dashed var(--cms-border); padding-top: 1rem; }
 .block-heading { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.25rem; padding-bottom: .75rem; border-bottom: .0625rem dashed var(--cms-border); }
 .block-heading strong { text-transform: capitalize; font-size: .875rem; }
 .row-actions { display: flex; margin-left: auto; gap: .375rem; }

@@ -9,8 +9,13 @@ export const playCategories = {
   liked: { label: 'Things I Like', marker: '/images/play-liked.svg' },
 } as const;
 export type PlayCategory = keyof typeof playCategories;
+export interface GalleryImage {
+  image: ProjectImageData | null;
+  layout: 'natural' | 'hero' | 'secondary' | 'custom';
+  cropAspectRatio?: number;
+}
 export type ContentBlock =
-  | { id: string; kind: 'image'; image: ProjectImageData | null; layout: 'natural' | 'hero' | 'secondary' | 'custom'; cropAspectRatio?: number }
+  | (GalleryImage & { id: string; kind: 'image'; columns?: 1 | 2; secondImage?: GalleryImage })
   | { id: string; kind: 'text'; text: string }
   | { id: string; kind: 'video'; src: string; title: string }
   | { id: string; kind: 'embed'; url: string; title: string };

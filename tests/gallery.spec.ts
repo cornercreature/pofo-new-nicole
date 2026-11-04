@@ -60,3 +60,46 @@ test('tablet gallery scrolls with or without About and mobile returns to normal 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.screenshot({ path: 'test-results/project-gallery-mobile.png' });
 });
+
+test('mixed single and paired rows use equal columns and stack in order on phones', async ({ page }) => {
+  await page.route('**/api/content', async (route) => {
+    const response = await route.fetch();
+    const state = await response.json();
+    state.content.projects = [{ ...content.projects[0], id: 'mixed-rows', slug: 'mixed-rows', collection: 'work', blocks: [
+      { id: 'single', kind: 'image', layout: 'custom', cropAspectRatio: 4, image: { src: pixel, alt: 'Full width' } },
+      { id: 'pair', kind: 'image', columns: 2, layout: 'custom', cropAspectRatio: 2, image: { src: pixel, alt: 'Left image' },
+        secondImage: { image: { src: pixel, alt: 'Right image', objectPosition: '20% 80%' }, layout: 'custom', cropAspectRatio: 1 } },
+      { id: 'text', kind: 'text', text: 'After the pair' },
+    ] }];
+    await route.fulfill({ json: state });
+  });
+  await page.setViewportSize({ width: 1440, height: 921 });
+  await page.goto('/work/mixed-rows?cms-preview=1');
+  const gallery = page.locator('.project-gallery');
+  const row = gallery.locator('.project-image-row');
+  const first = row.locator('.project-image').first();
+  const second = row.locator('.project-image').last();
+  await expect(row).toHaveCount(1);
+  for (const width of [1440, 1024]) {
+    await page.setViewportSize({ width, height: 921 });
+    const full = (await gallery.locator(':scope > .project-image').boundingBox())!;
+    const left = (await first.boundingBox())!, right = (await second.boundingBox())!;
+    expect(left.y).toBe(right.y);
+    expect(left.width).toBeCloseTo(right.width, 1);
+    expect(left.width * 2 + 10).toBeCloseTo(full.width, 1);
+    expect(right.x).toBeCloseTo(left.x + left.width + 10, 1);
+    expect(left.width / left.height).toBeCloseTo(2, 2);
+    expect(right.width / right.height).toBeCloseTo(1, 2);
+  }
+  await expect(second.locator('img')).toHaveCSS('object-position', '20% 80%');
+  await page.setViewportSize({ width: 390, height: 921 });
+  const full = (await gallery.locator(':scope > .project-image').boundingBox())!;
+  const left = (await first.boundingBox())!, right = (await second.boundingBox())!;
+  expect(left.width).toBe(full.width);
+  expect(right.width).toBe(full.width);
+  expect(right.x).toBe(left.x);
+  expect(right.y).toBeCloseTo(left.y + left.height + 10, 1);
+  expect((await gallery.locator('.project-description').boundingBox())!.y).toBeGreaterThan(right.y + right.height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.screenshot({ path: 'test-results/project-gallery-mixed-mobile.png', fullPage: true });
+});

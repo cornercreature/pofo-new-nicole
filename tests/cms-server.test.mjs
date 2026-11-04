@@ -15,7 +15,10 @@ async function fixture(t) {
     project.thumbnail = null;
     project.hoverImage = null;
     for (const block of project.blocks) {
-      if (block.kind === 'image') block.image = null;
+      if (block.kind === 'image') {
+        block.image = null;
+        if (block.secondImage) block.secondImage.image = null;
+      }
       if (block.kind === 'video') block.src = '';
     }
   }
@@ -197,4 +200,46 @@ test('Work hover videos retain their kind and crop through save and publication'
   await store.publish(saved.revision);
   assert.deepEqual((await published()).projects[0].hoverImage, hover);
   assert.deepEqual(await readdir(store.mediaDir), [upload.src.slice(7)]);
+});
+
+test('mixed image rows retain both crops and publish only the active images', async (t) => {
+  const { root, store, published } = await fixture(t);
+  const left = await store.upload(png, 'left.png');
+  const right = await store.upload(png, 'right.png');
+  const state = await store.read();
+  const single = { id: 'single', kind: 'image', image: null, layout: 'natural' };
+  const pair = { id: 'pair', kind: 'image', columns: 2,
+    image: { src: left.src, alt: 'Left', objectPosition: '20% 50%' }, layout: 'custom', cropAspectRatio: 1.5,
+    secondImage: { image: { src: right.src, alt: 'Right', objectPosition: '75% 25%' }, layout: 'custom', cropAspectRatio: .75 },
+  };
+  state.content.projects[0].blocks = [single, pair];
+  const saved = await store.save(state.content, state.revision);
+  assert.deepEqual((await createStore(root).read()).content.projects[0].blocks, [single, pair]);
+  await store.publish(saved.revision);
+  assert.deepEqual((await published()).projects[0].blocks, [single, pair]);
+  assert.deepEqual((await readdir(store.mediaDir)).sort(), [left.src.slice(7), right.src.slice(7)].sort());
+
+  saved.content.projects[0].blocks[1].columns = 1;
+  const collapsed = await store.save(saved.content, saved.revision);
+  await store.publish(collapsed.revision);
+  assert.deepEqual((await store.read()).content.projects[0].blocks[1].secondImage, pair.secondImage);
+  assert.equal((await published()).projects[0].blocks[1].secondImage, undefined);
+  assert.deepEqual(await readdir(store.mediaDir), [left.src.slice(7)]);
+  collapsed.content.projects[0].blocks[1].columns = 2;
+  const restored = await store.save(collapsed.content, collapsed.revision);
+  await store.publish(restored.revision);
+  assert.deepEqual((await published()).projects[0].blocks[1], pair);
+
+  for (const columns of [0, 3, '2', null]) {
+    const invalid = structuredClone(saved.content);
+    invalid.projects[0].blocks[1].columns = columns;
+    assert.throws(() => validateContent(invalid), /1 or 2 images/);
+  }
+  const invalid = structuredClone(restored.content);
+  invalid.projects[0].blocks[1].secondImage.cropAspectRatio = 0;
+  assert.throws(() => validateContent(invalid), /Crop proportions/);
+  invalid.projects[0].blocks[1].secondImage = { image: { src: '/media/12345678-1234-1234-1234-123456789012-missing.png', alt: '' }, layout: 'natural' };
+  await assert.rejects(store.save(invalid, restored.revision), /Missing upload/);
+  delete invalid.projects[0].blocks[1].secondImage;
+  assert.throws(() => validateContent(invalid), /second image slot/);
 });

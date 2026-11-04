@@ -37,7 +37,15 @@ function ProjectPage({ project }: { project: Project }) {
     <div className="project-gallery" role="region" aria-label="Project gallery" tabIndex={0}>
       {project.blocks.map((block, index) => {
         switch (block.kind) {
-          case 'image': return <ProjectImage key={block.id} image={block.image} priority={index === 0} className={`project-${block.layout}`} aspectRatio={block.layout === 'custom' ? block.cropAspectRatio : undefined} />;
+          case 'image': {
+            const first = <ProjectImage key={block.id} image={block.image} priority={index === 0} className={`project-${block.layout}`} aspectRatio={block.layout === 'custom' ? block.cropAspectRatio : undefined} />;
+            if (block.columns !== 2) return first;
+            const second = block.secondImage;
+            return <div key={block.id} className="project-image-row">
+              {first}
+              <ProjectImage image={second?.image ?? null} priority={index === 0} className={`project-${second?.layout ?? 'natural'}`} aspectRatio={second?.layout === 'custom' ? second.cropAspectRatio : undefined} />
+            </div>;
+          }
           case 'text': return block.text ? <p key={block.id} className="project-description">{block.text}</p> : null;
           case 'video': return block.src ? <AutoplayVideo key={block.id} className="project-video" src={block.src} aria-label={block.title || project.title} controls preload="metadata" /> : null;
           case 'embed': {

@@ -25,16 +25,22 @@ function image(value, allowVideo = false) {
   assert(/^\d{1,3}% \d{1,3}%$/.test(objectPosition) && objectPosition.split(' ').every((part) => parseInt(part) <= 100), 'Image position must be between 0 and 100%.');
   return { ...(isVideo ? { kind: 'video' } : {}), src, alt: string(value.alt, isVideo ? 'Video description' : 'Image description', 2000), objectPosition };
 }
+function galleryImage(value) {
+  assert(value && typeof value === 'object', 'Invalid gallery image.');
+  assert(['natural', 'hero', 'secondary', 'custom'].includes(value.layout), 'Invalid image layout.');
+  const ratio = value.cropAspectRatio;
+  assert(ratio === undefined || typeof ratio === 'number' && Number.isFinite(ratio) && ratio >= 0.125 && ratio <= 8, 'Crop proportions must be between 1:8 and 8:1.');
+  assert(value.layout !== 'custom' || ratio !== undefined, 'Choose a height for the custom crop.');
+  return { image: image(value.image), layout: value.layout, ...(value.layout === 'custom' ? { cropAspectRatio: ratio } : {}) };
+}
 function block(value) {
   assert(value && typeof value === 'object', 'Invalid content block.');
   const id = string(value.id, 'Block ID', 100);
   switch (value.kind) {
     case 'image': {
-      assert(['natural', 'hero', 'secondary', 'custom'].includes(value.layout), 'Invalid image layout.');
-      const ratio = value.cropAspectRatio;
-      assert(ratio === undefined || typeof ratio === 'number' && Number.isFinite(ratio) && ratio >= 0.125 && ratio <= 8, 'Crop proportions must be between 1:8 and 8:1.');
-      assert(value.layout !== 'custom' || ratio !== undefined, 'Choose a height for the custom crop.');
-      return { id, kind: 'image', image: image(value.image), layout: value.layout, ...(value.layout === 'custom' ? { cropAspectRatio: ratio } : {}) };
+      assert(value.columns === undefined || value.columns === 1 || value.columns === 2, 'Choose 1 or 2 images per row.');
+      assert(value.columns !== 2 || value.secondImage !== undefined, 'Add a second image slot for this row.');
+      return { id, kind: 'image', ...galleryImage(value), ...(value.columns !== undefined ? { columns: value.columns } : {}), ...(value.secondImage !== undefined ? { secondImage: galleryImage(value.secondImage) } : {}) };
     }
     case 'text': return { id, kind: 'text', text: string(value.text, 'Text block') };
     case 'video': {
@@ -101,6 +107,7 @@ export function referencedMedia(content) {
     if (project.collection === 'work' && project.hoverImage) paths.add(project.hoverImage.src);
     for (const block of project.blocks) {
       if (block.kind === 'image' && block.image) paths.add(block.image.src);
+      if (block.kind === 'image' && block.secondImage?.image) paths.add(block.secondImage.image.src);
       if (block.kind === 'video' && block.src) paths.add(block.src);
     }
   }
@@ -158,7 +165,17 @@ export function createStore(root) {
     publish: (revision) => serial(async () => {
       const state = await checkRevision(revision);
       const validated = validateContent(state.content);
-      const content = { ...validated, projects: validated.projects.filter((project) => project.visible) };
+      const content = { ...validated, projects: validated.projects.filter((project) => project.visible).map((project) => ({
+        ...project,
+        blocks: project.blocks.map((block) => {
+          // Keep a temporarily hidden second image in the draft only.
+          if (block.kind === 'image' && block.columns !== 2) {
+            const { secondImage, ...single } = block;
+            return single;
+          }
+          return block;
+        }),
+      })) };
       await checkMedia(content);
       await mkdir(mediaDir, { recursive: true });
       const names = referencedMedia(content);
