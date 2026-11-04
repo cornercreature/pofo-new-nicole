@@ -19,7 +19,10 @@ async function fixture(t) {
         block.image = null;
         if (block.secondImage) block.secondImage.image = null;
       }
-      if (block.kind === 'video') block.src = '';
+      if (block.kind === 'video') {
+        block.src = '';
+        if (block.secondVideo) block.secondVideo.src = '';
+      }
     }
   }
   await writeFile(join(root, 'content/published.json'), JSON.stringify(content));
@@ -242,4 +245,45 @@ test('mixed image rows retain both crops and publish only the active images', as
   await assert.rejects(store.save(invalid, restored.revision), /Missing upload/);
   delete invalid.projects[0].blocks[1].secondImage;
   assert.throws(() => validateContent(invalid), /second image slot/);
+});
+
+test('video pairs save and publish both files while single rows retain the second video privately', async (t) => {
+  const { root, store, published } = await fixture(t);
+  const bytes = Buffer.from([26, 69, 223, 163, 0, 0, 0, 0]);
+  const left = await store.upload(bytes, 'left.webm');
+  const right = await store.upload(bytes, 'right.webm');
+  const state = await store.read();
+  // Older single-video blocks retain their existing shape.
+  const single = { id: 'single', kind: 'video', src: '', title: '' };
+  const pair = { id: 'pair', kind: 'video', columns: 2, src: left.src, title: 'Left clip', secondVideo: { src: right.src, title: 'Right clip' } };
+  state.content.projects[0].blocks = [single, pair];
+  const saved = await store.save(state.content, state.revision);
+  assert.deepEqual((await createStore(root).read()).content.projects[0].blocks, [single, pair]);
+  await store.publish(saved.revision);
+  assert.deepEqual((await published()).projects[0].blocks, [single, pair]);
+  assert.deepEqual((await readdir(store.mediaDir)).sort(), [left.src.slice(7), right.src.slice(7)].sort());
+
+  saved.content.projects[0].blocks[1].columns = 1;
+  const collapsed = await store.save(saved.content, saved.revision);
+  await store.publish(collapsed.revision);
+  assert.deepEqual((await store.read()).content.projects[0].blocks[1].secondVideo, pair.secondVideo);
+  assert.equal((await published()).projects[0].blocks[1].secondVideo, undefined);
+  assert.deepEqual(await readdir(store.mediaDir), [left.src.slice(7)]);
+  collapsed.content.projects[0].blocks[1].columns = 2;
+  const restored = await store.save(collapsed.content, collapsed.revision);
+  await store.publish(restored.revision);
+  assert.deepEqual((await published()).projects[0].blocks[1], pair);
+
+  for (const columns of [0, 3, '2', null]) {
+    const invalid = structuredClone(restored.content);
+    invalid.projects[0].blocks[1].columns = columns;
+    assert.throws(() => validateContent(invalid), /1 or 2 videos/);
+  }
+  const invalid = structuredClone(restored.content);
+  invalid.projects[0].blocks[1].secondVideo.src = '/media/12345678-1234-1234-1234-123456789012-image.png';
+  assert.throws(() => validateContent(invalid), /MP4 or WebM/);
+  invalid.projects[0].blocks[1].secondVideo.src = '/media/12345678-1234-1234-1234-123456789012-missing.webm';
+  await assert.rejects(store.save(invalid, restored.revision), /Missing upload/);
+  delete invalid.projects[0].blocks[1].secondVideo;
+  assert.throws(() => validateContent(invalid), /second video slot/);
 });

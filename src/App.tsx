@@ -47,7 +47,15 @@ function ProjectPage({ project }: { project: Project }) {
             </div>;
           }
           case 'text': return block.text ? <p key={block.id} className="project-description">{block.text}</p> : null;
-          case 'video': return block.src ? <AutoplayVideo key={block.id} className="project-video" src={block.src} aria-label={block.title || project.title} controls preload="metadata" /> : null;
+          case 'video': {
+            const first = block.src ? <AutoplayVideo key={block.id} className="project-video" src={block.src} aria-label={block.title || project.title} controls preload="metadata" /> : null;
+            if (block.columns !== 2) return first;
+            const second = block.secondVideo;
+            return <div key={block.id} className="project-video-row">
+              {first ?? <div className="project-video-placeholder" aria-hidden="true" />}
+              {second?.src ? <AutoplayVideo className="project-video" src={second.src} aria-label={second.title || project.title} controls preload="metadata" /> : <div className="project-video-placeholder" aria-hidden="true" />}
+            </div>;
+          }
           case 'embed': {
             const src = getEmbedUrl(block.url);
             return src ? <iframe key={block.id} className="project-embed" src={src} title={block.title || project.title} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : null;

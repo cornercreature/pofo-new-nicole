@@ -33,6 +33,12 @@ function galleryImage(value) {
   assert(value.layout !== 'custom' || ratio !== undefined, 'Choose a height for the custom crop.');
   return { image: image(value.image), layout: value.layout, ...(value.layout === 'custom' ? { cropAspectRatio: ratio } : {}) };
 }
+function galleryVideo(value) {
+  assert(value && typeof value === 'object', 'Invalid gallery video.');
+  const src = value.src ? source(value.src) : '';
+  assert(!src || /\.(mp4|webm)$/i.test(src), 'Choose an MP4 or WebM video.');
+  return { src, title: string(value.title, 'Video title', 500) };
+}
 function block(value) {
   assert(value && typeof value === 'object', 'Invalid content block.');
   const id = string(value.id, 'Block ID', 100);
@@ -44,9 +50,9 @@ function block(value) {
     }
     case 'text': return { id, kind: 'text', text: string(value.text, 'Text block') };
     case 'video': {
-      const src = value.src ? source(value.src) : '';
-      assert(!src || /\.(mp4|webm)$/i.test(src), 'Choose an MP4 or WebM video.');
-      return { id, kind: 'video', src, title: string(value.title, 'Video title', 500) };
+      assert(value.columns === undefined || value.columns === 1 || value.columns === 2, 'Choose 1 or 2 videos per row.');
+      assert(value.columns !== 2 || value.secondVideo !== undefined, 'Add a second video slot for this row.');
+      return { id, kind: 'video', ...galleryVideo(value), ...(value.columns !== undefined ? { columns: value.columns } : {}), ...(value.secondVideo !== undefined ? { secondVideo: galleryVideo(value.secondVideo) } : {}) };
     }
     case 'embed': {
       const url = httpUrl(value.url, 'Embed URL');
@@ -109,6 +115,7 @@ export function referencedMedia(content) {
       if (block.kind === 'image' && block.image) paths.add(block.image.src);
       if (block.kind === 'image' && block.secondImage?.image) paths.add(block.secondImage.image.src);
       if (block.kind === 'video' && block.src) paths.add(block.src);
+      if (block.kind === 'video' && block.secondVideo?.src) paths.add(block.secondVideo.src);
     }
   }
   return [...paths].map((path) => path.match(mediaPattern)[1]);
@@ -168,9 +175,13 @@ export function createStore(root) {
       const content = { ...validated, projects: validated.projects.filter((project) => project.visible).map((project) => ({
         ...project,
         blocks: project.blocks.map((block) => {
-          // Keep a temporarily hidden second image in the draft only.
+          // Keep temporarily hidden second images and videos in the draft only.
           if (block.kind === 'image' && block.columns !== 2) {
             const { secondImage, ...single } = block;
+            return single;
+          }
+          if (block.kind === 'video' && block.columns !== 2) {
+            const { secondVideo, ...single } = block;
             return single;
           }
           return block;

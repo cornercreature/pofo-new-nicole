@@ -173,11 +173,96 @@
         "objectPosition": "100% 92%"
       },
       "hoverImage": {
-        "src": "/media/b95f442d-17bb-408a-9f3f-bdaa11ae6de2-IMGL9855.jpg",
+        "src": "/media/9cca0ed3-0fee-4685-b7f4-13333e9a5324-Screenshot-2026-11-03-at-11.56.52-PM.png",
         "alt": "",
         "objectPosition": "60% 50%"
       },
       "blocks": [
+        {
+          "id": "ba2d6a00-bde1-4692-9c90-ed185a260d1d",
+          "kind": "image",
+          "image": {
+            "src": "/media/9f39f717-097b-4584-859b-7f9f6a4dd74c-Screenshot-2026-11-03-at-12.11.40-PM.png",
+            "alt": "",
+            "objectPosition": "50% 100%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.7529,
+          "columns": 2,
+          "secondImage": {
+            "image": {
+              "src": "/media/bec30163-e00a-474f-a303-edb5145b7517-Screenshot-2026-11-03-at-12.11.55-PM.png",
+              "alt": "",
+              "objectPosition": "50% 100%"
+            },
+            "layout": "custom",
+            "cropAspectRatio": 0.7517
+          }
+        },
+        {
+          "id": "152a0849-4888-4091-9f39-ba9f3814a6f9",
+          "kind": "image",
+          "image": {
+            "src": "/media/af112e21-aebb-4588-a189-8264c43451b7-IMGL9855.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "a53353cd-3bd5-4e3d-adb2-5bac1a991413",
+          "kind": "image",
+          "image": {
+            "src": "/media/3173de96-825b-4ecd-9eda-6e91d47dae98-OpenM_260616_-----12.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.039
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": {
+            "src": "/media/7e53a148-e9b8-4a65-a1c9-10ef8044bb4a-Screenshot-2026-11-03-at-12.12.05-PM.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.974,
+          "columns": 2,
+          "secondImage": {
+            "image": {
+              "src": "/media/f39bc51a-b9b5-402f-9b65-9f30356516a6-Screenshot-2026-11-03-at-12.12.44-PM.png",
+              "alt": "",
+              "objectPosition": "50% 50%"
+            },
+            "layout": "custom",
+            "cropAspectRatio": 0.9682
+          }
+        },
+        {
+          "id": "5a33fa5b-e266-4e88-9877-1682855fc239",
+          "kind": "image",
+          "image": {
+            "src": "/media/da6c718c-0f3e-4e6d-aae4-47e75c9da398-pamphlet.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "ba90586f-31f9-46a9-8736-9d2465a4e624",
+          "kind": "image",
+          "image": {
+            "src": "/media/b0f38d86-ec58-4dd4-a1b2-3324bd56b6dd-Screenshot-2026-11-03-at-12.12.56-PM.png",
+            "alt": "",
+            "objectPosition": "50% 100%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.9046,
+          "columns": 1
+        },
         {
           "id": "hero",
           "kind": "image",
@@ -190,10 +275,14 @@
           "cropAspectRatio": 0.7412
         },
         {
-          "id": "secondary",
+          "id": "9b66259d-f5d2-4811-8f03-fae4a4a17ef9",
           "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "image": {
+            "src": "/media/59a0b5a2-d120-41e2-959f-e9cb2fc41d91-Screenshot-2026-11-03-at-12.13.09-PM.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
         }
       ]
     },
@@ -467,13 +556,26 @@
       "collection": "work",
       "category": "made",
       "visible": true,
-      "thumbnail": null,
-      "hoverImage": null,
+      "thumbnail": {
+        "kind": "video",
+        "src": "/media/679bd112-da2d-4f9f-92b5-900f90292ac9-video.mp4",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "hoverImage": {
+        "src": "/media/74757096-0829-4ee4-bb2b-148b259b3d6e-YI-use-mockup.png",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
       "blocks": [
         {
           "id": "hero",
           "kind": "image",
-          "image": null,
+          "image": {
+            "src": "/media/f3878ffa-6452-4966-a156-308eef82fa74-computers.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
           "layout": "hero"
         },
         {
@@ -482,10 +584,58 @@
           "text": "Inspired by 2000's and 90's internet aesthetics, Your Internet calls upon our obsession with nostalgia, play, and exclusivity to encourage the revival of leisurely slow web navigation, and the re-embrace of friend-network-based online interaction."
         },
         {
+          "id": "803a6663-de10-4ece-ba99-f7a90378ace2",
+          "kind": "video",
+          "src": "/media/af1d8e04-c68d-4c8e-8bc3-9c8fc6420733-CFYI.mp4",
+          "title": "",
+          "columns": 2,
+          "secondVideo": {
+            "src": "/media/01dd6feb-2ff9-4f33-a3e3-6ce37a1beaea-CFYW.mp4",
+            "title": ""
+          }
+        },
+        {
+          "id": "988d0b76-506f-4ae4-a880-91e220f2fdcb",
+          "kind": "image",
+          "image": {
+            "src": "/media/0c05505f-a9db-444d-bab3-d4b8e0cd5ed6-YIposters.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
           "id": "secondary",
           "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "image": {
+            "src": "/media/20e938c1-2675-4d52-bdcb-312ef071a06b-messaging.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.9573
+        },
+        {
+          "id": "4c33fec3-42fb-4a90-9335-8588619b1154",
+          "kind": "image",
+          "image": {
+            "src": "/media/a596892d-e124-4769-9fe1-3ec5fa778cdd-logotypedeet.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "5c1d58d6-8440-4e41-a209-7c9aeb161ed9",
+          "kind": "video",
+          "src": "/media/1821675c-11af-454c-9377-8c80c9bf396b-miimii.mp4",
+          "title": ""
+        },
+        {
+          "id": "ece16f43-fd7a-4deb-ba8b-afce82f19b94",
+          "kind": "video",
+          "src": "/media/92c3e856-8ff2-43f6-986c-6b50797bc270-ui-demo_2.mp4",
+          "title": ""
         }
       ]
     },
@@ -1515,6 +1665,163 @@
           "kind": "image",
           "image": {
             "src": "/media/bd44187f-9937-46b9-98a7-950416a92a5e-nine.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        }
+      ]
+    },
+    {
+      "id": "b44fb43c-f22e-4f50-a6bb-0733f953f66f",
+      "slug": "stay-and",
+      "title": "Stay and",
+      "client": "Hannah Frank (Brown University)",
+      "team": "Nina Li, Sheeon Chang",
+      "year": "",
+      "description": "Stay and is an awareness and resource campaign that targets parents and guardians of young OCD patients, that informs and advocates for involving exposure therapy in their child's OCD treatment plan.\n\nFor this project, I worked as an art director to collaboratively shape the identity of our campaign, as well as on the animation, and blind box toy's packaging and design.",
+      "type": [
+        "Identity",
+        "Product",
+        "Publication"
+      ],
+      "collection": "work",
+      "category": "made",
+      "visible": true,
+      "thumbnail": null,
+      "hoverImage": null,
+      "blocks": []
+    },
+    {
+      "id": "d5ffe8d9-21b0-4e6f-a33d-ff0244fd6c98",
+      "slug": "tvc",
+      "title": "Taiwan Video Club",
+      "client": "",
+      "team": "",
+      "year": "",
+      "description": "A translation of Lana Lin's short film, Taiwan Video Club, into artbook form. The film documents a first-generation immigrant's experience sharing home-recorded tapes of taiwanese dramas as she navigates homesickness, cultural identity, and nostalgia.",
+      "type": [
+        "Publication"
+      ],
+      "collection": "work",
+      "category": "made",
+      "visible": true,
+      "thumbnail": {
+        "kind": "video",
+        "src": "/media/5cad4cbb-c734-4cbd-8428-96d4d1af30fe-TVCscanvid.mp4",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "hoverImage": {
+        "src": "/media/29e683af-0820-42c7-b18b-083c42509d63-retroTVC1.png",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "blocks": [
+        {
+          "id": "413cad2e-2ad2-497f-b2e8-0decf4167a3c",
+          "kind": "image",
+          "image": {
+            "src": "/media/0bbab6f9-fe9b-4f1d-b12e-8d566d22def0-cover.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "5936669f-06a9-4852-b25b-52fb204445a0",
+          "kind": "image",
+          "image": {
+            "src": "/media/e4f12a64-c18f-4094-b17a-2a388c9d6c12-tvcspreads.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "5152fa47-14c5-4cde-8137-856c0077ac0a",
+          "kind": "image",
+          "image": {
+            "src": "/media/5d1222d4-7666-43b5-ba63-4d3f6dfd50c5-love.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "a8e372c7-b744-4af0-a799-e7d3c2278a82",
+          "kind": "image",
+          "image": {
+            "src": "/media/f76c2281-d669-46d9-be8e-64dd76043a6e-1.1.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "28e128c1-e87e-44e1-851c-ce0529eae0a5",
+          "kind": "image",
+          "image": {
+            "src": "/media/55b7f12d-057b-449d-9a22-8c925c01fb7b-center-2.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural",
+          "columns": 2,
+          "secondImage": {
+            "image": {
+              "src": "/media/f42d2d95-cdbe-4d14-9382-090bd736aa08-center1.png",
+              "alt": "",
+              "objectPosition": "50% 50%"
+            },
+            "layout": "natural"
+          }
+        },
+        {
+          "id": "e02e7345-7e4b-425f-9f5c-2111ea5b075d",
+          "kind": "image",
+          "image": {
+            "src": "/media/7be00092-696f-4c5e-b145-43db2a61e198-color2.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "47dda30c-638f-4062-97b5-fe9c46f435fe",
+          "kind": "image",
+          "image": {
+            "src": "/media/3a861830-8a58-4f34-afdf-a438afa6bfce-end.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "48e9cfda-9d8e-4435-8362-7543bfd25240",
+          "kind": "image",
+          "image": {
+            "src": "/media/a46cdee5-29c5-4a46-905c-8ff535f10761-very-famous.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "3594233b-bb92-4a08-9692-1a82470c5bc2",
+          "kind": "image",
+          "image": {
+            "src": "/media/6aac36a7-d0dc-49e7-b564-a7a030941857-letterandcard.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "e76e3fb5-6fda-4e80-9493-ebf16a63f1e0",
+          "kind": "image",
+          "image": {
+            "src": "/media/a840acb1-013e-4684-8b9b-448172a5fa82-Portfolio22.jpg",
             "alt": "",
             "objectPosition": "50% 50%"
           },

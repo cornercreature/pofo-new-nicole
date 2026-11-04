@@ -14,10 +14,11 @@ export interface GalleryImage {
   layout: 'natural' | 'hero' | 'secondary' | 'custom';
   cropAspectRatio?: number;
 }
+export interface GalleryVideo { src: string; title: string; }
 export type ContentBlock =
   | (GalleryImage & { id: string; kind: 'image'; columns?: 1 | 2; secondImage?: GalleryImage })
   | { id: string; kind: 'text'; text: string }
-  | { id: string; kind: 'video'; src: string; title: string }
+  | (GalleryVideo & { id: string; kind: 'video'; columns?: 1 | 2; secondVideo?: GalleryVideo })
   | { id: string; kind: 'embed'; url: string; title: string };
 export interface Project {
   id: string; slug: string; title: string; collection: 'work' | 'play'; category: PlayCategory;

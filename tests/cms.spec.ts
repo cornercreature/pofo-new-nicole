@@ -424,3 +424,91 @@ test('the CMS mixes single and paired image rows, previews mobile stacking, and 
   expect(blocks[1].secondImage.cropAspectRatio).toBeGreaterThan(0);
   await page.screenshot({ path: 'test-results/cms-image-rows.png' });
 });
+
+test('video rows preview equal columns, stack on phones, and preserve the second clip through save and reload', async ({ page, request }) => {
+  await page.goto('/cms/');
+  const bytes = await page.evaluate(async () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 120; canvas.height = 80;
+    const drawing = canvas.getContext('2d')!;
+    drawing.fillStyle = '#3184dd'; drawing.fillRect(0, 0, 120, 80);
+    const stream = canvas.captureStream(10);
+    const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8' });
+    const chunks: Blob[] = [];
+    recorder.ondataavailable = (event) => chunks.push(event.data);
+    await new Promise<void>((resolve) => {
+      recorder.onstop = () => resolve();
+      recorder.start();
+      setTimeout(() => { drawing.fillStyle = '#fc7555'; drawing.fillRect(0, 0, 60, 80); }, 100);
+      setTimeout(() => recorder.stop(), 350);
+    });
+    stream.getTracks().forEach((track) => track.stop());
+    return Array.from(new Uint8Array(await new Blob(chunks, { type: 'video/webm' }).arrayBuffer()));
+  });
+  await page.getByRole('button', { name: 'Add project', exact: true }).click();
+  await page.getByLabel('Project Name', { exact: true }).fill('Paired video study');
+  await page.getByRole('button', { name: '+ video', exact: true }).click();
+  const row = page.locator('.block-card').first();
+  const columns = row.getByLabel('Videos per row', { exact: true });
+  await expect(columns).toHaveValue('1');
+  await columns.selectOption('2');
+  const first = row.getByRole('group', { name: 'First video', exact: true });
+  const second = row.getByRole('group', { name: 'Second video', exact: true });
+  const preview = page.frameLocator('iframe[title="Live portfolio preview"]');
+  const pair = preview.locator('.project-video-row');
+  await expect(pair.locator('.project-video-placeholder')).toHaveCount(2);
+  await second.getByLabel('Upload second video', { exact: true }).setInputFiles({ name: 'pair-right.webm', mimeType: 'video/webm', buffer: Buffer.from(bytes) });
+  await second.getByLabel('Second video title', { exact: true }).fill('Right clip');
+  await expect(pair.locator('.project-video-placeholder')).toHaveCount(1);
+  await first.getByLabel('Upload video', { exact: true }).setInputFiles({ name: 'pair-left.webm', mimeType: 'video/webm', buffer: Buffer.from(bytes) });
+  await first.getByLabel('Video title', { exact: true }).fill('Left clip');
+  await expect(pair.locator('.project-video-placeholder')).toHaveCount(0);
+  await pair.scrollIntoViewIfNeeded();
+  const clips = pair.locator('video');
+  await expect(clips).toHaveCount(2);
+  await page.bringToFront();
+  await expect.poll(() => clips.evaluateAll((videos: HTMLVideoElement[]) => videos.map((video) => ({
+    ready: video.readyState >= 2, controls: video.controls, muted: video.muted, loop: video.loop, inline: video.playsInline, paused: video.paused,
+  })))).toEqual([1, 2].map(() => ({ ready: true, controls: true, muted: true, loop: true, inline: true, paused: false })));
+  await clips.first().evaluate((video: HTMLVideoElement) => video.pause());
+  await expect.poll(() => clips.last().evaluate((video: HTMLVideoElement) => !video.paused)).toBe(true);
+  for (const width of ['1440', '1024']) {
+    await page.getByLabel('Preview width', { exact: true }).selectOption(width);
+    await expect.poll(() => pair.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length)).toBe(2);
+    const sizes = await clips.evaluateAll((videos) => videos.map((video) => {
+      const { x, y, width, height } = video.getBoundingClientRect(); return { x, y, width, height };
+    }));
+    expect(sizes[0].y).toBe(sizes[1].y);
+    expect(sizes[0].width).toBeCloseTo(sizes[1].width, 1);
+    expect(sizes[1].x).toBeCloseTo(sizes[0].x + sizes[0].width + 10, 1);
+  }
+  await page.getByLabel('Preview width', { exact: true }).selectOption('390');
+  await expect.poll(() => pair.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length)).toBe(1);
+  const mobile = await clips.evaluateAll((videos) => videos.map((video) => {
+    const { x, y, width, height } = video.getBoundingClientRect(); return { x, y, width, height };
+  }));
+  expect(mobile[0].x).toBe(mobile[1].x);
+  expect(mobile[0].width).toBe(mobile[1].width);
+  expect(mobile[1].y).toBeCloseTo(mobile[0].y + mobile[0].height + 10, 1);
+  await page.getByLabel('Preview width', { exact: true }).selectOption('1440');
+  await columns.selectOption('1');
+  await expect(pair).toHaveCount(0);
+  await expect(preview.locator('.project-gallery video')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+  await page.reload();
+  await page.locator('.project-select').filter({ hasText: 'Paired video study' }).click();
+  await expect(columns).toHaveValue('1');
+  await columns.selectOption('2');
+  await expect(second.getByLabel('Second video file', { exact: true })).toHaveValue(/pair-right\.webm$/);
+  await expect(second.getByLabel('Second video title', { exact: true })).toHaveValue('Right clip');
+  await expect(pair.locator('video')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+  const state = await (await request.get('/api/content')).json();
+  const block = state.content.projects.find((project: Project) => project.title === 'Paired video study').blocks[0];
+  expect(block.columns).toBe(2);
+  expect(block.secondVideo.title).toBe('Right clip');
+  await columns.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'test-results/cms-video-rows.png' });
+});
