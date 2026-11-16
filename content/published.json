@@ -289,11 +289,11 @@
     {
       "id": "project-3",
       "slug": "nike",
-      "title": "NIKE 先锋领跑 (upon request)",
-      "client": "NIKE",
+      "title": "NIKE 先锋领跑",
+      "client": "NIKE China",
       "team": "AD Wang Meng\n@ FifTy Studio",
       "year": "2025",
-      "description": "先锋领跑 was a NIKE event held at Beijing Taikooli to promote the air max muse and air superfly. I worked under my art director Wang Meng to apply NIKE VC guidelines to a china-market context, creating production-ready files for signage, as well as spatial and digital assets (even a dj deck!).",
+      "description": "先锋领跑 was a NIKE event held at Beijing Taikooli to promote the air max muse and air superfly. We applied NIKE VC guidelines to a china-market context, creating production-ready files for signage, as well as spatial and digital assets (even a dj deck!).",
       "type": [
         "Identity"
       ],
@@ -301,17 +301,26 @@
       "category": "made",
       "visible": true,
       "thumbnail": {
-        "src": "/media/be341777-5fee-4896-90c9-08cda9cc949b---3.png",
+        "src": "/media/d16cd8d4-6a11-491e-b7cf-2ccee2ca2a7f-check-only-XL.jpeg",
         "alt": "",
         "objectPosition": "50% 50%"
       },
-      "hoverImage": null,
+      "hoverImage": {
+        "src": "/media/adb16f7e-329a-400c-8bee-9af7e21cac62-karina.jpeg",
+        "alt": "",
+        "objectPosition": "57% 81%"
+      },
       "blocks": [
         {
           "id": "hero",
           "kind": "image",
-          "image": null,
-          "layout": "hero"
+          "image": {
+            "src": "/media/75edf38b-18c5-4cde-92d6-b4e9dd4e03be-karina.jpeg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.6818
         },
         {
           "id": "description",
@@ -321,8 +330,44 @@
         {
           "id": "secondary",
           "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "image": {
+            "src": "/media/74f7ed88-89b8-4a21-a016-9c9d01f0db5a-2D3A7742--1-.JPG",
+            "alt": "",
+            "objectPosition": "50% 0%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.5779
+        },
+        {
+          "id": "477c9d46-78ec-4b25-a162-ac64569c878f",
+          "kind": "image",
+          "image": {
+            "src": "/media/a591c591-1a7a-4481-9811-63e935a6377b-2D3A6223--1-.JPG",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "f8c819a8-9c03-4ec0-936e-e039bd26fe03",
+          "kind": "image",
+          "image": {
+            "src": "/media/6c3a7410-2fbe-4afd-ac7b-5c0d3f049f60-2D3A6709--1-.JPG",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.6688
+        },
+        {
+          "id": "08b3fa67-1d16-4331-8610-e9bcaf4ae584",
+          "kind": "image",
+          "image": {
+            "src": "/media/cd68a10e-29de-44af-b217-124295110337-2D3A6230.JPG",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
         }
       ]
     },
@@ -520,25 +565,121 @@
       "collection": "play",
       "category": "made",
       "visible": true,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/867acd74-f5f9-4908-938b-153bca575032-IMG_2453.jpeg",
+        "alt": "",
+        "objectPosition": "50% 83%"
+      },
       "hoverImage": null,
       "blocks": [
         {
           "id": "hero",
           "kind": "image",
-          "image": null,
+          "image": {
+            "src": "/media/867acd74-f5f9-4908-938b-153bca575032-IMG_2453.jpeg",
+            "alt": "",
+            "objectPosition": "50% 60%"
+          },
           "layout": "hero"
+        }
+      ]
+    },
+    {
+      "id": "project-9",
+      "slug": "volume-one-exhibition",
+      "title": ". , ...",
+      "client": "v.1",
+      "team": "",
+      "year": "2026",
+      "description": "An identity independently made for v.1's inaugural editorial exhibition, for a look at the publication's experimental publishing throughout the years.",
+      "type": [
+        "Identity"
+      ],
+      "collection": "work",
+      "category": "made",
+      "visible": true,
+      "thumbnail": {
+        "src": "/media/c9a3caf7-ca04-4c16-9082-22b762304c4f-2035.jpg",
+        "alt": "",
+        "objectPosition": "50% 84%"
+      },
+      "hoverImage": {
+        "src": "/media/766062bb-0760-4d64-bc49-6ecffe04f0ab-2028.jpg",
+        "alt": "",
+        "objectPosition": "50% 34%"
+      },
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": {
+            "src": "/media/d97f1d34-a602-4f26-89ba-6be4ee3571e0-exhibition-main.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.5853
         },
         {
-          "id": "description",
-          "kind": "text",
-          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+          "id": "77c6aaa3-6db4-41e7-a4f7-fa9042fbe51c",
+          "kind": "image",
+          "image": {
+            "src": "/media/21787ecd-4eae-450e-9399-82b61708da87-50D9CC89-137B-4620-AA1C-CAC70CF51582_1_105_c.jpeg",
+            "alt": "",
+            "objectPosition": "50% 100%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.4862,
+          "columns": 2,
+          "secondImage": {
+            "image": {
+              "src": "/media/9e2158ff-2076-433a-a841-7dac9f23d6bc-R0060415.JPG",
+              "alt": "",
+              "objectPosition": "50% 50%"
+            },
+            "layout": "natural"
+          }
         },
         {
           "id": "secondary",
           "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "image": {
+            "src": "/media/8321078b-d4d3-47f0-a3d3-bb3fc89d8184-2029.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.3786
+        },
+        {
+          "id": "7c73b506-906d-4342-9175-fee28674bedf",
+          "kind": "image",
+          "image": {
+            "src": "/media/6d106999-cb61-4e7f-bcaa-a11051b30ed9-2030.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "b9e7a1c6-c935-44be-a478-1558b1400ec2",
+          "kind": "image",
+          "image": {
+            "src": "/media/d9db11f7-227c-4259-8981-ab1089f94084-2031.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "8ca76b45-2413-41f5-9a92-1ffa0eb0781c",
+          "kind": "image",
+          "image": {
+            "src": "/media/f1d95205-76fe-41a0-b5e5-ad4ac24a64e9-2028.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
         }
       ]
     },
@@ -1688,9 +1829,91 @@
       "collection": "work",
       "category": "made",
       "visible": true,
-      "thumbnail": null,
-      "hoverImage": null,
-      "blocks": []
+      "thumbnail": {
+        "src": "/media/5f73c798-2238-445d-8012-7f863ed53a1c-stayandmark.jpeg",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "hoverImage": {
+        "src": "/media/c0c1d845-5efa-41fc-99cf-854dbd1eaa87-stayandmockup5.jpeg",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "blocks": [
+        {
+          "id": "6b85152f-8f96-4b8e-b364-ac4387d3d513",
+          "kind": "embed",
+          "url": "https://vimeo.com/1247163875?share=copy&fl=sv&fe=ci",
+          "title": "Stayand OCD eduvid"
+        },
+        {
+          "id": "9919ed57-f0ed-4978-8dce-8caf19be9d63",
+          "kind": "image",
+          "image": {
+            "src": "/media/1e50a847-10c0-42a9-961a-a32e843523e1-DSCF1044.JPG",
+            "alt": "",
+            "objectPosition": "50% 0%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.7418
+        },
+        {
+          "id": "1dbb0a10-3b38-4658-8c63-960056bb7feb",
+          "kind": "text",
+          "text": "Blind box keychains featuring Olli, our campaign mascot, that are inspired by the mechanisms of exposure therapy."
+        },
+        {
+          "id": "3c73d0e8-d549-4afd-8781-69715016b21f",
+          "kind": "image",
+          "image": {
+            "src": "/media/5fb3a366-2a76-4796-a523-0c9f6dc8c442-stayandmockup5.jpeg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "0abf5381-07a3-465c-b3f2-607ceb6cccc2",
+          "kind": "image",
+          "image": {
+            "src": "/media/47d5fc5d-fb61-4328-8f28-ae17fa7984b9-mockup4.jpeg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "7a2cea89-579d-4aa5-8d31-7d3997d570e8",
+          "kind": "image",
+          "image": {
+            "src": "/media/f9bd5557-129e-4586-96f8-64fe48abf136-mockup2.jpeg",
+            "alt": "",
+            "objectPosition": "50% 41%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.6529
+        },
+        {
+          "id": "5dc3fc05-24a8-4ba5-b532-44daac4dee2d",
+          "kind": "image",
+          "image": {
+            "src": "/media/298ede3d-84c7-41c8-8cfd-c37775942237-ocdspread1.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "03b6839c-2861-4f47-a2b0-a008af67cca6",
+          "kind": "image",
+          "image": {
+            "src": "/media/9594a07b-5772-4928-b889-733099d10a63-stayandwhole.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        }
+      ]
     },
     {
       "id": "d5ffe8d9-21b0-4e6f-a33d-ff0244fd6c98",
@@ -1826,6 +2049,52 @@
             "objectPosition": "50% 50%"
           },
           "layout": "natural"
+        }
+      ]
+    },
+    {
+      "id": "b35b6ea0-75a6-4809-868f-6bc24e1a0cdd",
+      "slug": "motion-graphics",
+      "title": "assorted motion graphics",
+      "client": "",
+      "team": "",
+      "year": "2025-present",
+      "description": "",
+      "type": [
+        "Motion"
+      ],
+      "collection": "work",
+      "category": "made",
+      "visible": true,
+      "thumbnail": {
+        "kind": "video",
+        "src": "/media/bf5736b9-101d-4528-9749-963d1dcb480c-Complicated-FF.mp4",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "hoverImage": null,
+      "blocks": [
+        {
+          "id": "1af44f2a-403a-40ff-9fe2-f1889ccfeb9c",
+          "kind": "video",
+          "src": "/media/bf5736b9-101d-4528-9749-963d1dcb480c-Complicated-FF.mp4",
+          "title": ""
+        },
+        {
+          "id": "bbc9d188-64b9-44bd-a10f-f397bd1f978f",
+          "kind": "image",
+          "image": {
+            "src": "/media/5d63b8d3-e392-465e-9b58-89ecf1b5bce5-Charm--cute-.gif",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "396b75df-d693-4ea6-820f-4080dc7f7167",
+          "kind": "video",
+          "src": "/media/17f6b57f-5660-4113-893c-42addab995e2-nicole-sun-katamari-wiki.mp4",
+          "title": ""
         }
       ]
     }
