@@ -37,7 +37,6 @@
         "Publication"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "kind": "video",
@@ -161,7 +160,6 @@
         "Motion"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "kind": "video",
@@ -295,7 +293,6 @@
         "Identity"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "src": "/media/d16cd8d4-6a11-491e-b7cf-2ccee2ca2a7f-check-only-XL.jpeg",
@@ -380,7 +377,6 @@
         "Identity"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "src": "/media/e5efd6ea-97d0-4615-9236-5b1ef6170a62-thumbnail.png",
@@ -485,7 +481,6 @@
         "Digital"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "kind": "video",
@@ -560,7 +555,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "src": "/media/867acd74-f5f9-4908-938b-153bca575032-IMG_2453.jpeg",
@@ -593,7 +587,6 @@
         "Identity"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "src": "/media/c9a3caf7-ca04-4c16-9082-22b762304c4f-2035.jpg",
@@ -692,7 +685,6 @@
         "Identity"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "kind": "video",
@@ -789,7 +781,6 @@
         "Motion"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "kind": "video",
@@ -825,7 +816,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -861,7 +851,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -897,7 +886,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -933,7 +921,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -969,7 +956,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1005,7 +991,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1041,7 +1026,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1077,7 +1061,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1113,7 +1096,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1149,7 +1131,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1185,7 +1166,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1221,7 +1201,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1257,7 +1236,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1293,7 +1271,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1329,7 +1306,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1365,7 +1341,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1401,7 +1376,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1437,7 +1411,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1473,7 +1446,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1509,7 +1481,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1545,7 +1516,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1581,7 +1551,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1617,7 +1586,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1653,7 +1621,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1689,7 +1656,6 @@
         "Publication"
       ],
       "collection": "play",
-      "category": "made",
       "visible": true,
       "thumbnail": null,
       "hoverImage": null,
@@ -1725,7 +1691,6 @@
         "Publication"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "src": "/media/7b1c87ef-caa6-4c3e-9f5b-32f37880ff92-one.jpg",
@@ -1824,7 +1789,6 @@
         "Publication"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "src": "/media/5f73c798-2238-445d-8012-7f863ed53a1c-stayandmark.jpeg",
@@ -1924,7 +1888,6 @@
         "Publication"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "kind": "video",
@@ -2061,7 +2024,6 @@
         "Motion"
       ],
       "collection": "work",
-      "category": "made",
       "visible": true,
       "thumbnail": {
         "kind": "video",

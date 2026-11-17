@@ -220,20 +220,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Play responds to the space left beside About as well as the window width. */
 .play-page { container-type: inline-size; }
-.play-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 4rem;
-  margin: 0;
-  padding: 0 var(--page-inset) 1.25rem;
-  list-style: none;
-  font-size: 0.875rem;
-  line-height: 0.8125rem;
-}
-.play-legend li { display: flex; align-items: center; gap: 0.625rem; }
-.play-legend li:first-child span { min-width: 6.3125rem; }
-.play-legend li:last-child span { min-width: 6rem; }
-.play-category-marker { display: block; flex: none; }
 .play-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem 2.5rem; padding-bottom: 0; }
 .project-card--play .project-link { gap: 0.625rem; }
 .project-card--play .project-image { aspect-ratio: 233 / 186; }

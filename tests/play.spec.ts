@@ -12,19 +12,14 @@ test('Play matches the desktop grid and links each card to its own detail page',
   await expect(page.getByRole('link', { name: 'Play', exact: true })).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.play-grid .project-card')).toHaveCount(25);
   await expect(page.locator('.play-grid .project-caption p')).toHaveCount(0);
-  await expect(page.locator('.play-legend')).toHaveText('Things I madeThings I Like');
-  await expect(page.locator('.play-legend button, .play-legend a')).toHaveCount(0);
+  await expect(page.locator('.play-legend')).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
   const first = await page.locator('.play-grid .project-image').first().boundingBox();
   expect(first?.x).toBe(60);
-  expect(first?.y).toBe(112);
+  expect(first?.y).toBe(79);
   expect(first?.width).toBeCloseTo(232.2, 1);
   expect(first?.height).toBeCloseTo(185.36, 1);
-  const markerSizes = await page.locator('.play-category-marker').evaluateAll((markers) => markers.map((marker) => {
-    const image = marker as HTMLImageElement;
-    return { loaded: image.complete && image.naturalWidth > 0, width: image.getBoundingClientRect().width, height: image.getBoundingClientRect().height };
-  }));
-  expect(markerSizes.every(({ loaded, width, height }) => loaded && width === 12 && height === 12)).toBe(true);
+  await expect(page.locator('.play-category-marker')).toHaveCount(0);
   const links = await page.locator('.play-grid .project-link').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')));
   expect(new Set(links).size).toBe(25);
   await page.screenshot({ path: 'test-results/play-desktop.png' });

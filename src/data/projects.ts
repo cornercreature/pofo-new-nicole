@@ -4,11 +4,6 @@ export interface ProjectImageData { src: string; alt: string; srcSet?: string; o
 export interface ProjectVideoData { kind: 'video'; src: string; alt: string; objectPosition?: string; }
 export type ProjectMediaData = ProjectImageData | ProjectVideoData;
 export function isVideoMedia(media: ProjectMediaData): media is ProjectVideoData { return 'kind' in media && media.kind === 'video'; }
-export const playCategories = {
-  made: { label: 'Things I made', marker: '/images/play-made.svg' },
-  liked: { label: 'Things I Like', marker: '/images/play-liked.svg' },
-} as const;
-export type PlayCategory = keyof typeof playCategories;
 export interface GalleryImage {
   image: ProjectImageData | null;
   layout: 'natural' | 'hero' | 'secondary' | 'custom';
@@ -21,7 +16,7 @@ export type ContentBlock =
   | (GalleryVideo & { id: string; kind: 'video'; columns?: 1 | 2; secondVideo?: GalleryVideo })
   | { id: string; kind: 'embed'; url: string; title: string };
 export interface Project {
-  id: string; slug: string; title: string; collection: 'work' | 'play'; category: PlayCategory;
+  id: string; slug: string; title: string; collection: 'work' | 'play';
   // Single strings remain supported for existing published content and local drafts.
   type: ProjectType[] | ProjectType | ''; year?: string; client: string; team: string; description?: string; visible: boolean;
   thumbnail: ProjectMediaData | null; hoverImage?: ProjectMediaData | null; blocks: ContentBlock[];

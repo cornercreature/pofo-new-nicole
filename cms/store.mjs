@@ -87,12 +87,11 @@ export function validateContent(value) {
     assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) && project.slug.length < 150, 'URL slug must use lowercase letters, numbers, and hyphens.');
     assert(project.title.trim(), 'Project Name is required.');
     assert(['work', 'play'].includes(entry.collection), 'Choose Work or Play.');
-    assert(['made', 'liked'].includes(entry.category), 'Choose a Play category.');
     const selectedTypes = Array.isArray(entry.type) ? entry.type : entry.type === '' ? [] : [entry.type];
     assert(selectedTypes.every((type) => types.includes(type)), 'Choose valid project Types.');
     project.type = [...new Set(selectedTypes)];
     assert(typeof entry.visible === 'boolean', 'Invalid publication setting.');
-    Object.assign(project, { collection: entry.collection, category: entry.category, visible: entry.visible });
+    Object.assign(project, { collection: entry.collection, visible: entry.visible });
     const path = `${project.collection}/${project.slug}`;
     assert(!paths.has(path), `Duplicate project URL: ${path}`); paths.add(path);
     project.thumbnail = image(entry.thumbnail, true);
