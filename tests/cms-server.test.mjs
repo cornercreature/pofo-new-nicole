@@ -115,9 +115,9 @@ test('validation rejects unsafe URLs, duplicate routes, missing files, and disgu
   const { store } = await fixture(t);
   const state = await store.read();
   const content = structuredClone(state.content);
-  content.site.portalUrl = 'javascript:alert(1)';
+  content.site.socials.push({ label: 'Unsafe link', url: 'javascript:alert(1)' });
   assert.throws(() => validateContent(content), /http/);
-  content.site.portalUrl = '';
+  content.site.socials.pop();
   content.projects[1].slug = content.projects[0].slug;
   assert.throws(() => validateContent(content), /Duplicate/);
   await assert.rejects(store.upload(Buffer.from('<script>alert(1)</script>'), 'fake.png'), /Upload a/);

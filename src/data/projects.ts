@@ -28,8 +28,8 @@ export interface Project {
 }
 export interface SiteContent {
   name: string; expandedName: string; bio: string; email: string;
-  socials: { label: string; url: string }[]; ascii: string;
-  workLabel: string; playLabel: string; portalLabel: string; portalUrl: string;
+  socials: { label: string; url: string }[];
+  workLabel: string; playLabel: string;
   footerLeft: string; footerRight: string;
 }
 export interface PortfolioContent { version: 1; site: SiteContent; projects: Project[]; }

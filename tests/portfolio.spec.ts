@@ -16,14 +16,14 @@ test('homepage matches desktop geometry and opens the project detail', async ({ 
   const secondRow = await page.locator('.project-image').nth(3).boundingBox();
   expect(secondRow?.y).toBeCloseTo(473.09, 0);
   await expect(page.getByRole('banner')).toHaveCount(1);
-  await expect(page.getByRole('navigation')).toHaveText('WorkPlayWeb Portal');
+  await expect(page.getByRole('navigation')).toHaveText('WorkPlay');
   await page.screenshot({ path: 'test-results/home-desktop.png' });
   await page.screenshot({ path: 'test-results/home-full.png', fullPage: true });
   await page.locator('.project-link').first().click();
   await expect(page).toHaveURL(/\/work\/risd-yearbook-2027-1$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('RISD YEARBOOK 2027');
   await expect(page.getByRole('banner')).toHaveCount(1);
-  await expect(page.getByRole('navigation')).toHaveText('WorkPlayWeb Portal');
+  await expect(page.getByRole('navigation')).toHaveText('WorkPlay');
   await page.screenshot({ path: 'test-results/project-desktop.png' });
   await page.getByRole('link', { name: '← back', exact: true }).click();
   await expect(page).toHaveURL('/');

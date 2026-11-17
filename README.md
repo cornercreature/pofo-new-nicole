@@ -35,7 +35,7 @@ npm run preview
 
 Deploy the resulting `dist/` folder. Configure the host to serve `index.html` for both `/work/*` and `/play/*`, including `/play`, so directly opened project links work. Publishing in the CMS does **not** deploy the website.
 
-**Site content** edits the name, expanded header name, biography, email, social links, navigation labels, and Web Portal link. Empty social URLs remain text labels. Every page has live footer clocks: New York time (including daylight saving) “for me” and the visitor’s browser timezone “for you”, both in hours and minutes with AM/PM. The clocks update automatically and do not request location access.
+**Site content** edits the name, expanded header name, biography, email, social links, navigation labels. Empty social URLs remain text labels. Every page has live footer clocks: New York time (including daylight saving) “for me” and the visitor’s browser timezone “for you”, both in hours and minutes with AM/PM. The clocks update automatically and do not request location access.
 
 ## Media and local storage
 

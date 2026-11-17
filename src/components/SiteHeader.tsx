@@ -25,8 +25,6 @@ export function SiteHeader({ about }: { about: AboutPanelController }) {
       <nav className="site-nav" aria-label="Main navigation">
         <a href={portfolioHref('/')} aria-current={window.location.pathname === '/' ? 'page' : undefined}>{site.workLabel}</a>
         <a href={portfolioHref('/play')} aria-current={window.location.pathname.replace(/\/$/, '') === '/play' ? 'page' : undefined}>{site.playLabel}</a>
-        {/* Destination will be wired when the Web Portal content is specified. */}
-        {site.portalUrl ? <a href={site.portalUrl}>{site.portalLabel}</a> : <span>{site.portalLabel}</span>}
       </nav>
     </header>
   );

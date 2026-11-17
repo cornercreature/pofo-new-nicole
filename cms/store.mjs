@@ -70,10 +70,9 @@ function block(value) {
 export function validateContent(value) {
   assert(value && value.version === 1 && value.site && Array.isArray(value.projects), 'Invalid content document.');
   const site = {};
-  for (const key of ['name', 'expandedName', 'bio', 'email', 'ascii', 'workLabel', 'playLabel', 'portalLabel', 'footerLeft', 'footerRight']) site[key] = string(value.site[key], key);
+  for (const key of ['name', 'expandedName', 'bio', 'email', 'workLabel', 'playLabel', 'footerLeft', 'footerRight']) site[key] = string(value.site[key], key);
   assert(site.name.trim(), 'Site name is required.');
   assert(!site.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.email), 'Enter a valid email address.');
-  site.portalUrl = httpUrl(value.site.portalUrl, 'Web Portal URL');
   assert(Array.isArray(value.site.socials) && value.site.socials.length <= 30, 'Too many social links.');
   site.socials = value.site.socials.map((item) => ({ label: string(item.label, 'Social label', 200), url: httpUrl(item.url, 'Social URL') }));
   assert(value.projects.length <= 1000, 'Maximum 1,000 projects.');

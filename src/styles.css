@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .site-nav {
   display: flex;
   align-items: center;
-  width: 17.4375rem;
+  width: max-content;
   gap: 0.625rem;
 }
 
@@ -103,7 +103,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .site-nav > :first-child { width: 4.375rem; }
 .site-nav > :nth-child(2) { width: 4.3125rem; }
-.site-nav > :last-child { width: 7.5rem; }
 
 .project-grid, .play-grid {
   display: grid;
