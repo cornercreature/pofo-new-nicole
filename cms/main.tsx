@@ -22,6 +22,36 @@ function move<T>(items: T[], index: number, offset: number) {
   [next[index], next[target]] = [next[target], next[index]];
   return next;
 }
+
+function ImageChoices({ media, value, onChange, label }: {
+  media: Media[]; value: string; onChange: (src: string) => void; label: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const images = media.filter(item => item.kind === 'image');
+  if (!images.length) return null;
+
+  return <div className="image-choices">
+    <button type="button" ref={toggle} aria-label={`Browse images for ${label}`} aria-expanded={open} aria-controls={id}
+      onClick={() => setOpen(!open)}>Browse images</button>
+    <div id={id} hidden={!open}>
+      {open && <div className="image-choices-grid" role="group" aria-label={`Images for ${label}`}>
+        {images.map(item => (
+          <button type="button" key={item.src} aria-pressed={value === item.src} title={item.name} onClick={() => {
+            onChange(item.src);
+            setOpen(false);
+            toggle.current?.focus();
+          }}>
+            <img src={item.src} alt="" loading="lazy" decoding="async" />
+            <span>{item.name}</span>
+          </button>
+        ))}
+      </div>}
+    </div>
+  </div>;
+}
+
 function Preview({ content, path, width }: { content: PortfolioContent; path: string; width: number }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const surface = useRef<HTMLDivElement>(null);
@@ -119,6 +149,7 @@ function Editor() {
   function mediaPicker(kind: 'image' | 'video' | 'media', src: string, onChange: (src: string) => void, label: string, showPreview = true, uploadLabel = `Upload ${kind}`) {
     return <div className="media-picker">
       <Field label={label}><select value={src} onChange={(event) => onChange(event.target.value)}><option value="">No file selected</option>{media.filter((item) => kind === 'media' || item.kind === kind).map((item) => <option key={item.src} value={item.src}>{item.name}</option>)}</select></Field>
+      {kind !== 'video' && <ImageChoices media={media} value={src} onChange={onChange} label={label} />}
       <Field label={uploadLabel} hint="Stored locally. Up to 100 MB per file."><input type="file" disabled={busy || uploads > 0} accept={kind === 'media' ? '.png,.jpg,.jpeg,.gif,.webp,.avif,.mp4,.webm' : kind === 'image' ? '.png,.jpg,.jpeg,.gif,.webp,.avif' : '.mp4,.webm'} onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload(file, (item) => onChange(item.src)); event.target.value = ''; }} /></Field>
       {src && showPreview && (kind === 'image' ? <img className="media-thumb" src={src} alt="Selected upload" /> : <video className="media-thumb" src={src} controls autoPlay muted loop playsInline preload="metadata" />)}
     </div>;

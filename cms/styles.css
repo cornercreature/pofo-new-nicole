@@ -135,6 +135,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .type-choices .checkbox-field { margin: 0; }
 .checkbox-field input { accent-color: #000; margin-top: .125rem; flex: none; }
 .media-thumb { width: 100%; max-height: 11rem; object-fit: contain; background: var(--cms-placeholder); margin-bottom: 1rem; }
+.image-choices { margin: -.75rem 0 1.25rem; }
+.image-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(6rem, 100%), 1fr));
+  gap: .5rem;
+  margin-top: .5rem;
+  padding: .375rem;
+  max-height: 18rem;
+  overflow: auto;
+}
+.image-choices-grid button { min-width: 0; padding: .25rem; text-align: left; }
+.image-choices-grid button[aria-pressed='true'] { border-color: #000; box-shadow: inset 0 0 0 1px #000; }
+.image-choices-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--cms-hover); }
+.image-choices-grid span { display: block; padding: .25rem; font-size: .75rem; overflow-wrap: anywhere; }
 .crop-focus { margin-bottom: 1.25rem; }
 .crop-focus-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; font-size: .875rem; }
 .crop-focus-preview { display: block; position: relative; width: 100%; padding: 0; overflow: hidden; border-radius: var(--cms-radius); background: var(--cms-placeholder); cursor: grab; touch-action: none; user-select: none; }
