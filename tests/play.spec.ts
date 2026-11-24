@@ -1,8 +1,12 @@
 import { expect, test } from '@playwright/test';
+import published from '../content/published.json' with { type: 'json' };
+
+const visibleProjects = published.projects.filter(project => project.visible);
+const playProjects = visibleProjects.filter(project => project.collection === 'play');
 
 test.use({ viewport: { width: 1441, height: 921 } });
 
-test('Play matches the desktop grid and links each card to its own detail page', async ({ page }) => {
+test('Play shows projects inline on the desktop grid', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
@@ -10,33 +14,40 @@ test('Play matches the desktop grid and links each card to its own detail page',
   await expect(page).toHaveURL('/play');
   await expect(page).toHaveTitle('Nicole Sun — Play');
   await expect(page.getByRole('link', { name: 'Play', exact: true })).toHaveAttribute('aria-current', 'page');
-  await expect(page.locator('.play-grid .project-card')).toHaveCount(25);
-  await expect(page.locator('.play-grid .project-caption p')).toHaveCount(0);
+  await expect(page.locator('.play-grid .project-card')).toHaveCount(playProjects.length);
+  for (const [index, project] of playProjects.entries()) {
+    const card = page.locator('.play-column').nth(index % 2).locator('.project-card').nth(Math.floor(index / 2));
+    const description = project.description?.trim() || project.blocks.find(block => block.kind === 'text' && block.text?.trim())?.text?.trim();
+    const paragraph = card.locator('.play-description');
+    if (description) {
+      await expect(paragraph).toHaveText(description);
+      await expect(paragraph).toHaveCSS('text-align', 'left');
+      await expect(paragraph).toHaveCSS('font-size', '12px');
+    } else {
+      await expect(paragraph).toHaveCount(0);
+    }
+  }
   await expect(page.locator('.play-legend')).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
   const first = await page.locator('.play-grid .project-image').first().boundingBox();
   expect(first?.x).toBe(60);
-  expect(first?.y).toBe(79);
-  expect(first?.width).toBeCloseTo(232.2, 1);
-  expect(first?.height).toBeCloseTo(185.36, 1);
+  const caption = await page.locator('.play-grid .project-caption').first().boundingBox();
+  expect(caption?.y).toBe(79);
+  expect(first!.y - (caption!.y + caption!.height)).toBeCloseTo(10, 1);
+  expect(first?.width).toBeCloseTo(642.5, 1);
   await expect(page.locator('.play-category-marker')).toHaveCount(0);
-  const links = await page.locator('.play-grid .project-link').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')));
-  expect(new Set(links).size).toBe(25);
+  await expect(page.locator('.play-grid').getByRole('link')).toHaveCount(0);
   await page.screenshot({ path: 'test-results/play-desktop.png' });
   await page.screenshot({ path: 'test-results/play-full.png', fullPage: true });
-  await page.locator('.play-grid .project-link').first().click();
-  await expect(page).toHaveURL('/play/play-1');
-  await expect(page.locator('.project-detail h1')).toHaveText('RISD YEARBOOK 2027');
-  await page.reload();
-  await expect(page.locator('.project-detail')).toBeVisible();
-  await page.getByRole('link', { name: '← back', exact: true }).click();
+  await page.locator('.play-grid .project-name').first().click();
+  await page.locator('.play-grid .project-image').first().click();
   await expect(page).toHaveURL('/play');
   await page.getByRole('link', { name: 'Work', exact: true }).click();
-  await expect(page.locator('.project-grid .project-card')).toHaveCount(9);
+  await expect(page.locator('.project-grid .project-card')).toHaveCount(visibleProjects.filter(project => project.collection === 'work').length);
   expect(errors).toEqual([]);
 });
 
-test('Play reflows beside About and keeps the pin through detail navigation', async ({ page }) => {
+test('Play galleries stay inline beside the pinned About panel', async ({ page }) => {
   await page.goto('/play');
   const trigger = page.locator('.site-name');
   await trigger.click();
@@ -44,19 +55,16 @@ test('Play reflows beside About and keeps the pin through detail navigation', as
   await expect(trigger).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.site-content')).toHaveCSS('margin-left', '433px');
   const columns = () => page.locator('.play-grid').evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
-  await expect.poll(columns).toBe(4);
+  await expect.poll(columns).toBe(2);
+  const first = await page.locator('.play-grid .project-image').first().boundingBox();
+  expect(first?.x).toBe(441);
+  expect(first?.width).toBeCloseTo(457, 1);
   await page.screenshot({ path: 'test-results/play-about.png' });
-  await page.locator('.play-grid .project-link').first().click();
-  await expect(trigger).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('link', { name: '← back', exact: true }).click();
-  await expect(page).toHaveURL('/play');
-  await expect(trigger).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.play-grid').getByRole('link')).toHaveCount(0);
   for (const width of [1280, 1100, 1024, 900, 768]) {
     await page.setViewportSize({ width, height: 921 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    const contentWidth = await page.locator('.play-page').evaluate((element) => element.clientWidth);
-    const expectedColumns = contentWidth <= 480 ? 1 : contentWidth <= 750 ? 2 : contentWidth <= 1000 ? 3 : 4;
-    await expect.poll(columns).toBe(expectedColumns);
+    await expect.poll(columns).toBe(2);
   }
 });
 
@@ -66,7 +74,15 @@ test('Play supports direct entry and narrower windows', async ({ page }) => {
   for (const width of [1280, 1024, 900, 768, 600, 390]) {
     await page.setViewportSize({ width, height: 921 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const grid = page.locator('.play-grid');
+    await expect.poll(() => grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width <= 480 ? 1 : 2);
+    await expect(grid.locator('.play-column')).toHaveCount(width <= 699 ? 0 : 2);
+    await expect(grid.locator('.play-gallery')).toHaveCount(playProjects.length);
+    await expect(grid.getByRole('link')).toHaveCount(0);
   }
+  await page.goto(`/play/${playProjects[0].slug}`);
+  await expect(page).toHaveURL('/play');
+  await expect(page.locator('.play-grid')).toBeVisible();
   await page.goto('/play/missing');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 });

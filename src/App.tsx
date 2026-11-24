@@ -1,10 +1,10 @@
+import { useEffect } from 'react';
 import { ProjectCard } from './components/ProjectCard';
-import { ProjectImage } from './components/ProjectImage';
-import { AutoplayVideo } from './components/AutoplayVideo';
+import { GalleryBlock } from './components/GalleryBlock';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { PlayPage } from './components/PlayPage';
-import { getEmbedUrl, getProjectPath, getProjectTypes, type Project } from './data/projects';
+import { getProjectTypes, type Project } from './data/projects';
 import { isDraftPreview, portfolioHref, useContent } from './data/ContentContext';
 import { useAboutPanel } from './hooks/useAboutPanel';
 
@@ -32,36 +32,12 @@ function ProjectPage({ project }: { project: Project }) {
         {project.year?.trim() && <p> YEAR <br></br> {project.year}</p>}
       </div>
       {project.description?.trim() && <p className="project-summary">{project.description}</p>}
-      <div className="project-back"><a href={portfolioHref(project.collection === 'play' ? '/play' : '/')}>← back</a></div>
+      <div className="project-back"><a href={portfolioHref('/')}>← back</a></div>
     </aside>
     <div className="project-gallery" role="region" aria-label="Project gallery" tabIndex={0}>
-      {project.blocks.map((block, index) => {
-        switch (block.kind) {
-          case 'image': {
-            const first = <ProjectImage key={block.id} image={block.image} priority={index === 0} className={`project-${block.layout}`} aspectRatio={block.layout === 'custom' ? block.cropAspectRatio : undefined} />;
-            if (block.columns !== 2) return first;
-            const second = block.secondImage;
-            return <div key={block.id} className="project-image-row">
-              {first}
-              <ProjectImage image={second?.image ?? null} priority={index === 0} className={`project-${second?.layout ?? 'natural'}`} aspectRatio={second?.layout === 'custom' ? second.cropAspectRatio : undefined} />
-            </div>;
-          }
-          case 'text': return block.text ? <p key={block.id} className="project-description">{block.text}</p> : null;
-          case 'video': {
-            const first = block.src ? <AutoplayVideo key={block.id} className="project-video" src={block.src} aria-label={block.title || project.title} controls preload="metadata" /> : null;
-            if (block.columns !== 2) return first;
-            const second = block.secondVideo;
-            return <div key={block.id} className="project-video-row">
-              {first ?? <div className="project-video-placeholder" aria-hidden="true" />}
-              {second?.src ? <AutoplayVideo className="project-video" src={second.src} aria-label={second.title || project.title} controls preload="metadata" /> : <div className="project-video-placeholder" aria-hidden="true" />}
-            </div>;
-          }
-          case 'embed': {
-            const src = getEmbedUrl(block.url);
-            return src ? <iframe key={block.id} className="project-embed" src={src} title={block.title || project.title} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : null;
-          }
-        }
-      })}
+      {project.blocks.map((block, index) => (
+        <GalleryBlock key={block.id} block={block} title={project.title} priority={index === 0} />
+      ))}
     </div>
   </main>;
 }
@@ -70,7 +46,12 @@ export function App() {
   const about = useAboutPanel();
   const content = useContent();
   const pathname = window.location.pathname.replace(/\/$/, '') || '/';
-  const project = content.projects.find((entry) => pathname === getProjectPath(entry));
+  const project = content.projects.find((entry) => pathname === `/${entry.collection}/${entry.slug}`);
+  const legacyPlayUrl = project?.collection === 'play';
+  useEffect(() => {
+    if (legacyPlayUrl) window.location.replace(`/play${window.location.search}`);
+  }, [legacyPlayUrl]);
+  if (legacyPlayUrl) return null;
   const type = new URLSearchParams(location.search).get('type');
   const entries = content.projects.filter((entry) => (isDraftPreview || entry.visible) && (!type || getProjectTypes(entry).some((entryType) => entryType === type)));
   document.title = project ? `${project.title} — ${content.site.name}` : `${content.site.name} — ${pathname === '/play' ? content.site.playLabel : content.site.workLabel}`;

@@ -286,7 +286,7 @@ test('videos autoplay in cards and galleries, support hover video, and persist t
     await expect(visitor).toHaveURL('http://127.0.0.1:5175/work/motion-preview-study?cms-preview=1');
   } finally { await touch.close(); }
   await page.getByLabel('Collection', { exact: true }).selectOption('play');
-  await page.getByLabel('Preview page', { exact: true }).selectOption('/play');
+  await expect(page.getByLabel('Preview page', { exact: true })).toHaveValue('/play');
   await expect(preview.locator('.play-grid video')).toHaveCount(1);
   await page.getByLabel('Include this project').check();
   await page.getByRole('button', { name: 'Save draft', exact: true }).click();
@@ -303,9 +303,9 @@ test('videos autoplay in cards and galleries, support hover video, and persist t
   expect(thumbnail.kind).toBe('video');
   expect((await request.get(thumbnail.src)).status()).toBe(200);
   await page.goto('/play?cms-preview=1');
-  await expect(page.getByRole('link', { name: /Motion preview study/ }).locator('video')).toHaveCount(1);
-  await page.getByRole('link', { name: /Motion preview study/ }).click();
-  await expect(page).toHaveURL('/play/motion-preview-study?cms-preview=1');
+  const playGallery = page.locator('.project-card--play').filter({ has: page.getByRole('heading', { name: /Motion preview study/ }) });
+  await expect(playGallery.locator('.play-gallery video[controls]')).toHaveCount(1);
+  await expect(playGallery.getByRole('link')).toHaveCount(0);
 });
 
 test('Work hover images preview, save, support keyboard focus, and keep touch and Play unchanged', async ({ page, browser, request }) => {
@@ -511,4 +511,55 @@ test('video rows preview equal columns, stack on phones, and preserve the second
   expect(block.secondVideo.title).toBe('Right clip');
   await columns.scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'test-results/cms-video-rows.png' });
+});
+
+test('project row deletion confirms the target and preserves other draft edits', async ({ page, request }) => {
+  await page.goto('/cms/');
+  const name = page.getByLabel('Project Name', { exact: true });
+  const add = page.getByRole('button', { name: 'Add project', exact: true });
+  const save = page.getByRole('button', { name: 'Save draft', exact: true });
+  await add.click();
+  await name.fill('Row deletion sample');
+  await add.click();
+  await name.fill('Selected project sample');
+  await save.click();
+  await expect(save).toBeDisabled();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+
+  await name.fill('Selected project with edits');
+  await page.getByRole('textbox', { name: 'Search projects' }).fill('Row deletion sample');
+  const remove = page.getByRole('button', { name: 'Delete Row deletion sample', exact: true });
+  async function confirmRemoval(button: typeof remove, accept: boolean) {
+    const [message] = await Promise.all([
+      page.waitForEvent('dialog').then(async dialog => {
+        const message = dialog.message();
+        if (accept) await dialog.accept();
+        else await dialog.dismiss();
+        return message;
+      }),
+      button.click(),
+    ]);
+    return message;
+  }
+  expect(await confirmRemoval(remove, false)).toContain('“Row deletion sample”');
+  await expect(remove).toBeVisible();
+  expect(await confirmRemoval(remove, true)).toContain('“Row deletion sample”');
+  await expect(remove).toHaveCount(0);
+  await expect(name).toHaveValue('Selected project with edits');
+  await expect(page.getByRole('button', { name: 'Publish saved changes' })).toBeDisabled();
+  await save.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+  const draft = await (await request.get('/api/content')).json();
+  expect(draft.content.projects.some((project: Project) => project.title === 'Row deletion sample')).toBe(false);
+  expect(draft.content.projects.some((project: Project) => project.title === 'Selected project with edits')).toBe(true);
+
+  await page.getByRole('textbox', { name: 'Search projects' }).fill('');
+  await page.getByLabel('Collection', { exact: true }).selectOption('play');
+  const selectedDelete = page.getByRole('button', { name: 'Delete Selected project with edits', exact: true });
+  expect(await confirmRemoval(selectedDelete, true)).toContain('“Selected project with edits”');
+  await expect(selectedDelete).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Site content', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Preview page', { exact: true })).toHaveValue('/play');
+  await save.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
 });

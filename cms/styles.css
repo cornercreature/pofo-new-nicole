@@ -98,8 +98,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .project-select strong { font-size: .875rem; display: block; overflow-wrap: anywhere; line-height: 1.3; }
 .project-select small { display: block; font-size: .75rem; margin-top: .375rem; color: var(--cms-muted); }
 .project-number { color: var(--cms-muted); font-size: .75rem; padding-top: .125rem; }
-.project-sort { display: flex; flex-direction: column; justify-content: center; }
-.project-sort button { padding: .125rem .375rem; border: 0; background: transparent; font-size: .875rem; }
+.project-actions { display: grid; grid-template-columns: repeat(2, 1fr); align-content: center; flex: none; }
+.project-actions button { padding: .125rem .375rem; border: 0; background: transparent; font-size: .875rem; }
+.project-actions .row-delete { grid-column: 1 / -1; font-size: .75rem; }
 .sidebar-note { font-size: .75rem; line-height: 1.5; color: var(--cms-muted); margin-top: 1.5rem; padding-top: 1rem; border-top: .0625rem dashed #000; }
 
 /* Regular-weight type and dashed sections echo the project information column. */

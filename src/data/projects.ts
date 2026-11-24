@@ -31,7 +31,7 @@ export interface PortfolioContent { version: 1; site: SiteContent; projects: Pro
 export function getProjectTypes(project: Pick<Project, 'type'>): ProjectType[] {
   return Array.isArray(project.type) ? project.type : project.type ? [project.type] : [];
 }
-export function getProjectPath(project: Project): string { return `/${project.collection}/${project.slug}`; }
+export function getProjectPath(project: Project): string { return project.collection === 'play' ? '/play' : `/work/${project.slug}`; }
 
 // Embed known video providers, never arbitrary HTML.
 export function getEmbedUrl(value: string): string | null {
