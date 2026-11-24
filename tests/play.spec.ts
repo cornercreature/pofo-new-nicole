@@ -77,7 +77,7 @@ test('Play supports direct entry and narrower windows', async ({ page }) => {
     const grid = page.locator('.play-grid');
     await expect.poll(() => grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width <= 480 ? 1 : 2);
     await expect(grid.locator('.play-column')).toHaveCount(width <= 699 ? 0 : 2);
-    await expect(grid.locator('.play-gallery')).toHaveCount(playProjects.length);
+    await expect(grid.locator('.project-card')).toHaveCount(playProjects.length);
     await expect(grid.getByRole('link')).toHaveCount(0);
   }
   await page.goto(`/play/${playProjects[0].slug}`);

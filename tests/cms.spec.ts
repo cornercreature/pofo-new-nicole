@@ -575,3 +575,28 @@ test('project row deletion confirms the target and preserves other draft edits',
   await save.click();
   await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
 });
+
+test('Play projects can omit the grid thumbnail and keep their inline gallery', async ({ page, request }) => {
+  await page.goto('/cms/');
+  await page.getByRole('button', { name: /^Play \d/ }).click();
+  await page.getByRole('button', { name: 'Add project', exact: true }).click();
+  const title = 'Optional Play cover';
+  await page.getByLabel('Project Name', { exact: true }).fill(title);
+  await page.getByLabel('Project description', { exact: true }).fill('A study in motion.');
+  const card = page.frameLocator('iframe[title="Live portfolio preview"]').locator('.project-card').filter({ hasText: title });
+  await expect(card.locator('.play-description')).toHaveText('A study in motion.');
+  await page.getByRole('button', { name: '+ image', exact: true }).click();
+  const picker = page.getByLabel('Thumbnail file', { exact: true });
+  const image = { name: 'optional-play-cover.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=', 'base64') };
+  await page.getByLabel('Upload media', { exact: true }).setInputFiles(image);
+  await expect(card.locator('.play-thumbnail img')).toBeVisible();
+  await picker.selectOption({ label: 'No grid thumbnail' });
+  await expect(card.locator('.play-gallery')).toHaveCount(0);
+  await page.getByLabel('Image file', { exact: true }).selectOption({ label: image.name });
+  await expect(card.locator('.play-gallery img')).toBeVisible();
+  await expect(card.locator('.play-thumbnail')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+  const { content } = await (await request.get('/api/content')).json();
+  expect(content.projects.find((project: Project) => project.title === title).thumbnail).toBeNull();
+});

@@ -146,9 +146,9 @@ function Editor() {
     } catch (error) { setError((error as Error).message); }
     finally { setUploads((count) => count - 1); }
   }
-  function mediaPicker(kind: 'image' | 'video' | 'media', src: string, onChange: (src: string) => void, label: string, showPreview = true, uploadLabel = `Upload ${kind}`) {
+  function mediaPicker(kind: 'image' | 'video' | 'media', src: string, onChange: (src: string) => void, label: string, showPreview = true, uploadLabel = `Upload ${kind}`, emptyLabel = 'No file selected') {
     return <div className="media-picker">
-      <Field label={label}><select value={src} onChange={(event) => onChange(event.target.value)}><option value="">No file selected</option>{media.filter((item) => kind === 'media' || item.kind === kind).map((item) => <option key={item.src} value={item.src}>{item.name}</option>)}</select></Field>
+      <Field label={label}><select value={src} onChange={(event) => onChange(event.target.value)}><option value="">{emptyLabel}</option>{media.filter((item) => kind === 'media' || item.kind === kind).map((item) => <option key={item.src} value={item.src}>{item.name}</option>)}</select></Field>
       {kind !== 'video' && <ImageChoices media={media} value={src} onChange={onChange} label={label} />}
       <Field label={uploadLabel} hint="Stored locally. Up to 100 MB per file."><input type="file" disabled={busy || uploads > 0} accept={kind === 'media' ? '.png,.jpg,.jpeg,.gif,.webp,.avif,.mp4,.webm' : kind === 'image' ? '.png,.jpg,.jpeg,.gif,.webp,.avif' : '.mp4,.webm'} onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload(file, (item) => onChange(item.src)); event.target.value = ''; }} /></Field>
       {src && showPreview && (kind === 'image' ? <img className="media-thumb" src={src} alt="Selected upload" /> : <video className="media-thumb" src={src} controls autoPlay muted loop playsInline preload="metadata" />)}
@@ -171,7 +171,8 @@ function Editor() {
       {mediaPicker('media', value?.src || '', (src) => updateProject({ [field]: src ? {
         src, alt: value?.alt || '', objectPosition: value?.objectPosition || '50% 50%',
         ...( /\.(mp4|webm)$/i.test(src) ? { kind: 'video' as const } : {}),
-      } : null }), label, false, field === 'hoverImage' ? 'Upload hover media' : 'Upload media')}
+      } : null }), label, false, field === 'hoverImage' ? 'Upload hover media' : 'Upload media',
+      field === 'thumbnail' && project.collection === 'play' ? 'No grid thumbnail' : undefined)}
       {value && <>
         <CropFocus image={value} aspectRatio={project.collection === 'play' ? 233 / 186 : 62 / 45} label={label} onChange={(media: ProjectMediaData) => updateProject({ [field]: media })} />
         <Field label={isVideoMedia(value) ? 'Video description' : 'Image description'} hint="Describe the preview for screen readers."><input value={value.alt} onChange={(event) => updateProject({ [field]: { ...value, alt: event.target.value } })} /></Field>
@@ -251,7 +252,13 @@ function Editor() {
           <section className="editor-section"><h2>Project information</h2><Field label="Project Name"><input value={project.title} onChange={(event) => updateProject({ title: event.target.value })} /></Field><div className="field-row"><Field label="Collection"><select value={project.collection} onChange={(event) => { const value = event.target.value as 'work' | 'play'; updateProject({ collection: value }); setCollection(value); setPreviewPath(getProjectPath({ ...project, collection: value })); }}><option value="work">Work</option><option value="play">Play</option></select></Field><Field label="Year"><input value={project.year ?? ''} placeholder="e.g. 2026" onChange={(event) => updateProject({ year: event.target.value })} /></Field></div>
           <fieldset className="type-options"><legend>Type</legend><p className="field-note">Select all that apply. Leave unchecked for no type.</p><div className="type-choices">{projectTypes.map((type) => <label key={type} className="checkbox-field"><input type="checkbox" checked={getProjectTypes(project).includes(type)} onChange={(event) => updateProject({ type: event.target.checked ? [...getProjectTypes(project), type] : getProjectTypes(project).filter((selected) => selected !== type) })} />{type}</label>)}</div></fieldset>
           <Field label="Client"><input value={project.client} onChange={(event) => updateProject({ client: event.target.value })} /></Field><Field label="Team"><textarea rows={3} value={project.team} onChange={(event) => updateProject({ team: event.target.value })} /></Field><Field label="Project description" hint={project.collection === 'play' ? 'Appears below the title on Play. If left blank, the first nonempty text block is used.' : 'Appears below the project type, above the back button.'}><textarea rows={6} value={project.description ?? ''} onChange={(event) => updateProject({ description: event.target.value })} /></Field><Field label="URL slug" hint={project.collection === 'work' ? 'Changing this changes the project link.' : undefined}><input value={project.slug} onChange={(event) => { updateProject({ slug: event.target.value }); setPreviewPath(getProjectPath({ ...project, slug: event.target.value })); }} /></Field><label className="checkbox-field"><input type="checkbox" checked={project.visible} onChange={(event) => updateProject({ visible: event.target.checked })} />Include this project in the next publish</label><p className="field-note">Empty information fields collapse on the website.</p></section>
-          <section className="editor-section"><h2>Grid thumbnail</h2><p className="field-note">Image or MP4/WebM video. Videos loop silently on project cards. Separate from your project gallery.</p>{cardMediaEditor('thumbnail')}</section>
+          <section className="editor-section">
+            <h2>Grid thumbnail</h2>
+            <p className="field-note">{project.collection === 'play'
+              ? 'Optional. Play shows this image or video when the gallery has no media.'
+              : 'Image or MP4/WebM video. Videos loop silently on project cards. Separate from your project gallery.'}</p>
+            {cardMediaEditor('thumbnail')}
+          </section>
           {project.collection === 'work' && <section className="editor-section"><h2>Hover media</h2><p className="field-note">Optional image or MP4/WebM video. Replaces the thumbnail on hover or keyboard focus; videos play silently and loop. Touch screens keep the primary thumbnail. Choose “No file selected” to remove it.</p>{cardMediaEditor('hoverImage')}</section>}
           <section className="editor-section"><h2>Project content <span className="count">{project.blocks.length}</span></h2><p className="field-note">Each image or video block is a row with one or two images or videos. Drag the handles or use the arrows to reorder entire rows and other blocks.</p>{project.blocks.map(blockEditor)}<div className="add-blocks">{(['image', 'text', 'video', 'embed'] as const).map((kind) => <button key={kind} onClick={() => addBlock(kind)}>+ {kind}</button>)}</div></section>
           <button className="danger delete-project" onClick={() => deleteProject(project)}>Delete project</button>

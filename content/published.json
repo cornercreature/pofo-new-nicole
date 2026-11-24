@@ -589,11 +589,22 @@
           "id": "hero",
           "kind": "image",
           "image": {
-            "src": "/media/867acd74-f5f9-4908-938b-153bca575032-IMG_2453.jpeg",
+            "src": "/media/d490c946-8235-449f-9476-8736dfa0eec5-cover.jpg",
             "alt": "",
             "objectPosition": "50% 60%"
           },
-          "layout": "hero"
+          "layout": "custom",
+          "cropAspectRatio": 1.3702
+        },
+        {
+          "id": "18f9283e-6779-41af-a745-289f69887872",
+          "kind": "image",
+          "image": {
+            "src": "/media/4051c40e-ef81-488d-ad1c-4fde4c154806-v1spreads.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
         }
       ]
     },
@@ -845,11 +856,11 @@
     {
       "id": "play-1",
       "slug": "play-1",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
+      "title": "Posters",
+      "client": "",
+      "team": "",
       "year": "",
-      "description": "",
+      "description": "For expressive and experimental purposes.",
       "type": [
         "Publication"
       ],
@@ -861,19 +872,55 @@
         {
           "id": "hero",
           "kind": "image",
-          "image": null,
-          "layout": "hero"
-        },
-        {
-          "id": "description",
-          "kind": "text",
-          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
+          "image": {
+            "src": "/media/3e1a9cec-6ba8-4acf-b20d-9986d3c70880-nf-legibility-06.jpg",
+            "alt": "",
+            "objectPosition": "0% 56%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.6794,
+          "columns": 2,
+          "secondImage": {
+            "image": {
+              "src": "/media/fba4a799-653b-4918-a6cb-4bd39d1d0622-nicole_sun_conspiracies_poster2.png",
+              "alt": "",
+              "objectPosition": "50% 100%"
+            },
+            "layout": "custom",
+            "cropAspectRatio": 0.68
+          }
         },
         {
           "id": "secondary",
           "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "image": {
+            "src": "/media/f95c9a1c-ef61-427b-bc1d-0f795df1d2eb-nicole_sun_idontliketheaicustomerserviceitsreallyawful_poster1.png",
+            "alt": "",
+            "objectPosition": "100% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.6696,
+          "columns": 2,
+          "secondImage": {
+            "image": {
+              "src": "/media/d5769337-d08f-4dd9-878f-7a043632fae6-3formsnfant.jpg",
+              "alt": "",
+              "objectPosition": "0% 100%"
+            },
+            "layout": "custom",
+            "cropAspectRatio": 0.6698
+          }
+        },
+        {
+          "id": "99f2f3b9-7d0e-4f9e-a049-1c94372edc0a",
+          "kind": "image",
+          "image": {
+            "src": "/media/a1507340-9dd4-49b2-8fc5-e39fc5b0e2ff-nf-planes_future.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural",
+          "columns": 1
         }
       ]
     },

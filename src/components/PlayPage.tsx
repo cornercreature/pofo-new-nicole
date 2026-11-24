@@ -22,18 +22,17 @@ function PlayGallery({ project, priority }: { project: Project; priority: boolea
     }
   });
   const hasUploadedMedia = media.some(block => block.kind !== 'image' || block.image || (block.columns === 2 && block.secondImage?.image));
-  const showGallery = media.length > 0 && (hasUploadedMedia || !project.thumbnail);
   return (
     <li className="project-card project-card--play">
       <div className="project-caption">
         <h2 className="project-name">{project.title}</h2>
         {description && <p className="play-description">{description}</p>}
       </div>
-      <div className="play-gallery">
-        {showGallery ? media.map((block, index) => (
+      {(hasUploadedMedia || project.thumbnail) && <div className="play-gallery">
+        {hasUploadedMedia ? media.map((block, index) => (
           <GalleryBlock key={block.id} block={block} title={project.title} priority={priority && index === 0} />
         )) : <ProjectImage className="play-thumbnail" image={project.thumbnail} priority={priority} />}
-      </div>
+      </div>}
     </li>
   );
 }

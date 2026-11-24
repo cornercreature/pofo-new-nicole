@@ -12,7 +12,7 @@
   -webkit-font-smoothing: antialiased;
   font-weight: 400;
   color: #000;
-  background: #fff;
+  background: #F1F1F1;
   --page-inset: 3.75rem;
   --grid-gap: 1.3rem;
   --placeholder: #d9d9d9;
@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 10;
   height: var(--header-height);
   padding: 1.25rem var(--page-inset);
-  background: #fff;
+  background: #f1f1f1;
   font-size: 1.125rem;
   line-height: normal;
 }
@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 8.0625rem;
   padding: 0;
   border: 0.0625rem solid rgb(0 0 0 / 10%);
-  background: #fff;
+  background: #f1f1f1;
 }
 
 .about-panel {
@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: var(--header-height) 0.8125rem 2rem var(--page-inset);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #fff;
+  background: #f1f1f1;
   font-size: 1.125rem;
   line-height: normal;
   visibility: hidden;
@@ -234,12 +234,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .play-gallery { display: grid; min-width: 0; gap: var(--play-media-gap, 1.25rem); }
 
 @media (min-width: 43.6876rem) {
-  .play-grid { --play-media-gap: 1.875rem; --play-title-gap: 0.625rem; align-items: start; }
+  .play-grid { --play-media-gap: 1rem; --play-title-gap: 0.625rem; align-items: start; }
   .play-column { display: grid; min-width: 0; }
   .play-column { row-gap: inherit; list-style: none; margin: 0; padding: 0; }
   .play-gallery { margin-top: var(--play-title-gap); }
   .project-caption:has(.play-description) + .play-gallery { margin-top: 0.625rem; }
-  .play-gallery .project-image-row, .play-gallery .project-video-row { gap: 4%; }
+  .play-gallery .project-image-row, .play-gallery .project-video-row { gap: 2%; }
   .play-gallery .project-image:empty { aspect-ratio: 640 / 438; }
   .play-column:nth-child(2) .play-gallery > .project-hero:first-child:empty { aspect-ratio: 640 / 537; }
   .site-shell[data-about-open='true'] .play-grid {
