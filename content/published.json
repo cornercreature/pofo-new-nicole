@@ -3,10 +3,10 @@
   "site": {
     "name": "Nicole Sun",
     "expandedName": "Nicole Sun is a designer/digital maker",
-    "bio": "Class of 2027 GD BFA at the Rhode Island School of Design (RISD). Currently designing at RISD Design Guild. Previously on projects with RELATED DEPARTMENT, NIKE, and UCCA.",
+    "bio": "Class of 2027 GD BFA at the Rhode Island School of Design (RISD). Currently designing at RISD Design Guild. Previously on projects with RELATED DEPARTMENT, NIKE, and UCCA. Likes learning languages, fine details, and conjuring objects.",
     "email": "nsun0511@gmail.com",
     "workLabel": "Work",
-    "playLabel": "Play",
+    "playLabel": "More Playful Work",
     "footerLeft": "Metadata",
     "footerRight": "Background Color Slider",
     "socials": [
@@ -470,145 +470,6 @@
       ]
     },
     {
-      "id": "project-7",
-      "slug": "your-internet",
-      "title": "Your Internet",
-      "client": "",
-      "team": "",
-      "year": "",
-      "description": "Conceptually-based design and promotional material for an underground, algorithm-less social media and curation platform, that draws on web-1 influences to campaign for gen-z to embrace a slower internet experience. ",
-      "type": [
-        "Identity"
-      ],
-      "collection": "work",
-      "visible": true,
-      "thumbnail": {
-        "kind": "video",
-        "src": "/media/679bd112-da2d-4f9f-92b5-900f90292ac9-video.mp4",
-        "alt": "",
-        "objectPosition": "50% 50%"
-      },
-      "hoverImage": {
-        "src": "/media/74757096-0829-4ee4-bb2b-148b259b3d6e-YI-use-mockup.png",
-        "alt": "",
-        "objectPosition": "50% 50%"
-      },
-      "blocks": [
-        {
-          "id": "hero",
-          "kind": "image",
-          "image": {
-            "src": "/media/f3878ffa-6452-4966-a156-308eef82fa74-computers.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "hero"
-        },
-        {
-          "id": "description",
-          "kind": "text",
-          "text": "Inspired by 2000's and 90's internet aesthetics, Your Internet calls upon our obsession with nostalgia, play, and exclusivity to encourage the revival of leisurely slow web navigation, and the re-embrace of friend-network-based online interaction."
-        },
-        {
-          "id": "803a6663-de10-4ece-ba99-f7a90378ace2",
-          "kind": "video",
-          "src": "/media/af1d8e04-c68d-4c8e-8bc3-9c8fc6420733-CFYI.mp4",
-          "title": "",
-          "columns": 2,
-          "secondVideo": {
-            "src": "/media/01dd6feb-2ff9-4f33-a3e3-6ce37a1beaea-CFYW.mp4",
-            "title": ""
-          }
-        },
-        {
-          "id": "988d0b76-506f-4ae4-a880-91e220f2fdcb",
-          "kind": "image",
-          "image": {
-            "src": "/media/0c05505f-a9db-444d-bab3-d4b8e0cd5ed6-YIposters.png",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "secondary",
-          "kind": "image",
-          "image": {
-            "src": "/media/20e938c1-2675-4d52-bdcb-312ef071a06b-messaging.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "custom",
-          "cropAspectRatio": 1.9573
-        },
-        {
-          "id": "4c33fec3-42fb-4a90-9335-8588619b1154",
-          "kind": "image",
-          "image": {
-            "src": "/media/a596892d-e124-4769-9fe1-3ec5fa778cdd-logotypedeet.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "5c1d58d6-8440-4e41-a209-7c9aeb161ed9",
-          "kind": "video",
-          "src": "/media/1821675c-11af-454c-9377-8c80c9bf396b-miimii.mp4",
-          "title": ""
-        },
-        {
-          "id": "ece16f43-fd7a-4deb-ba8b-afce82f19b94",
-          "kind": "video",
-          "src": "/media/92c3e856-8ff2-43f6-986c-6b50797bc270-ui-demo_2.mp4",
-          "title": ""
-        }
-      ]
-    },
-    {
-      "id": "project-8",
-      "slug": "volume-1-publication",
-      "title": "v.1 spring 2026 issue",
-      "client": "v.1 publication",
-      "team": "",
-      "year": "2026",
-      "description": "As a senior designer on the v.1 editorial design team, I created the cover design, and worked with writers and editors to bring articles in the \"gas\" category of the paper to life. Issue completed with Nadine Macapagal and Jiabao Wu.",
-      "type": [
-        "Publication"
-      ],
-      "collection": "play",
-      "visible": true,
-      "thumbnail": {
-        "src": "/media/867acd74-f5f9-4908-938b-153bca575032-IMG_2453.jpeg",
-        "alt": "",
-        "objectPosition": "50% 83%"
-      },
-      "hoverImage": null,
-      "blocks": [
-        {
-          "id": "hero",
-          "kind": "image",
-          "image": {
-            "src": "/media/d490c946-8235-449f-9476-8736dfa0eec5-cover.jpg",
-            "alt": "",
-            "objectPosition": "50% 60%"
-          },
-          "layout": "custom",
-          "cropAspectRatio": 1.3702
-        },
-        {
-          "id": "18f9283e-6779-41af-a745-289f69887872",
-          "kind": "image",
-          "image": {
-            "src": "/media/4051c40e-ef81-488d-ad1c-4fde4c154806-v1spreads.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        }
-      ]
-    },
-    {
       "id": "d5ffe8d9-21b0-4e6f-a33d-ff0244fd6c98",
       "slug": "tvc",
       "title": "Taiwan Video Club",
@@ -745,6 +606,126 @@
       ]
     },
     {
+      "id": "play-2",
+      "slug": "play-2",
+      "title": "OpenGL Log Sketch",
+      "client": "",
+      "team": "",
+      "year": "2026",
+      "description": "September 2026. Waves that rebound with mouse position. Hover to activate.",
+      "type": [
+        "Publication"
+      ],
+      "collection": "play",
+      "visible": true,
+      "thumbnail": null,
+      "hoverImage": null,
+      "blocks": [
+        {
+          "id": "ba661de8-147d-4a63-b32c-e09f2f8b7b13",
+          "kind": "embed",
+          "url": "https://cornercreature.github.io/CTC-2156-01_Nicole/assign1/index.html",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "id": "project-7",
+      "slug": "your-internet",
+      "title": "Your Internet",
+      "client": "",
+      "team": "",
+      "year": "",
+      "description": "Conceptually-based design and promotional material for an underground, algorithm-less social media and curation platform, that draws on web-1 influences to campaign for gen-z to embrace a slower internet experience. ",
+      "type": [
+        "Identity"
+      ],
+      "collection": "work",
+      "visible": true,
+      "thumbnail": {
+        "kind": "video",
+        "src": "/media/679bd112-da2d-4f9f-92b5-900f90292ac9-video.mp4",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "hoverImage": {
+        "src": "/media/74757096-0829-4ee4-bb2b-148b259b3d6e-YI-use-mockup.png",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
+      "blocks": [
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": {
+            "src": "/media/f3878ffa-6452-4966-a156-308eef82fa74-computers.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "Inspired by 2000's and 90's internet aesthetics, Your Internet calls upon our obsession with nostalgia, play, and exclusivity to encourage the revival of leisurely slow web navigation, and the re-embrace of friend-network-based online interaction."
+        },
+        {
+          "id": "803a6663-de10-4ece-ba99-f7a90378ace2",
+          "kind": "video",
+          "src": "/media/af1d8e04-c68d-4c8e-8bc3-9c8fc6420733-CFYI.mp4",
+          "title": "",
+          "columns": 2,
+          "secondVideo": {
+            "src": "/media/01dd6feb-2ff9-4f33-a3e3-6ce37a1beaea-CFYW.mp4",
+            "title": ""
+          }
+        },
+        {
+          "id": "988d0b76-506f-4ae4-a880-91e220f2fdcb",
+          "kind": "image",
+          "image": {
+            "src": "/media/0c05505f-a9db-444d-bab3-d4b8e0cd5ed6-YIposters.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": {
+            "src": "/media/20e938c1-2675-4d52-bdcb-312ef071a06b-messaging.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.9573
+        },
+        {
+          "id": "4c33fec3-42fb-4a90-9335-8588619b1154",
+          "kind": "image",
+          "image": {
+            "src": "/media/a596892d-e124-4769-9fe1-3ec5fa778cdd-logotypedeet.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "5c1d58d6-8440-4e41-a209-7c9aeb161ed9",
+          "kind": "video",
+          "src": "/media/1821675c-11af-454c-9377-8c80c9bf396b-miimii.mp4",
+          "title": ""
+        },
+        {
+          "id": "ece16f43-fd7a-4deb-ba8b-afce82f19b94",
+          "kind": "video",
+          "src": "/media/92c3e856-8ff2-43f6-986c-6b50797bc270-ui-demo_2.mp4",
+          "title": ""
+        }
+      ]
+    },
+    {
       "id": "project-5",
       "slug": "grounding",
       "title": "Grounding",
@@ -856,7 +837,7 @@
     {
       "id": "play-1",
       "slug": "play-1",
-      "title": "Posters",
+      "title": "FW 26'_24x36",
       "client": "",
       "team": "",
       "year": "",
@@ -910,63 +891,60 @@
             "layout": "custom",
             "cropAspectRatio": 0.6698
           }
-        },
-        {
-          "id": "99f2f3b9-7d0e-4f9e-a049-1c94372edc0a",
-          "kind": "image",
-          "image": {
-            "src": "/media/a1507340-9dd4-49b2-8fc5-e39fc5b0e2ff-nf-planes_future.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural",
-          "columns": 1
         }
       ]
     },
     {
-      "id": "play-2",
-      "slug": "play-2",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
-      "year": "",
-      "description": "",
+      "id": "project-8",
+      "slug": "volume-1-publication",
+      "title": "v.1 spring 2026 issue",
+      "client": "v.1 publication",
+      "team": "",
+      "year": "2026",
+      "description": "As a senior designer on the v.1 editorial design team, I created the cover design, and worked with writers and editors to bring articles in the \"gas\" category of the paper to life. Issue completed with Nadine Macapagal and Jiabao Wu.",
       "type": [
         "Publication"
       ],
       "collection": "play",
       "visible": true,
-      "thumbnail": null,
+      "thumbnail": {
+        "src": "/media/867acd74-f5f9-4908-938b-153bca575032-IMG_2453.jpeg",
+        "alt": "",
+        "objectPosition": "50% 83%"
+      },
       "hoverImage": null,
       "blocks": [
         {
           "id": "hero",
           "kind": "image",
-          "image": null,
-          "layout": "hero"
+          "image": {
+            "src": "/media/d490c946-8235-449f-9476-8736dfa0eec5-cover.jpg",
+            "alt": "",
+            "objectPosition": "50% 60%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.3702
         },
         {
-          "id": "description",
-          "kind": "text",
-          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
-        },
-        {
-          "id": "secondary",
+          "id": "18f9283e-6779-41af-a745-289f69887872",
           "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "image": {
+            "src": "/media/312b57e2-46fa-4985-8878-24bc782286f2-v1spread1.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
         }
       ]
     },
     {
       "id": "play-3",
       "slug": "play-3",
-      "title": "RISD YEARBOOK 2027",
-      "client": "Rhode Island School of Design",
-      "team": "Andrew Liu, Annabel Gillespie, Ash Ma, Hannah Jeong, Hyunmin Kim, Jyot Thind, Kay Kim, Li Huang, Minah Kim, Maggie Xian, Nadine Macapagal, Neat Rodanant, Punch Kulphisanrat, & Ryan Yan\n@ RISD Design Guild",
-      "year": "",
-      "description": "",
+      "title": "Boid Box",
+      "client": "",
+      "team": "",
+      "year": "2026",
+      "description": "Genuinely, seriously, not at all related to the horror movie. Programmed with WebGL.",
       "type": [
         "Publication"
       ],
@@ -976,21 +954,10 @@
       "hoverImage": null,
       "blocks": [
         {
-          "id": "hero",
-          "kind": "image",
-          "image": null,
-          "layout": "hero"
-        },
-        {
-          "id": "description",
-          "kind": "text",
-          "text": "The 2025 yearbook is a celebration of what we carry with us and the moments we hold close. Each student page is personalized—decorated and curated like a proud, well-loved fridge door. We dedicate this yearbook as a keepsake for the graduating class of 2025. What’s yours?"
-        },
-        {
-          "id": "secondary",
-          "kind": "image",
-          "image": null,
-          "layout": "secondary"
+          "id": "5bb6581c-1ea3-44a7-a0c0-0eae475b1c38",
+          "kind": "embed",
+          "url": "https://cornercreature.github.io/CTC-2156-01_Nicole/assign2/index.html",
+          "title": ""
         }
       ]
     },

@@ -1,4 +1,5 @@
-import { getEmbedUrl, type ContentBlock } from '../data/projects';
+import { resolveEmbed } from '../data/embed.js';
+import type { ContentBlock } from '../data/projects';
 import { AutoplayVideo } from './AutoplayVideo';
 import { ProjectImage } from './ProjectImage';
 
@@ -24,8 +25,17 @@ export function GalleryBlock({ block, title, priority }: { block: ContentBlock; 
       </div>;
     }
     case 'embed': {
-      const src = getEmbedUrl(block.url);
-      return src ? <iframe className="project-embed" src={src} title={block.title || title} loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /> : null;
+      const embed = resolveEmbed(block.url);
+      if (!embed) return null;
+      const website = embed.kind === 'website';
+      const frame = <iframe className="project-embed" src={embed.src} title={block.title || title} loading="lazy"
+        sandbox={website ? 'allow-scripts allow-same-origin allow-forms' : undefined}
+        allow="fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />;
+      if (!website) return frame;
+      return <div className="website-embed">
+        {frame}
+        <a href={embed.src} target="_blank" rel="noopener noreferrer">Open website ↗</a>
+      </div>;
     }
   }
 }

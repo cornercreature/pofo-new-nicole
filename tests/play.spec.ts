@@ -36,7 +36,7 @@ test('Play shows projects inline on the desktop grid', async ({ page }) => {
   expect(first!.y - (caption!.y + caption!.height)).toBeCloseTo(10, 1);
   expect(first?.width).toBeCloseTo(642.5, 1);
   await expect(page.locator('.play-category-marker')).toHaveCount(0);
-  await expect(page.locator('.play-grid').getByRole('link')).toHaveCount(0);
+  await expect(page.locator('.play-grid').locator('a[href^="/play/"]')).toHaveCount(0);
   await page.screenshot({ path: 'test-results/play-desktop.png' });
   await page.screenshot({ path: 'test-results/play-full.png', fullPage: true });
   await page.locator('.play-grid .project-name').first().click();
@@ -60,7 +60,7 @@ test('Play galleries stay inline beside the pinned About panel', async ({ page }
   expect(first?.x).toBe(441);
   expect(first?.width).toBeCloseTo(457, 1);
   await page.screenshot({ path: 'test-results/play-about.png' });
-  await expect(page.locator('.play-grid').getByRole('link')).toHaveCount(0);
+  await expect(page.locator('.play-grid').locator('a[href^="/play/"]')).toHaveCount(0);
   for (const width of [1280, 1100, 1024, 900, 768]) {
     await page.setViewportSize({ width, height: 921 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -78,11 +78,48 @@ test('Play supports direct entry and narrower windows', async ({ page }) => {
     await expect.poll(() => grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(width <= 480 ? 1 : 2);
     await expect(grid.locator('.play-column')).toHaveCount(width <= 699 ? 0 : 2);
     await expect(grid.locator('.project-card')).toHaveCount(playProjects.length);
-    await expect(grid.getByRole('link')).toHaveCount(0);
+    await expect(grid.locator('a[href^="/play/"]')).toHaveCount(0);
   }
   await page.goto(`/play/${playProjects[0].slug}`);
   await expect(page).toHaveURL('/play');
   await expect(page.locator('.play-grid')).toBeVisible();
   await page.goto('/play/missing');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+});
+
+test('each Play column scrolls independently with Info closed or open', async ({ page }) => {
+  const projects = Array.from({ length: 24 }, (_, index) => ({
+    ...playProjects[0], id: `scroll-${index}`, slug: `scroll-${index}`, title: `Play study ${index}`,
+    blocks: [], thumbnail: null, description: 'An inline project.',
+  }));
+  await page.route('**/api/content', route => route.fulfill({ json: { content: { ...published, projects } } }));
+  await page.setViewportSize({ width: 1200, height: 600 });
+  await page.goto('/play?cms-preview=1');
+  const left = page.getByRole('list', { name: 'Play projects, column 1' });
+  const right = page.getByRole('list', { name: 'Play projects, column 2' });
+  await expect(left.getByRole('heading', { name: 'Play study 0', exact: true })).toBeVisible();
+
+  for (const open of [false, true]) {
+    if (open) await page.locator('.site-name').click();
+    await left.evaluate(el => { el.scrollTop = 0; });
+    await right.evaluate(el => { el.scrollTop = 0; });
+    await left.hover();
+    await page.mouse.wheel(0, 150);
+    await expect.poll(() => left.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    expect(await right.evaluate(el => el.scrollTop)).toBe(0);
+    const leftOffset = await left.evaluate(el => el.scrollTop);
+    await right.focus();
+    await right.press('PageDown');
+    await expect.poll(() => right.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    expect(await left.evaluate(el => el.scrollTop)).toBe(leftOffset);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await expect(page.getByRole('contentinfo')).toBeInViewport();
+  }
+
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 390, height: 600 });
+  await expect(page.locator('.play-column')).toHaveCount(0);
+  await page.mouse.move(180, 350);
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
 });

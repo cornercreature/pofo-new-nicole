@@ -1,6 +1,7 @@
 import { StrictMode, cloneElement, useEffect, useId, useRef, useState, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { getEmbedUrl, getProjectPath, getProjectTypes, isVideoMedia, projectTypes, type PortfolioContent, type Project, type SiteContent, type ContentBlock, type GalleryImage, type GalleryVideo, type ProjectImageData, type ProjectMediaData } from '../src/data/projects';
+import { resolveEmbed } from '../src/data/embed.js';
+import { getProjectPath, getProjectTypes, isVideoMedia, projectTypes, type PortfolioContent, type Project, type SiteContent, type ContentBlock, type GalleryImage, type GalleryVideo, type ProjectImageData, type ProjectMediaData } from '../src/data/projects';
 import { CropFocus } from './CropFocus';
 import './styles.css';
 
@@ -101,6 +102,18 @@ function Editor() {
   }
   function updateSite(change: Partial<SiteContent>) { setContent((current) => current && { ...current, site: { ...current.site, ...change } }); }
   function selectProject(entry: Project) { setSelection(entry.id); setPreviewPath(getProjectPath(entry)); setConfirmPublish(false); }
+  function reorderProject(entry: Project, offset: number) {
+    if (busy || uploads) return;
+    setContent(current => {
+      if (!current) return current;
+      const siblings = current.projects.filter(item => item.collection === entry.collection);
+      const index = siblings.findIndex(item => item.id === entry.id);
+      if (index < 0 || !siblings[index + offset]) return current;
+      const reordered = move(siblings, index, offset);
+      let cursor = 0;
+      return { ...current, projects: current.projects.map(item => item.collection === entry.collection ? reordered[cursor++] : item) };
+    });
+  }
   function newProject() {
     if (busy || uploads) return;
     const id = crypto.randomUUID();
@@ -222,7 +235,7 @@ function Editor() {
         <fieldset className="row-media-editor"><legend>{block.columns === 2 ? 'First video' : 'Video'}</legend>{galleryVideoEditor(block, (next) => replace({ ...block, ...next }))}</fieldset>
         {block.columns === 2 && <fieldset className="row-media-editor"><legend>Second video</legend>{galleryVideoEditor(block.secondVideo ?? { src: '', title: '' }, (secondVideo) => replace({ ...block, secondVideo }), true)}</fieldset>}
       </>}
-      {block.kind === 'embed' && <><Field label="YouTube or Vimeo URL" hint="Paste a video link, not iframe HTML."><input type="url" value={block.url} onChange={(event) => replace({ ...block, url: event.target.value })} /></Field>{block.url && !getEmbedUrl(block.url) && <p className="inline-error">Enter a valid YouTube or Vimeo video link.</p>}<Field label="Embed title"><input value={block.title} onChange={(event) => replace({ ...block, title: event.target.value })} /></Field></>}
+      {block.kind === 'embed' && <><Field label="Embed URL" hint="Paste an HTTPS website, YouTube, or Vimeo link. Some websites block embedded views."><input type="url" value={block.url} onChange={(event) => replace({ ...block, url: event.target.value })} /></Field>{block.url && !resolveEmbed(block.url) && <p className="inline-error">Enter an HTTPS website URL or a valid YouTube or Vimeo video link.</p>}<Field label="Embed title"><input value={block.title} onChange={(event) => replace({ ...block, title: event.target.value })} /></Field></>}
     </section>;
   }
   if (!content || !saved) return <main className="loading"><h1>Portfolio studio</h1><p role="status">{error || 'Opening your content…'}</p>{error && <button onClick={() => location.reload()}>Retry</button>}</main>;
@@ -234,15 +247,14 @@ function Editor() {
     <div className="cms-workspace">
       <aside className="cms-sidebar"><button className={`site-settings ${selection === 'site' ? 'selected' : ''}`} onClick={() => { setSelection('site'); setPreviewPath('/'); }}>Site content <span>↗</span></button><div className="sidebar-heading"><h2>Projects</h2><button className="add-project" aria-label="Add project" onClick={newProject}>+</button></div><div className="collection-tabs"><button aria-pressed={collection === 'work'} onClick={() => setCollection('work')}>Work <span>{content.projects.filter((entry) => entry.collection === 'work').length}</span></button><button aria-pressed={collection === 'play'} onClick={() => setCollection('play')}>Play <span>{content.projects.filter((entry) => entry.collection === 'play').length}</span></button></div><input className="project-search" aria-label="Search projects" placeholder="Find a project…" value={search} onChange={(event) => setSearch(event.target.value)} /><ol className="editor-projects">{entries.filter((entry) => entry.title.toLowerCase().includes(search.toLowerCase())).map((entry) => {
         const index = entries.indexOf(entry);
-        function reorder(offset: number) { if (busy || uploads) return; const reordered = move(entries, index, offset); let cursor = 0; setContent((current) => current && { ...current, projects: current.projects.map((item) => item.collection === collection ? reordered[cursor++] : item) }); }
         return <li key={entry.id} className={entry.id === selection ? 'selected' : ''}>
           <button className="project-select" onClick={() => selectProject(entry)}>
             <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
             <span><strong>{entry.title}</strong><small>{entry.visible ? getProjectTypes(entry).join(', ') || 'Untyped' : 'Hidden draft'}</small></span>
           </button>
           <div className="project-actions">
-            <button aria-label={`Move ${entry.title} up`} disabled={index === 0 || !!search} onClick={() => reorder(-1)}>↑</button>
-            <button aria-label={`Move ${entry.title} down`} disabled={index === entries.length - 1 || !!search} onClick={() => reorder(1)}>↓</button>
+            <button aria-label={`Move ${entry.title} up`} disabled={index === 0 || !!search} onClick={() => reorderProject(entry, -1)}>↑</button>
+            <button aria-label={`Move ${entry.title} down`} disabled={index === entries.length - 1 || !!search} onClick={() => reorderProject(entry, 1)}>↓</button>
             <button className="row-delete" aria-label={`Delete ${entry.title.trim() || 'Untitled project'}`} disabled={busy || uploads > 0} onClick={() => deleteProject(entry)}>Delete</button>
           </div>
         </li>;

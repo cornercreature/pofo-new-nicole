@@ -41,7 +41,7 @@ test('local editor previews, saves, reloads and publishes projects without expos
   await expect(browseImages).toBeFocused();
   await expect(galleryImage.getByLabel('Image file', { exact: true })).toHaveValue(/test-image\.png$/);
   await page.getByRole('button', { name: '+ embed', exact: true }).click();
-  await page.getByLabel('YouTube or Vimeo URL').fill('https://youtu.be/dQw4w9WgXcQ');
+  await page.getByLabel('Embed URL', { exact: true }).fill('https://youtu.be/dQw4w9WgXcQ');
   await page.getByLabel('Embed title').fill('Reference video');
   await page.getByRole('button', { name: '+ video', exact: true }).click();
   await page.getByLabel('Upload video', { exact: true }).setInputFiles({ name: 'test-video.webm', mimeType: 'video/webm', buffer: Buffer.from([26,69,223,163,0,0,0,0]) });
@@ -599,4 +599,59 @@ test('Play projects can omit the grid thumbnail and keep their inline gallery', 
   await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
   const { content } = await (await request.get('/api/content')).json();
   expect(content.projects.find((project: Project) => project.title === title).thumbnail).toBeNull();
+});
+
+test('website embeds preview in Work and Play and retain the URL through publication', async ({ page, request }) => {
+  const url = 'https://portfolio.example.test/sketch?mode=live#canvas';
+  await page.route('https://portfolio.example.test/**', route => route.fulfill({
+    contentType: 'text/html', body: '<h1>Interactive sketch</h1>',
+  }));
+  await page.goto('/cms/');
+  await page.getByRole('button', { name: 'Add project', exact: true }).click();
+  await page.getByLabel('Project Name', { exact: true }).fill('Embedded sketch');
+  await page.getByLabel('URL slug').fill('embedded-sketch');
+  await page.getByRole('button', { name: '+ embed', exact: true }).click();
+  const input = page.getByLabel('Embed URL', { exact: true });
+  await input.fill(url);
+  await page.getByLabel('Embed title', { exact: true }).fill('Sketch preview');
+  const preview = page.frameLocator('iframe[title="Live portfolio preview"]');
+  const frame = preview.locator('iframe[title="Sketch preview"]');
+  await expect(frame).toHaveAttribute('src', url);
+  await frame.scrollIntoViewIfNeeded();
+  await expect(frame.contentFrame().getByRole('heading', { name: 'Interactive sketch' })).toBeVisible();
+  await page.getByLabel('Collection', { exact: true }).selectOption('play');
+  await expect(preview.locator('.play-gallery').getByRole('link', { name: 'Open website' })).toHaveAttribute('href', url);
+  await expect(frame).toHaveAttribute('src', url);
+  await page.getByLabel('Include this project').check();
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+  await page.getByRole('button', { name: 'Publish saved changes', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm publish', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: /Published \d+ projects locally/ })).toBeVisible();
+  const { content } = await (await request.get('/api/content')).json();
+  expect(content.projects.find((project: Project) => project.slug === 'embedded-sketch').blocks[0].url).toBe(url);
+});
+
+test('moving a Play project down and up preserves every project in the draft', async ({ page, request }) => {
+  const readProjects = async (): Promise<Project[]> => (await (await request.get('/api/content')).json()).content.projects;
+  const original = await readProjects();
+  const play = original.filter(project => project.collection === 'play');
+  const swapped = original.map(project => project.id === play[0].id ? play[1] : project.id === play[1].id ? play[0] : project);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+
+  await page.goto('/cms/');
+  await page.getByRole('button', { name: /^Play \d/ }).click();
+  const rows = page.locator('.editor-projects li');
+  await rows.first().locator('.project-select').click();
+  await page.getByLabel('Client', { exact: true }).fill('Unsaved client edit');
+  for (const [row, direction, expected] of [[0, 'down', swapped], [1, 'up', original]] as const) {
+    await rows.nth(row).getByRole('button', { name: `Move ${play[0].title} ${direction}`, exact: true }).click();
+    await expect(page.getByLabel('Project Name', { exact: true })).toHaveValue(play[0].title);
+    await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+    const saved = await readProjects();
+    expect(saved.map(project => project.id)).toEqual(expected.map(project => project.id));
+    expect(saved.find(project => project.id === play[0].id)?.client).toBe('Unsaved client edit');
+  }
+  expect(errors).toEqual([]);
 });

@@ -1,3 +1,4 @@
+import { resolveEmbed } from '../src/data/embed.js';
 import { mkdir, readFile, writeFile, rename, copyFile, readdir, unlink, stat } from 'node:fs/promises';
 import { join, basename } from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
@@ -55,13 +56,8 @@ function block(value) {
       return { id, kind: 'video', ...galleryVideo(value), ...(value.columns !== undefined ? { columns: value.columns } : {}), ...(value.secondVideo !== undefined ? { secondVideo: galleryVideo(value.secondVideo) } : {}) };
     }
     case 'embed': {
-      const url = httpUrl(value.url, 'Embed URL');
-      if (url) {
-        const parsed = new URL(url);
-        assert(parsed.protocol === 'https:' && ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtube-nocookie.com', 'vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(parsed.hostname), 'Use a YouTube or Vimeo link.');
-        const valid = parsed.hostname.includes('vimeo') ? /^\/(?:video\/)?\d+(?:\/[a-zA-Z0-9]+)?\/?$/.test(parsed.pathname) : /^[\w-]{11}$/.test(parsed.hostname === 'youtu.be' ? parsed.pathname.slice(1) : parsed.searchParams.get('v') || parsed.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1] || '');
-        assert(valid, 'Use a link to a specific YouTube or Vimeo video.');
-      }
+      const url = string(value.url, 'Embed URL', 2048).trim();
+      assert(!url || resolveEmbed(url), 'Enter an HTTPS website URL or a valid YouTube or Vimeo video link.');
       return { id, kind: 'embed', url, title: string(value.title, 'Embed title', 500) };
     }
     default: throw new CmsError('Unknown block type.');

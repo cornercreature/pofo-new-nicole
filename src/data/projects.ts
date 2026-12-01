@@ -32,22 +32,3 @@ export function getProjectTypes(project: Pick<Project, 'type'>): ProjectType[] {
   return Array.isArray(project.type) ? project.type : project.type ? [project.type] : [];
 }
 export function getProjectPath(project: Project): string { return project.collection === 'play' ? '/play' : `/work/${project.slug}`; }
-
-// Embed known video providers, never arbitrary HTML.
-export function getEmbedUrl(value: string): string | null {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:') return null;
-    if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtube-nocookie.com'].includes(url.hostname)) {
-      const id = url.hostname === 'youtu.be' ? url.pathname.slice(1) : url.searchParams.get('v') || url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1];
-      return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-    }
-    if (['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(url.hostname)) {
-      const match = url.pathname.match(/^\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?\/?$/);
-      if (!match) return null;
-      const hash = match[2] || url.searchParams.get('h');
-      return `https://player.vimeo.com/video/${match[1]}${hash ? `?h=${encodeURIComponent(hash)}` : ''}`;
-    }
-  } catch { /* The editor explains invalid URLs. */ }
-  return null;
-}

@@ -151,7 +151,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .project-image-row, .project-video-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .625rem; align-items: start; }
 .project-image-row > *, .project-video-row > * { min-width: 0; }
 .project-video-placeholder { aspect-ratio: 16 / 9; background: var(--placeholder); }
-.project-gallery:focus-visible { outline: .125rem solid #000; outline-offset: -.125rem; }
+.project-gallery:focus-visible, .play-column:focus-visible { outline: .125rem solid #000; outline-offset: -.125rem; }
 .project-hero { aspect-ratio: 982 / 636; }
 .project-description { display: flex; align-items: center; width: min(42.625rem, 100%); min-height: 8.0625rem; padding: 0.9375rem 0 0.9375rem 1.875rem; font-size: 1rem; line-height: 1.3; color: rgb(0 0 0 / 30%); }
 .project-secondary { aspect-ratio: 982 / 123; }
@@ -234,9 +234,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .play-gallery { display: grid; min-width: 0; gap: var(--play-media-gap, 1.25rem); }
 
 @media (min-width: 43.6876rem) {
-  .play-grid { --play-media-gap: 1rem; --play-title-gap: 0.625rem; align-items: start; }
-  .play-column { display: grid; min-width: 0; }
-  .play-column { row-gap: inherit; list-style: none; margin: 0; padding: 0; }
+  .site-content:has(> .play-page) { height: calc(100dvh - var(--header-height)); }
+  .play-page { flex: 1; min-height: 0; }
+  .play-grid { --play-media-gap: 1rem; --play-title-gap: 0.625rem; height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .play-column {
+    display: grid;
+    align-content: start;
+    grid-auto-rows: max-content;
+    row-gap: inherit;
+    min-width: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
   .play-gallery { margin-top: var(--play-title-gap); }
   .project-caption:has(.play-description) + .play-gallery { margin-top: 0.625rem; }
   .play-gallery .project-image-row, .play-gallery .project-video-row { gap: 2%; }
@@ -275,6 +287,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .project-natural img { height: auto; object-fit: contain; }
 .project-video { display: block; width: 100%; }
 .project-embed { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.website-embed { display: grid; gap: .5rem; }
+.website-embed a { justify-self: start; text-decoration: underline; font-size: .875rem; }
 .about-filters a[aria-current] { color: #000; text-decoration: underline; }
 .filter-clear { display: inline-block; margin-top: 1rem; font-size: .875rem; }
 .empty-projects { padding: 1rem var(--page-inset) 3rem; }
