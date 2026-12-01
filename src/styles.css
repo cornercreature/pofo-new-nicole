@@ -12,7 +12,7 @@
   -webkit-font-smoothing: antialiased;
   font-weight: 400;
   color: #000;
-  background: #F1F1F1;
+  background: #FFF;
   --page-inset: 3.75rem;
   --grid-gap: 1.3rem;
   --placeholder: #d9d9d9;
@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 10;
   height: var(--header-height);
   padding: 1.25rem var(--page-inset);
-  background: #f1f1f1;
+  background: #FFF;
   font-size: 1.125rem;
   line-height: normal;
 }
@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 8.0625rem;
   padding: 0;
   border: 0.0625rem solid rgb(0 0 0 / 10%);
-  background: #f1f1f1;
+  background: #FFF;
 }
 
 .about-panel {
@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: var(--header-height) 0.8125rem 2rem var(--page-inset);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #f1f1f1;
+  background: #FFF;
   font-size: 1.125rem;
   line-height: normal;
   visibility: hidden;
@@ -101,8 +101,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 0.125rem 0.375rem;
   border: 0.0625rem solid rgb(0 0 0 / 20%);
 }
-.site-nav > :first-child { width: 4.375rem; }
-.site-nav > :nth-child(2) { width: 4.3125rem; }
+.site-nav > :first-child { width: fit-content; padding: 0 0.825rem;}
+.site-nav > :nth-child(2) { width: fit-content; padding: 0 0.825rem; }
 
 .project-grid, .play-grid {
   display: grid;
