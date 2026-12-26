@@ -655,3 +655,26 @@ test('moving a Play project down and up preserves every project in the draft', a
   }
   expect(errors).toEqual([]);
 });
+
+test('dragging projects inserts them at the chosen gap and saves the collection order', async ({ page }) => {
+  await page.goto('/cms/');
+  const rows = page.locator('.editor-projects li');
+  const titles = rows.locator('.project-select strong');
+  await expect(titles.first()).toBeVisible();
+  const original = await titles.allTextContents();
+  const source = rows.first().locator('.project-select');
+  await source.click();
+  const target = rows.nth(3);
+  const height = (await target.boundingBox())!.height;
+  await source.dragTo(target, { targetPosition: { x: 20, y: height - 3 } });
+  const reordered = [...original.slice(1, 4), original[0], ...original.slice(4)];
+  await expect(titles).toHaveText(reordered);
+  await expect(page.getByLabel('Project Name', { exact: true })).toHaveValue(original[0]);
+  const save = page.getByRole('button', { name: 'Save draft', exact: true });
+  await save.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Draft saved.' })).toBeVisible();
+  await page.reload();
+  await expect(titles).toHaveText(reordered);
+  await rows.nth(3).locator('.project-select').dragTo(rows.first(), { targetPosition: { x: 20, y: 3 } });
+  await expect(titles).toHaveText(original);
+});

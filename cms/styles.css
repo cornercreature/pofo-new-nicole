@@ -86,6 +86,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .editor-projects { margin: 0; padding: 0; list-style: none; overflow: auto; flex: 1; }
 .editor-projects li { display: flex; border-bottom: .0625rem solid var(--cms-faint-border); }
 .editor-projects li.selected { background: var(--cms-hover); }
+.editor-projects li[data-drop] { position: relative; }
+.editor-projects li[data-drop]::after { content: ''; position: absolute; inset-inline: 0; height: 2px; background: #0033ff; pointer-events: none; }
+.editor-projects li[data-drop='before']::after { top: 0; }
+.editor-projects li[data-drop='after']::after { bottom: 0; }
+.project-select[draggable='true'] { cursor: grab; }
+.project-select[draggable='true']:active { cursor: grabbing; }
 .editor-projects li.selected .project-select strong { text-decoration: underline; text-underline-offset: .2rem; }
 .project-select { min-width: 0; width: 100%; display: flex; text-align: left; gap: .625rem; border: 0; border-radius: 0; background: transparent; padding: .875rem .375rem; }
 .project-select strong { font-size: .875rem; display: block; overflow-wrap: anywhere; line-height: 1.3; }

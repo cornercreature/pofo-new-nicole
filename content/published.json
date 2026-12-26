@@ -366,106 +366,37 @@
       ]
     },
     {
-      "id": "project-4",
-      "slug": "risd-yearbook-2027-4",
-      "title": "8N Advisory / Studio 8N",
-      "client": "Eitan Boiarsky",
-      "team": "Neat Rodanant\n@ RISD Design Guild",
-      "year": "",
-      "description": "",
+      "id": "d126a9e7-a740-4026-b00c-3915206d07d1",
+      "slug": "risd-newyear",
+      "title": "Happy RISD New Year 2026",
+      "client": "Rhode Island School of Design",
+      "team": "Punch Kulphisanrat\n",
+      "year": "2026",
+      "description": "A commissioned motion piece for RISD to ring in the new year. Used on mail to students, families, alumni, and board members, as well as on official social media. ",
       "type": [
-        "Identity"
+        "Motion"
       ],
       "collection": "work",
       "visible": true,
       "thumbnail": {
-        "src": "/media/e5efd6ea-97d0-4615-9236-5b1ef6170a62-thumbnail.png",
-        "alt": "",
-        "objectPosition": "50% 50%"
-      },
-      "hoverImage": {
         "kind": "video",
-        "src": "/media/2838703f-b291-4bcb-bffc-7ff66a9f732f-thumbnail.mp4",
+        "src": "/media/8547445d-5387-4d0f-bb91-3bc1b5ddb3eb-nygcover.mp4",
         "alt": "",
         "objectPosition": "50% 50%"
       },
+      "hoverImage": null,
       "blocks": [
         {
-          "id": "c1e89fc4-7f18-4605-9946-b420ccf3518f",
+          "id": "c3b39a0d-2f33-490b-8b7a-c47e99b3c74c",
           "kind": "video",
-          "src": "/media/49b90b7b-8063-4c45-844d-2adb429ef1a5-thumbnail.mp4",
+          "src": "/media/13875e4e-cc60-4a40-a292-cb172b6653fb-nygcover.mp4",
           "title": ""
         },
         {
-          "id": "description",
-          "kind": "text",
-          "text": "The 8N Advisory website is the application where everything is centered."
-        },
-        {
-          "id": "secondary",
-          "kind": "image",
-          "image": {
-            "src": "/media/96d4a1b2-17a4-47a8-a2d1-e4cb215f652d-hover.png",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "custom",
-          "cropAspectRatio": 1.4926
-        },
-        {
-          "id": "885ab109-b2a4-4cb8-8603-c8e520f1c105",
-          "kind": "image",
-          "image": {
-            "src": "/media/3ff298e2-2195-46b6-b07e-abb9bf143509-webandmobile.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "67a6cb39-ba27-4068-a464-c5664c1870a1",
-          "kind": "image",
-          "image": {
-            "src": "/media/4b188aba-6699-4fed-a55b-4f2a29c0cc52-logotype.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "6c927f6f-46e1-496b-922f-f0d31505f25f",
-          "kind": "text",
-          "text": "8N Advisory and Studio 8N, two sides of the same creative,"
-        },
-        {
-          "id": "f474af52-6a7d-4ae0-bf12-6aa9bfb24a44",
-          "kind": "image",
-          "image": {
-            "src": "/media/3e6b6a62-96c6-4f8c-860a-99c60c3a4b66-color.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "a13651ab-dcc6-4d29-b730-cf2846c6eb77",
-          "kind": "image",
-          "image": {
-            "src": "/media/a13d16ff-3352-42a8-8f42-9a8bd5e78fd0-letterapps.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "hero",
-          "kind": "image",
-          "image": {
-            "src": "/media/d078db02-b277-4b6f-b1e9-d173063ba921-landing.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "hero"
+          "id": "6d28ea26-1d7f-48a2-9f3d-6ea84b71ce80",
+          "kind": "video",
+          "src": "/media/89bac656-5cb1-4faa-98cf-a9188cf50d98-emailformat.mp4",
+          "title": ""
         }
       ]
     },
@@ -800,37 +731,106 @@
       ]
     },
     {
-      "id": "d126a9e7-a740-4026-b00c-3915206d07d1",
-      "slug": "risd-newyear",
-      "title": "Happy RISD New Year 2026",
-      "client": "Rhode Island School of Design",
-      "team": "Punch Kulphisanrat\n",
-      "year": "2026",
-      "description": "A commissioned motion piece for RISD to ring in the new year. Used on mail to students, families, alumni, and board members, as well as on official social media. ",
+      "id": "project-4",
+      "slug": "risd-yearbook-2027-4",
+      "title": "8N Advisory / Studio 8N",
+      "client": "Eitan Boiarsky",
+      "team": "Neat Rodanant\n@ RISD Design Guild",
+      "year": "",
+      "description": "",
       "type": [
-        "Motion"
+        "Identity"
       ],
       "collection": "work",
       "visible": true,
       "thumbnail": {
-        "kind": "video",
-        "src": "/media/8547445d-5387-4d0f-bb91-3bc1b5ddb3eb-nygcover.mp4",
+        "src": "/media/e5efd6ea-97d0-4615-9236-5b1ef6170a62-thumbnail.png",
         "alt": "",
         "objectPosition": "50% 50%"
       },
-      "hoverImage": null,
+      "hoverImage": {
+        "kind": "video",
+        "src": "/media/2838703f-b291-4bcb-bffc-7ff66a9f732f-thumbnail.mp4",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
       "blocks": [
         {
-          "id": "c3b39a0d-2f33-490b-8b7a-c47e99b3c74c",
+          "id": "c1e89fc4-7f18-4605-9946-b420ccf3518f",
           "kind": "video",
-          "src": "/media/13875e4e-cc60-4a40-a292-cb172b6653fb-nygcover.mp4",
+          "src": "/media/49b90b7b-8063-4c45-844d-2adb429ef1a5-thumbnail.mp4",
           "title": ""
         },
         {
-          "id": "6d28ea26-1d7f-48a2-9f3d-6ea84b71ce80",
-          "kind": "video",
-          "src": "/media/89bac656-5cb1-4faa-98cf-a9188cf50d98-emailformat.mp4",
-          "title": ""
+          "id": "description",
+          "kind": "text",
+          "text": "The 8N Advisory website is the application where everything is centered."
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": {
+            "src": "/media/96d4a1b2-17a4-47a8-a2d1-e4cb215f652d-hover.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.4926
+        },
+        {
+          "id": "885ab109-b2a4-4cb8-8603-c8e520f1c105",
+          "kind": "image",
+          "image": {
+            "src": "/media/3ff298e2-2195-46b6-b07e-abb9bf143509-webandmobile.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "67a6cb39-ba27-4068-a464-c5664c1870a1",
+          "kind": "image",
+          "image": {
+            "src": "/media/4b188aba-6699-4fed-a55b-4f2a29c0cc52-logotype.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "6c927f6f-46e1-496b-922f-f0d31505f25f",
+          "kind": "text",
+          "text": "8N Advisory and Studio 8N, two sides of the same creative,"
+        },
+        {
+          "id": "f474af52-6a7d-4ae0-bf12-6aa9bfb24a44",
+          "kind": "image",
+          "image": {
+            "src": "/media/3e6b6a62-96c6-4f8c-860a-99c60c3a4b66-color.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "a13651ab-dcc6-4d29-b730-cf2846c6eb77",
+          "kind": "image",
+          "image": {
+            "src": "/media/a13d16ff-3352-42a8-8f42-9a8bd5e78fd0-letterapps.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "hero",
+          "kind": "image",
+          "image": {
+            "src": "/media/d078db02-b277-4b6f-b1e9-d173063ba921-landing.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "hero"
         }
       ]
     },

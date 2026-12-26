@@ -87,6 +87,9 @@ function Editor() {
   const [notice, setNotice] = useState('');
   const [confirmPublish, setConfirmPublish] = useState(false);
   const [draggedBlock, setDraggedBlock] = useState<number | null>(null);
+  const [draggedProject, setDraggedProject] = useState<string | null>(null);
+  const [dropGap, setDropGap] = useState<number | null>(null);
+  const canReorder = !busy && !uploads && !search;
   const dirty = !!content && !!saved && JSON.stringify(content) !== JSON.stringify(saved.content);
   const project = content?.projects.find((entry) => entry.id === selection);
   useEffect(() => {
@@ -102,17 +105,23 @@ function Editor() {
   }
   function updateSite(change: Partial<SiteContent>) { setContent((current) => current && { ...current, site: { ...current.site, ...change } }); }
   function selectProject(entry: Project) { setSelection(entry.id); setPreviewPath(getProjectPath(entry)); setConfirmPublish(false); }
-  function reorderProject(entry: Project, offset: number) {
-    if (busy || uploads) return;
+  function reorderProject(id: string, target: Project, after: boolean) {
+    if (!canReorder || id === target.id) return;
     setContent(current => {
       if (!current) return current;
-      const siblings = current.projects.filter(item => item.collection === entry.collection);
-      const index = siblings.findIndex(item => item.id === entry.id);
-      if (index < 0 || !siblings[index + offset]) return current;
-      const reordered = move(siblings, index, offset);
+      const siblings = current.projects.filter(item => item.collection === target.collection);
+      const source = siblings.find(item => item.id === id);
+      const reordered = siblings.filter(item => item.id !== id);
+      const targetIndex = reordered.findIndex(item => item.id === target.id);
+      if (!source || targetIndex < 0) return current;
+      reordered.splice(targetIndex + Number(after), 0, source);
       let cursor = 0;
-      return { ...current, projects: current.projects.map(item => item.collection === entry.collection ? reordered[cursor++] : item) };
+      return { ...current, projects: current.projects.map(item => item.collection === target.collection ? reordered[cursor++] : item) };
     });
+  }
+  function endProjectDrag() {
+    setDraggedProject(null);
+    setDropGap(null);
   }
   function newProject() {
     if (busy || uploads) return;
@@ -247,14 +256,41 @@ function Editor() {
     <div className="cms-workspace">
       <aside className="cms-sidebar"><button className={`site-settings ${selection === 'site' ? 'selected' : ''}`} onClick={() => { setSelection('site'); setPreviewPath('/'); }}>Site content <span>↗</span></button><div className="sidebar-heading"><h2>Projects</h2><button className="add-project" aria-label="Add project" onClick={newProject}>+</button></div><div className="collection-tabs"><button aria-pressed={collection === 'work'} onClick={() => setCollection('work')}>Work <span>{content.projects.filter((entry) => entry.collection === 'work').length}</span></button><button aria-pressed={collection === 'play'} onClick={() => setCollection('play')}>Play <span>{content.projects.filter((entry) => entry.collection === 'play').length}</span></button></div><input className="project-search" aria-label="Search projects" placeholder="Find a project…" value={search} onChange={(event) => setSearch(event.target.value)} /><ol className="editor-projects">{entries.filter((entry) => entry.title.toLowerCase().includes(search.toLowerCase())).map((entry) => {
         const index = entries.indexOf(entry);
-        return <li key={entry.id} className={entry.id === selection ? 'selected' : ''}>
-          <button className="project-select" onClick={() => selectProject(entry)}>
+        function isLowerHalf(event: React.DragEvent<HTMLLIElement>) {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          return event.clientY >= bounds.top + bounds.height / 2;
+        }
+        return <li key={entry.id} className={entry.id === selection ? 'selected' : ''}
+          data-drop={dropGap === index ? 'before' : dropGap === entries.length && index === entries.length - 1 ? 'after' : undefined}
+          onDragOver={event => {
+            if (!draggedProject || !canReorder) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+            setDropGap(index + Number(isLowerHalf(event)));
+          }}
+          onDragLeave={event => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropGap(null);
+          }}
+          onDrop={event => {
+            if (!draggedProject) return;
+            event.preventDefault();
+            reorderProject(draggedProject, entry, isLowerHalf(event));
+            endProjectDrag();
+          }}>
+          <button className="project-select" onClick={() => selectProject(entry)} draggable={canReorder}
+            title={canReorder ? 'Drag to reorder' : undefined}
+            onDragStart={event => {
+              event.dataTransfer.effectAllowed = 'move';
+              event.dataTransfer.setData('text/plain', entry.id);
+              setDraggedProject(entry.id);
+            }}
+            onDragEnd={endProjectDrag}>
             <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
             <span><strong>{entry.title}</strong><small>{entry.visible ? getProjectTypes(entry).join(', ') || 'Untyped' : 'Hidden draft'}</small></span>
           </button>
           <div className="project-actions">
-            <button aria-label={`Move ${entry.title} up`} disabled={index === 0 || !!search} onClick={() => reorderProject(entry, -1)}>↑</button>
-            <button aria-label={`Move ${entry.title} down`} disabled={index === entries.length - 1 || !!search} onClick={() => reorderProject(entry, 1)}>↓</button>
+            <button aria-label={`Move ${entry.title} up`} disabled={index === 0 || !canReorder} onClick={() => reorderProject(entry.id, entries[index - 1], false)}>↑</button>
+            <button aria-label={`Move ${entry.title} down`} disabled={index === entries.length - 1 || !canReorder} onClick={() => reorderProject(entry.id, entries[index + 1], true)}>↓</button>
             <button className="row-delete" aria-label={`Delete ${entry.title.trim() || 'Untitled project'}`} disabled={busy || uploads > 0} onClick={() => deleteProject(entry)}>Delete</button>
           </div>
         </li>;
