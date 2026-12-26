@@ -1,4 +1,9 @@
+@import '../univers-webfont-kit/stylesheet.css';
+
 :root {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Univers', sans-serif;
   -webkit-text-stroke: 0.1px currentColor;
 }
+
+body { font-size: 1.2rem; }
+h1, h2, h3, h4, h5, h6, small { font-size: inherit; }
