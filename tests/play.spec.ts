@@ -17,13 +17,13 @@ test('Play shows projects inline on the desktop grid', async ({ page }) => {
   await expect(page.locator('.play-grid .project-card')).toHaveCount(playProjects.length);
   for (const [index, project] of playProjects.entries()) {
     const card = page.locator('.play-column').nth(index % 2).locator('.project-card').nth(Math.floor(index / 2));
-    await expect(card.locator('.project-name')).toHaveCSS('font-size', '19.2px');
+    await expect(card.locator('.project-name')).toHaveCSS('font-size', '17.6px');
     const description = project.description?.trim() || project.blocks.find(block => block.kind === 'text' && block.text?.trim())?.text?.trim();
     const paragraph = card.locator('.play-description');
     if (description) {
       await expect(paragraph).toHaveText(description);
       await expect(paragraph).toHaveCSS('text-align', 'left');
-      await expect(paragraph).toHaveCSS('font-size', '19.2px');
+      await expect(paragraph).toHaveCSS('font-size', '17.6px');
     } else {
       await expect(paragraph).toHaveCount(0);
     }
