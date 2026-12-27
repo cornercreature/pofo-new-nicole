@@ -1,3 +1,4 @@
+import { siteUrl } from '../data/paths';
 import { resolveEmbed } from '../data/embed.js';
 import type { ContentBlock } from '../data/projects';
 import { AutoplayVideo } from './AutoplayVideo';
@@ -16,12 +17,12 @@ export function GalleryBlock({ block, title, priority }: { block: ContentBlock; 
     }
     case 'text': return block.text ? <p className="project-description">{block.text}</p> : null;
     case 'video': {
-      const first = block.src ? <AutoplayVideo className="project-video" src={block.src} aria-label={block.title || title} controls preload="metadata" /> : null;
+      const first = block.src ? <AutoplayVideo className="project-video" src={siteUrl(block.src)} aria-label={block.title || title} controls preload="metadata" /> : null;
       if (block.columns !== 2) return first;
       const second = block.secondVideo;
       return <div className="project-video-row">
         {first ?? <div className="project-video-placeholder" aria-hidden="true" />}
-        {second?.src ? <AutoplayVideo className="project-video" src={second.src} aria-label={second.title || title} controls preload="metadata" /> : <div className="project-video-placeholder" aria-hidden="true" />}
+        {second?.src ? <AutoplayVideo className="project-video" src={siteUrl(second.src)} aria-label={second.title || title} controls preload="metadata" /> : <div className="project-video-placeholder" aria-hidden="true" />}
       </div>;
     }
     case 'embed': {

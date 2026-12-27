@@ -33,7 +33,7 @@ npm run build
 npm run preview
 ```
 
-Deploy the resulting `dist/` folder. Configure the host to serve `index.html` for both `/work/*` and `/play/*`, including `/play`, so directly opened project links work. Publishing in the CMS does **not** deploy the website.
+For GitHub Pages, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. Push the site changes, published content, and referenced public media to `main`. The Pages workflow builds with the site’s URL prefix and deploys `dist/`. Each published project and the Lab page have their own HTML entry point for direct links and refreshes.
 
 **Site content** edits the name, expanded header name, biography, email, social links, navigation labels. Empty social URLs remain text labels. Every page has live footer clocks: New York time (including daylight saving) “for me” and the visitor’s browser timezone “for you”, both in hours and minutes with AM/PM. The clocks update automatically and do not request location access.
 

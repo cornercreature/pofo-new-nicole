@@ -1,3 +1,4 @@
+import { sitePathname, siteUrl } from './data/paths';
 import { useEffect } from 'react';
 import { ProjectCard } from './components/ProjectCard';
 import { GalleryBlock } from './components/GalleryBlock';
@@ -45,11 +46,11 @@ function ProjectPage({ project }: { project: Project }) {
 export function App() {
   const about = useAboutPanel();
   const content = useContent();
-  const pathname = window.location.pathname.replace(/\/$/, '') || '/';
+  const pathname = sitePathname();
   const project = content.projects.find((entry) => pathname === `/${entry.collection}/${entry.slug}`);
   const legacyPlayUrl = project?.collection === 'play';
   useEffect(() => {
-    if (legacyPlayUrl) window.location.replace(`/play${window.location.search}`);
+    if (legacyPlayUrl) window.location.replace(siteUrl('/play') + window.location.search + window.location.hash);
   }, [legacyPlayUrl]);
   if (legacyPlayUrl) return null;
   const type = new URLSearchParams(location.search).get('type');

@@ -84,7 +84,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 0.625rem;
+  gap: 1.875rem;
 }
 
 .site-nav > * {
@@ -196,7 +196,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   :root { --page-inset: 1.25rem; --grid-gap: 1.5rem; }
   .site-header { gap: 0.75rem; }
   .site-name { height: auto; }
-  .site-nav { width: auto; gap: 0.3125rem; }
+  .site-nav { width: auto; gap: 0.9375rem; }
   .site-nav > a { flex-shrink: 1; height: auto; text-align: right; }
   .project-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 5rem; }
   .site-footer { height: auto; min-height: 4.3125rem; gap: 1.25rem; flex-wrap: wrap; }

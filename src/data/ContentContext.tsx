@@ -1,12 +1,13 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import published from '../../content/published.json';
 import type { PortfolioContent } from './projects';
+import { siteUrl } from './paths';
 const initial = published as PortfolioContent;
 const ContentContext = createContext(initial);
 export const isDraftPreview = import.meta.env.DEV && new URLSearchParams(location.search).has('cms-preview');
 export function portfolioHref(path: string) {
-  if (!isDraftPreview || !path.startsWith('/')) return path;
-  return `${path}${path.includes('?') ? '&' : '?'}cms-preview=1`;
+  if (!isDraftPreview || !path.startsWith('/')) return siteUrl(path);
+  return `${siteUrl(path)}${path.includes('?') ? '&' : '?'}cms-preview=1`;
 }
 export function ContentProvider({ children }: { children: ReactNode }) {
   const [content, setContent] = useState<PortfolioContent>(initial);

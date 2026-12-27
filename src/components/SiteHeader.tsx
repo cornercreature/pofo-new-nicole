@@ -1,3 +1,4 @@
+import { sitePathname } from '../data/paths';
 import { AboutPanel } from './AboutPanel';
 import type { AboutPanelController } from '../hooks/useAboutPanel';
 import { useContent, portfolioHref } from '../data/ContentContext';
@@ -23,8 +24,8 @@ export function SiteHeader({ about }: { about: AboutPanelController }) {
         <AboutPanel isOpen={about.isOpen} />
       </div>
       <nav className="site-nav" aria-label="Main navigation">
-        <a href={portfolioHref('/')} aria-current={window.location.pathname === '/' ? 'page' : undefined}>{site.workLabel}</a>
-        <a href={portfolioHref('/play')} aria-current={window.location.pathname.replace(/\/$/, '') === '/play' ? 'page' : undefined}>{site.playLabel}</a>
+        <a href={portfolioHref('/')} aria-current={sitePathname() === '/' ? 'page' : undefined}>{site.workLabel}</a>
+        <a href={portfolioHref('/play')} aria-current={sitePathname() === '/play' ? 'page' : undefined}>{site.playLabel}</a>
       </nav>
     </header>
   );

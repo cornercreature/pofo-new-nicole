@@ -1,8 +1,9 @@
+import { sitePathname } from '../data/paths';
 import { useContent, portfolioHref } from '../data/ContentContext';
 import { projectTypes } from '../data/projects';
 export function AboutPanel({ isOpen }: { isOpen: boolean }) {
   const { site } = useContent();
-  const collectionPath = location.pathname.startsWith('/play') ? '/play' : '/';
+  const collectionPath = sitePathname().startsWith('/play') ? '/play' : '/';
   const currentType = new URLSearchParams(location.search).get('type');
   return <aside id="about-panel" className="about-panel" aria-label={`About ${site.name}`} aria-hidden={!isOpen} inert={!isOpen}>
     <div className="about-section about-bio">
