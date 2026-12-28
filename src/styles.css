@@ -120,7 +120,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   pointer-events: none; }
 .project-link:focus-visible .project-hover-image.is-ready { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .project-grid:has(.project-image:hover) > .project-card:not(:hover) { opacity: 0; }
   .project-link:hover .project-hover-image.is-ready { opacity: 1; }
   .site-name:hover,
   .site-nav > a:hover,
