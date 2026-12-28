@@ -147,7 +147,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .project-link, .project-gallery { display: flex; flex-direction: column; }
 .project-link { gap: 0.50rem; }
 .project-image { position: relative; width: 100%; aspect-ratio: 62 / 45; background: var(--placeholder); overflow: hidden; }
-.project-card .project-image {
+.project-card .project-image,
+.play-gallery .website-embed > .project-embed {
   border-radius: 0.5rem;
 }
 :root[data-theme='dark'] .project-card .project-image {
