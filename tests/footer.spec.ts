@@ -15,7 +15,8 @@ test('footer matches the design and clocks advance across a minute without reloa
   await page.clock.runFor(30_000);
   await expect(footer.locator('p')).toHaveText(['7:00 PM for me', '5:45 AM for you']);
   await page.evaluate(() => document.fonts.ready);
-  await expect(footer).toHaveCSS('font-size', '17.6px');
+  const headerSize = await page.locator('.site-nav').evaluate(nav => getComputedStyle(nav).fontSize);
+  await expect(footer).toHaveCSS('font-size', headerSize);
   await expect(footer).toHaveCSS('padding-left', '60px');
   await expect(footer).toHaveCSS('padding-right', '60px');
   const bounds = await footer.boundingBox();

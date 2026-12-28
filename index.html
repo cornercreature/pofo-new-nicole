@@ -6,6 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Selected work by Nicole Sun." />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#151515';
+        }
+      } catch { /* Use the default theme when storage is unavailable. */ }
+    </script>
     <title>Nicole Sun — Work</title>
   </head>
   <body>
