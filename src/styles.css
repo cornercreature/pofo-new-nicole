@@ -1,5 +1,20 @@
 @import './typography.css';
 
+@property --surface { syntax: '<color>'; inherits: true; initial-value: white; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --filter-text { syntax: '<color>'; inherits: true; initial-value: rgb(0 0 0 / 50%); }
+@property --caption-text { syntax: '<color>'; inherits: true; initial-value: rgb(0 0 0 / 40%); }
+@property --description-text { syntax: '<color>'; inherits: true; initial-value: rgb(0 0 0 / 30%); }
+@property --placeholder { syntax: '<color>'; inherits: true; initial-value: #d9d9d9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition-property: --surface, --ink, --filter-text, --caption-text, --description-text, --placeholder;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out;
+  }
+}
+
 :root {
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
@@ -114,6 +129,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .about-bio p + p { margin-top: 1.3125rem; }
 .about-bio a { overflow-wrap: anywhere; }
 .about-filters ul { list-style: none; margin: 1.3125rem 0 0; padding: 0; color: var(--filter-text); }
+.about-index ul { list-style: none; margin: 1.3125rem 0 0; padding: 0; }
+.about-index a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.2rem; overflow-wrap: anywhere; }
+.about-index a:hover, .about-index a:focus-visible { color: var(--accent); }
+.index-year { flex-shrink: 0; color: var(--filter-text); font-variant-numeric: tabular-nums; }
 
 .site-nav {
   display: flex;
@@ -304,7 +323,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @media (max-width: 43.6875rem) {
   .play-grid { column-gap: 1.25rem; }
-  .project-card--play { display: flex; flex-direction: column; gap: 0.625rem; }
+  .project-card--play { display: flex; flex-direction: column; gap: 0.625rem; scroll-margin-top: var(--header-height); }
   .project-card--play .project-caption { order: 1; }
   .play-gallery .play-thumbnail { aspect-ratio: 233 / 186; }
 }

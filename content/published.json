@@ -361,36 +361,97 @@
       ]
     },
     {
-      "id": "d126a9e7-a740-4026-b00c-3915206d07d1",
-      "slug": "risd-newyear",
-      "title": "Happy RISD New Year 2026",
-      "client": "Rhode Island School of Design",
-      "team": "Punch Kulphisanrat\n",
-      "year": "2026",
-      "description": "A commissioned motion piece for RISD to ring in the new year. Used on mail to students, families, alumni, and board members, as well as on official social media. ",
+      "id": "project-7",
+      "slug": "your-internet",
+      "title": "Your Internet",
+      "client": "",
+      "team": "",
+      "year": "",
+      "description": "Conceptually-based design and promotional material for an underground, algorithm-less social media and curation platform, that draws on web-1 influences to campaign for gen-z to embrace a slower internet experience. ",
       "type": [
-        "Motion"
+        "Identity"
       ],
       "collection": "work",
       "visible": true,
       "thumbnail": {
         "kind": "video",
-        "src": "/media/8547445d-5387-4d0f-bb91-3bc1b5ddb3eb-nygcover.mp4",
+        "src": "/media/679bd112-da2d-4f9f-92b5-900f90292ac9-video.mp4",
         "alt": "",
         "objectPosition": "50% 50%"
       },
-      "hoverImage": null,
+      "hoverImage": {
+        "src": "/media/74757096-0829-4ee4-bb2b-148b259b3d6e-YI-use-mockup.png",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
       "blocks": [
         {
-          "id": "c3b39a0d-2f33-490b-8b7a-c47e99b3c74c",
+          "id": "hero",
+          "kind": "image",
+          "image": {
+            "src": "/media/f3878ffa-6452-4966-a156-308eef82fa74-computers.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "hero"
+        },
+        {
+          "id": "description",
+          "kind": "text",
+          "text": "Inspired by 2000's and 90's internet aesthetics, Your Internet calls upon our obsession with nostalgia, play, and exclusivity to encourage the revival of leisurely slow web navigation, and the re-embrace of friend-network-based online interaction."
+        },
+        {
+          "id": "803a6663-de10-4ece-ba99-f7a90378ace2",
           "kind": "video",
-          "src": "/media/13875e4e-cc60-4a40-a292-cb172b6653fb-nygcover.mp4",
+          "src": "/media/af1d8e04-c68d-4c8e-8bc3-9c8fc6420733-CFYI.mp4",
+          "title": "",
+          "columns": 2,
+          "secondVideo": {
+            "src": "/media/01dd6feb-2ff9-4f33-a3e3-6ce37a1beaea-CFYW.mp4",
+            "title": ""
+          }
+        },
+        {
+          "id": "988d0b76-506f-4ae4-a880-91e220f2fdcb",
+          "kind": "image",
+          "image": {
+            "src": "/media/0c05505f-a9db-444d-bab3-d4b8e0cd5ed6-YIposters.png",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "secondary",
+          "kind": "image",
+          "image": {
+            "src": "/media/20e938c1-2675-4d52-bdcb-312ef071a06b-messaging.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.9573
+        },
+        {
+          "id": "4c33fec3-42fb-4a90-9335-8588619b1154",
+          "kind": "image",
+          "image": {
+            "src": "/media/a596892d-e124-4769-9fe1-3ec5fa778cdd-logotypedeet.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "5c1d58d6-8440-4e41-a209-7c9aeb161ed9",
+          "kind": "video",
+          "src": "/media/1821675c-11af-454c-9377-8c80c9bf396b-miimii.mp4",
           "title": ""
         },
         {
-          "id": "6d28ea26-1d7f-48a2-9f3d-6ea84b71ce80",
+          "id": "ece16f43-fd7a-4deb-ba8b-afce82f19b94",
           "kind": "video",
-          "src": "/media/89bac656-5cb1-4faa-98cf-a9188cf50d98-emailformat.mp4",
+          "src": "/media/92c3e856-8ff2-43f6-986c-6b50797bc270-ui-demo_2.mp4",
           "title": ""
         }
       ]
@@ -556,97 +617,130 @@
       ]
     },
     {
-      "id": "project-7",
-      "slug": "your-internet",
-      "title": "Your Internet",
+      "id": "cb85c2e6-4ef7-4150-a1c6-035081f2e5d4",
+      "slug": "new-project-cb85c2e6",
+      "title": "DRAW WITH SPIDERS",
       "client": "",
       "team": "",
-      "year": "",
-      "description": "Conceptually-based design and promotional material for an underground, algorithm-less social media and curation platform, that draws on web-1 influences to campaign for gen-z to embrace a slower internet experience. ",
+      "year": "2026",
+      "description": "An experimental drawing app where the user must work with spiders to make art.",
       "type": [
-        "Identity"
+        "Digital",
+        "Product"
       ],
       "collection": "work",
       "visible": true,
       "thumbnail": {
-        "kind": "video",
-        "src": "/media/679bd112-da2d-4f9f-92b5-900f90292ac9-video.mp4",
+        "src": "/media/52c82912-9444-4d66-aaa6-96e793a9759e-thumbnailbug.jpeg",
         "alt": "",
         "objectPosition": "50% 50%"
       },
-      "hoverImage": {
-        "src": "/media/74757096-0829-4ee4-bb2b-148b259b3d6e-YI-use-mockup.png",
-        "alt": "",
-        "objectPosition": "50% 50%"
-      },
+      "hoverImage": null,
       "blocks": [
         {
-          "id": "hero",
+          "id": "586c0e44-dc9a-4448-ac62-a067dfde1427",
           "kind": "image",
           "image": {
-            "src": "/media/f3878ffa-6452-4966-a156-308eef82fa74-computers.jpg",
+            "src": "/media/52c82912-9444-4d66-aaa6-96e793a9759e-thumbnailbug.jpeg",
             "alt": "",
             "objectPosition": "50% 50%"
           },
-          "layout": "hero"
+          "layout": "natural"
         },
         {
-          "id": "description",
+          "id": "17be8eca-036f-40b4-8c86-053d85bd2683",
           "kind": "text",
-          "text": "Inspired by 2000's and 90's internet aesthetics, Your Internet calls upon our obsession with nostalgia, play, and exclusivity to encourage the revival of leisurely slow web navigation, and the re-embrace of friend-network-based online interaction."
+          "text": "Clean application interface, minimal design with playful accents to reflect both the liveliness and utility of the product."
         },
         {
-          "id": "803a6663-de10-4ece-ba99-f7a90378ace2",
-          "kind": "video",
-          "src": "/media/af1d8e04-c68d-4c8e-8bc3-9c8fc6420733-CFYI.mp4",
-          "title": "",
+          "id": "1400df15-a8ee-4e81-8bd7-d2bd5a06ffaf",
+          "kind": "image",
+          "image": {
+            "src": "/media/ff38a8c7-bea2-463c-8bfa-d34f159e6acc-bugblank.jpeg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "f68fd0c6-3857-416b-9e91-5bfafecb4fc0",
+          "kind": "text",
+          "text": "UI Elements"
+        },
+        {
+          "id": "d8f45fe1-2f67-4af5-82bf-31f4119dcebe",
+          "kind": "image",
+          "image": {
+            "src": "/media/2c775ca7-c0c7-4fc2-9075-8014e16c2716-bugui.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "ba9e4238-9d26-4547-ba95-63efa8fdc300",
+          "kind": "image",
+          "image": {
+            "src": "/media/8b3aacee-c083-4ad4-86b0-ec7da7103fea-bugfood.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural",
           "columns": 2,
-          "secondVideo": {
-            "src": "/media/01dd6feb-2ff9-4f33-a3e3-6ce37a1beaea-CFYW.mp4",
-            "title": ""
+          "secondImage": {
+            "image": {
+              "src": "/media/5e492178-2ae9-49b1-86a2-0c4ff941dbcd-bugprocess.jpg",
+              "alt": "",
+              "objectPosition": "64% 50%"
+            },
+            "layout": "custom",
+            "cropAspectRatio": 0.7728
           }
         },
         {
-          "id": "988d0b76-506f-4ae4-a880-91e220f2fdcb",
+          "id": "e8c3b68e-dd0d-46e5-b292-4a5bf9cdc4a7",
+          "kind": "text",
+          "text": "Some illustrations made from the app"
+        },
+        {
+          "id": "9072f66d-2086-4435-b98f-7bd622af693f",
           "kind": "image",
           "image": {
-            "src": "/media/0c05505f-a9db-444d-bab3-d4b8e0cd5ed6-YIposters.png",
+            "src": "/media/82238d30-32ac-42cd-a5d2-e4c2702cbbed-nicole-nicole-1.jpeg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural",
+          "columns": 2,
+          "secondImage": {
+            "image": {
+              "src": "/media/4401e464-e5a5-47bb-a444-919661dd0089-nicole-nicole-4.jpeg",
+              "alt": "",
+              "objectPosition": "50% 50%"
+            },
+            "layout": "custom",
+            "cropAspectRatio": 1.6843
+          }
+        },
+        {
+          "id": "dd135965-1ac4-4718-9465-db6963af4fdc",
+          "kind": "image",
+          "image": {
+            "src": "/media/ba5bfa92-b5cf-4375-a80f-4a0ff8316851-nicole-nicole-2.jpeg",
             "alt": "",
             "objectPosition": "50% 50%"
           },
           "layout": "natural"
         },
         {
-          "id": "secondary",
-          "kind": "image",
-          "image": {
-            "src": "/media/20e938c1-2675-4d52-bdcb-312ef071a06b-messaging.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "custom",
-          "cropAspectRatio": 1.9573
+          "id": "f5e177b1-b1d2-4563-8ca6-6a001b740e54",
+          "kind": "text",
+          "text": "Play Here!"
         },
         {
-          "id": "4c33fec3-42fb-4a90-9335-8588619b1154",
-          "kind": "image",
-          "image": {
-            "src": "/media/a596892d-e124-4769-9fe1-3ec5fa778cdd-logotypedeet.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "5c1d58d6-8440-4e41-a209-7c9aeb161ed9",
-          "kind": "video",
-          "src": "/media/1821675c-11af-454c-9377-8c80c9bf396b-miimii.mp4",
-          "title": ""
-        },
-        {
-          "id": "ece16f43-fd7a-4deb-ba8b-afce82f19b94",
-          "kind": "video",
-          "src": "/media/92c3e856-8ff2-43f6-986c-6b50797bc270-ui-demo_2.mp4",
+          "id": "66b64b49-d540-495a-9186-a6b4564c510d",
+          "kind": "embed",
+          "url": "https://cornercreature.github.io/cfghfinal-buglab/game/",
           "title": ""
         }
       ]
@@ -726,103 +820,37 @@
       ]
     },
     {
-      "id": "b44fb43c-f22e-4f50-a6bb-0733f953f66f",
-      "slug": "stay-and",
-      "title": "Stay and",
-      "client": "Hannah Frank (Brown University)",
-      "team": "Nina Li, Sheeon Chang",
-      "year": "",
-      "description": "Stay and is an awareness and resource campaign that targets parents and guardians of young OCD patients, that informs and advocates for involving exposure therapy in their child's OCD treatment plan.\n\nFor this project, I worked as an art director to collaboratively shape the identity of our campaign, as well as on the animation, and blind box toy's packaging and design.",
+      "id": "d126a9e7-a740-4026-b00c-3915206d07d1",
+      "slug": "risd-newyear",
+      "title": "Happy RISD New Year 2026",
+      "client": "Rhode Island School of Design",
+      "team": "Punch Kulphisanrat\n",
+      "year": "2026",
+      "description": "A commissioned motion piece for RISD to ring in the new year. Used on mail to students, families, alumni, and board members, as well as on official social media. ",
       "type": [
-        "Identity",
-        "Product",
-        "Publication"
+        "Motion"
       ],
       "collection": "work",
       "visible": true,
       "thumbnail": {
-        "src": "/media/5f73c798-2238-445d-8012-7f863ed53a1c-stayandmark.jpeg",
+        "kind": "video",
+        "src": "/media/8547445d-5387-4d0f-bb91-3bc1b5ddb3eb-nygcover.mp4",
         "alt": "",
         "objectPosition": "50% 50%"
       },
-      "hoverImage": {
-        "src": "/media/c0c1d845-5efa-41fc-99cf-854dbd1eaa87-stayandmockup5.jpeg",
-        "alt": "",
-        "objectPosition": "50% 50%"
-      },
+      "hoverImage": null,
       "blocks": [
         {
-          "id": "6b85152f-8f96-4b8e-b364-ac4387d3d513",
-          "kind": "embed",
-          "url": "https://vimeo.com/1247163875?share=copy&fl=sv&fe=ci",
-          "title": "Stayand OCD eduvid"
+          "id": "c3b39a0d-2f33-490b-8b7a-c47e99b3c74c",
+          "kind": "video",
+          "src": "/media/13875e4e-cc60-4a40-a292-cb172b6653fb-nygcover.mp4",
+          "title": ""
         },
         {
-          "id": "9919ed57-f0ed-4978-8dce-8caf19be9d63",
-          "kind": "image",
-          "image": {
-            "src": "/media/1e50a847-10c0-42a9-961a-a32e843523e1-DSCF1044.JPG",
-            "alt": "",
-            "objectPosition": "50% 0%"
-          },
-          "layout": "custom",
-          "cropAspectRatio": 0.7418
-        },
-        {
-          "id": "1dbb0a10-3b38-4658-8c63-960056bb7feb",
-          "kind": "text",
-          "text": "Blind box keychains featuring Olli, our campaign mascot, that are inspired by the mechanisms of exposure therapy."
-        },
-        {
-          "id": "3c73d0e8-d549-4afd-8781-69715016b21f",
-          "kind": "image",
-          "image": {
-            "src": "/media/5fb3a366-2a76-4796-a523-0c9f6dc8c442-stayandmockup5.jpeg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "0abf5381-07a3-465c-b3f2-607ceb6cccc2",
-          "kind": "image",
-          "image": {
-            "src": "/media/47d5fc5d-fb61-4328-8f28-ae17fa7984b9-mockup4.jpeg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "7a2cea89-579d-4aa5-8d31-7d3997d570e8",
-          "kind": "image",
-          "image": {
-            "src": "/media/f9bd5557-129e-4586-96f8-64fe48abf136-mockup2.jpeg",
-            "alt": "",
-            "objectPosition": "50% 41%"
-          },
-          "layout": "custom",
-          "cropAspectRatio": 1.6529
-        },
-        {
-          "id": "5dc3fc05-24a8-4ba5-b532-44daac4dee2d",
-          "kind": "image",
-          "image": {
-            "src": "/media/298ede3d-84c7-41c8-8cfd-c37775942237-ocdspread1.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "03b6839c-2861-4f47-a2b0-a008af67cca6",
-          "kind": "image",
-          "image": {
-            "src": "/media/9594a07b-5772-4928-b889-733099d10a63-stayandwhole.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
+          "id": "6d28ea26-1d7f-48a2-9f3d-6ea84b71ce80",
+          "kind": "video",
+          "src": "/media/89bac656-5cb1-4faa-98cf-a9188cf50d98-emailformat.mp4",
+          "title": ""
         }
       ]
     },
@@ -954,131 +982,103 @@
       ]
     },
     {
-      "id": "cb85c2e6-4ef7-4150-a1c6-035081f2e5d4",
-      "slug": "new-project-cb85c2e6",
-      "title": "DRAW WITH SPIDERS",
-      "client": "",
-      "team": "",
-      "year": "2026",
-      "description": "An experimental drawing app where the user must work with spiders to make art.",
+      "id": "b44fb43c-f22e-4f50-a6bb-0733f953f66f",
+      "slug": "stay-and",
+      "title": "Stay and",
+      "client": "Hannah Frank (Brown University)",
+      "team": "Nina Li, Sheeon Chang",
+      "year": "",
+      "description": "Stay and is an awareness and resource campaign that targets parents and guardians of young OCD patients, that informs and advocates for involving exposure therapy in their child's OCD treatment plan.\n\nFor this project, I worked as an art director to collaboratively shape the identity of our campaign, as well as on the animation, and blind box toy's packaging and design.",
       "type": [
-        "Digital",
-        "Product"
+        "Identity",
+        "Product",
+        "Publication"
       ],
       "collection": "work",
       "visible": true,
       "thumbnail": {
-        "src": "/media/52c82912-9444-4d66-aaa6-96e793a9759e-thumbnailbug.jpeg",
+        "src": "/media/5f73c798-2238-445d-8012-7f863ed53a1c-stayandmark.jpeg",
         "alt": "",
         "objectPosition": "50% 50%"
       },
-      "hoverImage": null,
+      "hoverImage": {
+        "src": "/media/c0c1d845-5efa-41fc-99cf-854dbd1eaa87-stayandmockup5.jpeg",
+        "alt": "",
+        "objectPosition": "50% 50%"
+      },
       "blocks": [
         {
-          "id": "586c0e44-dc9a-4448-ac62-a067dfde1427",
-          "kind": "image",
-          "image": {
-            "src": "/media/52c82912-9444-4d66-aaa6-96e793a9759e-thumbnailbug.jpeg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "17be8eca-036f-40b4-8c86-053d85bd2683",
-          "kind": "text",
-          "text": "Clean application interface, minimal design with playful accents to reflect both the liveliness and utility of the product."
-        },
-        {
-          "id": "1400df15-a8ee-4e81-8bd7-d2bd5a06ffaf",
-          "kind": "image",
-          "image": {
-            "src": "/media/ff38a8c7-bea2-463c-8bfa-d34f159e6acc-bugblank.jpeg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "f68fd0c6-3857-416b-9e91-5bfafecb4fc0",
-          "kind": "text",
-          "text": "UI Elements"
-        },
-        {
-          "id": "d8f45fe1-2f67-4af5-82bf-31f4119dcebe",
-          "kind": "image",
-          "image": {
-            "src": "/media/2c775ca7-c0c7-4fc2-9075-8014e16c2716-bugui.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "ba9e4238-9d26-4547-ba95-63efa8fdc300",
-          "kind": "image",
-          "image": {
-            "src": "/media/8b3aacee-c083-4ad4-86b0-ec7da7103fea-bugfood.jpg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural",
-          "columns": 2,
-          "secondImage": {
-            "image": {
-              "src": "/media/5e492178-2ae9-49b1-86a2-0c4ff941dbcd-bugprocess.jpg",
-              "alt": "",
-              "objectPosition": "64% 50%"
-            },
-            "layout": "custom",
-            "cropAspectRatio": 0.7728
-          }
-        },
-        {
-          "id": "e8c3b68e-dd0d-46e5-b292-4a5bf9cdc4a7",
-          "kind": "text",
-          "text": "Some illustrations made from the app"
-        },
-        {
-          "id": "9072f66d-2086-4435-b98f-7bd622af693f",
-          "kind": "image",
-          "image": {
-            "src": "/media/82238d30-32ac-42cd-a5d2-e4c2702cbbed-nicole-nicole-1.jpeg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural",
-          "columns": 2,
-          "secondImage": {
-            "image": {
-              "src": "/media/4401e464-e5a5-47bb-a444-919661dd0089-nicole-nicole-4.jpeg",
-              "alt": "",
-              "objectPosition": "50% 50%"
-            },
-            "layout": "custom",
-            "cropAspectRatio": 1.6843
-          }
-        },
-        {
-          "id": "dd135965-1ac4-4718-9465-db6963af4fdc",
-          "kind": "image",
-          "image": {
-            "src": "/media/ba5bfa92-b5cf-4375-a80f-4a0ff8316851-nicole-nicole-2.jpeg",
-            "alt": "",
-            "objectPosition": "50% 50%"
-          },
-          "layout": "natural"
-        },
-        {
-          "id": "f5e177b1-b1d2-4563-8ca6-6a001b740e54",
-          "kind": "text",
-          "text": "Play Here!"
-        },
-        {
-          "id": "66b64b49-d540-495a-9186-a6b4564c510d",
+          "id": "6b85152f-8f96-4b8e-b364-ac4387d3d513",
           "kind": "embed",
-          "url": "https://cornercreature.github.io/cfghfinal-buglab/game/",
-          "title": ""
+          "url": "https://vimeo.com/1247163875?share=copy&fl=sv&fe=ci",
+          "title": "Stayand OCD eduvid"
+        },
+        {
+          "id": "9919ed57-f0ed-4978-8dce-8caf19be9d63",
+          "kind": "image",
+          "image": {
+            "src": "/media/1e50a847-10c0-42a9-961a-a32e843523e1-DSCF1044.JPG",
+            "alt": "",
+            "objectPosition": "50% 0%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 0.7418
+        },
+        {
+          "id": "1dbb0a10-3b38-4658-8c63-960056bb7feb",
+          "kind": "text",
+          "text": "Blind box keychains featuring Olli, our campaign mascot, that are inspired by the mechanisms of exposure therapy."
+        },
+        {
+          "id": "3c73d0e8-d549-4afd-8781-69715016b21f",
+          "kind": "image",
+          "image": {
+            "src": "/media/5fb3a366-2a76-4796-a523-0c9f6dc8c442-stayandmockup5.jpeg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "0abf5381-07a3-465c-b3f2-607ceb6cccc2",
+          "kind": "image",
+          "image": {
+            "src": "/media/47d5fc5d-fb61-4328-8f28-ae17fa7984b9-mockup4.jpeg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "7a2cea89-579d-4aa5-8d31-7d3997d570e8",
+          "kind": "image",
+          "image": {
+            "src": "/media/f9bd5557-129e-4586-96f8-64fe48abf136-mockup2.jpeg",
+            "alt": "",
+            "objectPosition": "50% 41%"
+          },
+          "layout": "custom",
+          "cropAspectRatio": 1.6529
+        },
+        {
+          "id": "5dc3fc05-24a8-4ba5-b532-44daac4dee2d",
+          "kind": "image",
+          "image": {
+            "src": "/media/298ede3d-84c7-41c8-8cfd-c37775942237-ocdspread1.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
+        },
+        {
+          "id": "03b6839c-2861-4f47-a2b0-a008af67cca6",
+          "kind": "image",
+          "image": {
+            "src": "/media/9594a07b-5772-4928-b889-733099d10a63-stayandwhole.jpg",
+            "alt": "",
+            "objectPosition": "50% 50%"
+          },
+          "layout": "natural"
         }
       ]
     },

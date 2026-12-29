@@ -1,8 +1,15 @@
 import { sitePathname } from '../data/paths';
-import { useContent, portfolioHref } from '../data/ContentContext';
-import { projectTypes } from '../data/projects';
+import { isDraftPreview, useContent, portfolioHref } from '../data/ContentContext';
+import { getProjectPath, projectTypes } from '../data/projects';
+
+function startYear(year?: string) {
+  return Number(year?.match(/\b\d{4}\b/)?.[0] ?? 0);
+}
+
 export function AboutPanel({ isOpen }: { isOpen: boolean }) {
-  const { site } = useContent();
+  const { site, projects } = useContent();
+  const index = projects.filter(project => project.visible || isDraftPreview)
+    .sort((a, b) => startYear(b.year) - startYear(a.year));
   const collectionPath = sitePathname().startsWith('/play') ? '/play' : '/';
   const currentType = new URLSearchParams(location.search).get('type');
   return <aside id="about-panel" className="about-panel" aria-label={`About ${site.name}`} aria-hidden={!isOpen} inert={!isOpen}>
@@ -17,6 +24,18 @@ export function AboutPanel({ isOpen }: { isOpen: boolean }) {
       <h2 id="about-filter-heading">FILTER</h2>
       <ul>{projectTypes.map((type) => <li key={type}><a href={portfolioHref(`${collectionPath}${currentType === type ? '' : `?type=${encodeURIComponent(type)}`}`)} aria-current={currentType === type ? 'true' : undefined}>{type}</a></li>)}</ul>
       {currentType && <a className="filter-clear" href={portfolioHref(collectionPath)}>Show all</a>}
+    </section>
+    <section className="about-section about-index" aria-labelledby="about-index-heading">
+      <h2 id="about-index-heading">INDEX</h2>
+      <ul>{index.map(project => {
+        const href = portfolioHref(getProjectPath(project));
+        return <li key={project.id}>
+          <a href={project.collection === 'play' ? href + '#' + encodeURIComponent(project.slug) : href}>
+            <span>{project.title}</span>
+            <span className="index-year">{project.year?.trim() || 'Undated'}</span>
+          </a>
+        </li>;
+      })}</ul>
     </section>
   </aside>;
 }

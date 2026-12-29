@@ -24,7 +24,7 @@ function PlayGallery({ project, priority }: { project: Project; priority: boolea
   });
   const hasUploadedMedia = media.some(block => block.kind !== 'image' || block.image || (block.columns === 2 && block.secondImage?.image));
   return (
-    <li className="project-card project-card--play">
+    <li id={project.slug} className="project-card project-card--play">
       <div className="project-caption">
         <h2 className="project-name">{project.title}</h2>
         {description && <p className="play-description">{description}</p>}
