@@ -1,5 +1,6 @@
 import { sitePathname, siteUrl } from './data/paths';
 import { useEffect } from 'react';
+import { ProjectIndex } from './components/ProjectIndex';
 import { ProjectCard } from './components/ProjectCard';
 import { GalleryBlock } from './components/GalleryBlock';
 import { SiteFooter } from './components/SiteFooter';
@@ -39,6 +40,7 @@ function ProjectPage({ project }: { project: Project }) {
       {project.blocks.map((block, index) => (
         <GalleryBlock key={block.id} block={block} title={project.title} priority={index === 0} />
       ))}
+      <ProjectIndex />
     </div>
   </main>;
 }
