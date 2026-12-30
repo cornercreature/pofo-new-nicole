@@ -21,6 +21,7 @@ export function ProjectCard({ project, priority }: { project: Project; priority:
           {project.collection === 'work' && types.length > 0 && <p>{types.join(', ')}</p>}
         </div>
       </a>
+      {project.description?.trim() && <p className="work-hover-description">{project.description}</p>}
     </li>
   );
 }

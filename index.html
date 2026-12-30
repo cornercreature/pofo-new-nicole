@@ -8,6 +8,8 @@
     <meta name="theme-color" content="#ffffff" />
     <script>
       try {
+        const brutal = localStorage.getItem('portfolio-style') === 'brutal';
+        document.documentElement.dataset.style = brutal ? 'brutal' : 'smooth';
         if (localStorage.getItem('portfolio-theme') === 'dark') {
           document.documentElement.dataset.theme = 'dark';
           document.querySelector('meta[name="theme-color"]').content = '#151515';
