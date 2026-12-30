@@ -41,6 +41,19 @@ test('draft save is durable, leaves publication unchanged, and rejects stale edi
   await store.publish(next.revision);
   assert.equal((await published()).projects[0].title, 'PRIVATE DRAFT TITLE');
 });
+test('legacy and structured gallery text survives draft reload and publication', async (t) => {
+  const { root, store, published } = await fixture(t);
+  const initial = await store.read();
+  const legacy = { id: 'old', kind: 'text', text: 'An existing paragraph.' };
+  const structured = { id: 'new', kind: 'text', sectionHeader: 'Summary', heading: 'A title', text: 'One.\n\nTwo.' };
+  initial.content.projects[0].blocks = [legacy, structured];
+  const expected = [{ ...legacy, sectionHeader: '', heading: '' }, structured];
+  const saved = await store.save(initial.content, initial.revision);
+  assert.deepEqual((await createStore(root).read()).content.projects[0].blocks, expected);
+  await store.publish(saved.revision);
+  assert.deepEqual((await published()).projects[0].blocks, expected);
+});
+
 test('project descriptions support older content and persist through save and publication', async (t) => {
   const { root, store, published } = await fixture(t);
   const legacy = structuredClone(seed);

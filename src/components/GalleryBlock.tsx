@@ -15,7 +15,18 @@ export function GalleryBlock({ block, title, priority }: { block: ContentBlock; 
         <ProjectImage image={second?.image ?? null} priority={priority} className={`project-${second?.layout ?? 'natural'}`} aspectRatio={second?.layout === 'custom' ? second.cropAspectRatio : undefined} />
       </div>;
     }
-    case 'text': return block.text ? <p className="project-description">{block.text}</p> : null;
+    case 'text': {
+      const sectionHeader = block.sectionHeader?.trim();
+      const heading = block.heading?.trim();
+      if (!sectionHeader && !heading && !block.text.trim()) return null;
+      return <div className="project-description">
+        {sectionHeader && <p className="text-block-label">{sectionHeader}</p>}
+        <div className="text-block-body">
+          {heading && <h2>{heading}</h2>}
+          {block.text.trim() && <p>{block.text}</p>}
+        </div>
+      </div>;
+    }
     case 'video': {
       const first = block.src ? <AutoplayVideo className="project-video" src={siteUrl(block.src)} aria-label={block.title || title} controls preload="metadata" /> : null;
       if (block.columns !== 2) return first;

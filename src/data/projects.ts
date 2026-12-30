@@ -12,7 +12,7 @@ export interface GalleryImage {
 export interface GalleryVideo { src: string; title: string; }
 export type ContentBlock =
   | (GalleryImage & { id: string; kind: 'image'; columns?: 1 | 2; secondImage?: GalleryImage })
-  | { id: string; kind: 'text'; text: string }
+  | { id: string; kind: 'text'; sectionHeader?: string; heading?: string; text: string }
   | (GalleryVideo & { id: string; kind: 'video'; columns?: 1 | 2; secondVideo?: GalleryVideo })
   | { id: string; kind: 'embed'; url: string; title: string };
 export interface Project {

@@ -121,6 +121,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .field input::file-selector-button { font: inherit; background: #fff; border: .0625rem solid var(--cms-border); border-radius: var(--cms-radius); padding: .375rem .5rem; color: #000; margin-right: .5rem; cursor: pointer; }
 .field small, .field-note { color: var(--cms-muted); line-height: 1.4; }
 .field-note { margin-bottom: 1rem; }
+.text-block-editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
 .field-row { display: flex; gap: 1rem; }
 .checkbox-field { display: flex; align-items: flex-start; gap: .625rem; line-height: 1.4; margin-bottom: 1rem; }
 .type-options { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }

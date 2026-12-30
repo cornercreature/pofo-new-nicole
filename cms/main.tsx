@@ -204,7 +204,7 @@ function Editor() {
   function addBlock(kind: ContentBlock['kind']) {
     if (!project) return;
     const id = crypto.randomUUID();
-    const block: ContentBlock = kind === 'image' ? { id, kind, image: null, layout: 'natural' } : kind === 'text' ? { id, kind, text: '' } : kind === 'video' ? { id, kind, src: '', title: '' } : { id, kind, url: '', title: '' };
+    const block: ContentBlock = kind === 'image' ? { id, kind, image: null, layout: 'natural' } : kind === 'text' ? { id, kind, sectionHeader: '', heading: '', text: '' } : kind === 'video' ? { id, kind, src: '', title: '' } : { id, kind, url: '', title: '' };
     updateProject({ blocks: [...project.blocks, block] });
   }
   function galleryImageEditor(value: GalleryImage, onChange: (image: GalleryImage) => void, second = false) {
@@ -238,7 +238,13 @@ function Editor() {
         <fieldset className="row-media-editor"><legend>{block.columns === 2 ? 'First image' : 'Image'}</legend>{galleryImageEditor(block, (next) => replace({ ...block, ...next }))}</fieldset>
         {block.columns === 2 && <fieldset className="row-media-editor"><legend>Second image</legend>{galleryImageEditor(block.secondImage ?? { image: null, layout: 'natural' }, (secondImage) => replace({ ...block, secondImage }), true)}</fieldset>}
       </>}
-      {block.kind === 'text' && <Field label="Text"><textarea rows={5} value={block.text} onChange={(event) => replace({ ...block, text: event.target.value })} /></Field>}
+      {block.kind === 'text' && <div className="text-block-editor">
+        <Field label="Section header"><input value={block.sectionHeader ?? ''} onChange={event => replace({ ...block, sectionHeader: event.target.value })} /></Field>
+        <div>
+          <Field label="H"><input value={block.heading ?? ''} onChange={event => replace({ ...block, heading: event.target.value })} /></Field>
+          <Field label="Paragraph"><textarea rows={5} value={block.text} onChange={event => replace({ ...block, text: event.target.value })} /></Field>
+        </div>
+      </div>}
       {block.kind === 'video' && <>
         <Field label="Videos per row" hint="Two videos share equal width and stack on phones. Switching to one keeps the second video in your draft."><select value={block.columns ?? 1} onChange={(event) => replace({ ...block, columns: Number(event.target.value) as 1 | 2, secondVideo: block.secondVideo ?? { src: '', title: '' } })}><option value={1}>1 video</option><option value={2}>2 videos</option></select></Field>
         <fieldset className="row-media-editor"><legend>{block.columns === 2 ? 'First video' : 'Video'}</legend>{galleryVideoEditor(block, (next) => replace({ ...block, ...next }))}</fieldset>

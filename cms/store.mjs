@@ -49,7 +49,12 @@ function block(value) {
       assert(value.columns !== 2 || value.secondImage !== undefined, 'Add a second image slot for this row.');
       return { id, kind: 'image', ...galleryImage(value), ...(value.columns !== undefined ? { columns: value.columns } : {}), ...(value.secondImage !== undefined ? { secondImage: galleryImage(value.secondImage) } : {}) };
     }
-    case 'text': return { id, kind: 'text', text: string(value.text, 'Text block') };
+    case 'text': return {
+      id, kind: 'text',
+      sectionHeader: string(value.sectionHeader ?? '', 'Section header'),
+      heading: string(value.heading ?? '', 'H'),
+      text: string(value.text, 'Paragraph'),
+    };
     case 'video': {
       assert(value.columns === undefined || value.columns === 1 || value.columns === 2, 'Choose 1 or 2 videos per row.');
       assert(value.columns !== 2 || value.secondVideo !== undefined, 'Add a second video slot for this row.');

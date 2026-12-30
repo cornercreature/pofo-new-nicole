@@ -103,3 +103,29 @@ test('mixed single and paired rows use equal columns and stack in order on phone
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.screenshot({ path: 'test-results/project-gallery-mixed-mobile.png', fullPage: true });
 });
+
+test('text blocks keep their two columns when fields are empty or the viewport narrows', async ({ page }) => {
+  const project = { ...content.projects[0], blocks: [
+    { id: 'summary', kind: 'text', sectionHeader: 'Summary', heading: 'A title', text: 'First line.\nSecond line.' },
+    { id: 'legacy', kind: 'text', text: 'Existing paragraph.' },
+    { id: 'label', kind: 'text', sectionHeader: 'Credits', text: '' },
+    { id: 'empty', kind: 'text', text: ' ' },
+  ] };
+  await page.route('**/api/content', route => route.fulfill({ json: { content: { ...content, projects: [project] } } }));
+  await page.goto('/work/' + project.slug + '?cms-preview=1');
+  const blocks = page.locator('.project-description');
+  await expect(blocks).toHaveCount(3);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 921 });
+    const label = (await blocks.first().locator('.text-block-label').boundingBox())!;
+    const heading = (await blocks.first().getByRole('heading').boundingBox())!;
+    const legacy = (await blocks.nth(1).getByText('Existing paragraph.').boundingBox())!;
+    expect(label.y).toBeCloseTo(heading.y, 1);
+    expect(heading.x).toBeCloseTo(label.x + label.width, 1);
+    expect(legacy.x).toBeCloseTo(heading.x, 1);
+    expect(legacy.x + legacy.width).toBeLessThanOrEqual(width);
+  }
+  await expect(blocks.first()).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
+  await expect(blocks.first()).toHaveCSS('color', 'rgb(255, 255, 255)');
+});

@@ -24,7 +24,13 @@ test('local editor previews, saves, reloads and publishes projects without expos
   await expect(preview.locator('.project-credits')).toContainText('2026');
   await expect(preview.locator('.project-summary')).toHaveText('A project introduction.\nA second line.');
   await page.getByRole('button', { name: '+ text', exact: true }).click();
-  await page.getByLabel('Text', { exact: true }).fill('A story that stays on the right.');
+  await page.getByLabel('Section header', { exact: true }).fill('Summary');
+  await page.getByLabel('H', { exact: true }).fill('Here is a title');
+  await page.getByLabel('Paragraph', { exact: true }).fill('A story that stays on the right.');
+  const textBlock = preview.locator('.project-description');
+  await expect(textBlock.locator('.text-block-label')).toHaveText('Summary');
+  await expect(textBlock.locator('h2')).toHaveCSS('text-transform', 'uppercase');
+  await expect(textBlock.locator('.text-block-body p')).toHaveText('A story that stays on the right.');
   await page.getByRole('button', { name: '+ image', exact: true }).click();
   await page.getByRole('button', { name: 'Move block 2 up' }).click();
   await expect(page.locator('.block-heading strong').first()).toHaveText('1. image');
@@ -55,6 +61,9 @@ test('local editor previews, saves, reloads and publishes projects without expos
   await expect(page.getByRole('group', { name: 'Type', exact: true }).getByLabel('Digital', { exact: true })).toBeChecked();
   await expect(page.getByRole('group', { name: 'Type', exact: true }).getByLabel('Identity', { exact: true })).toBeChecked();
   await expect(page.locator('.block-card')).toHaveCount(4);
+  await expect(page.getByLabel('Section header', { exact: true })).toHaveValue('Summary');
+  await expect(page.getByLabel('H', { exact: true })).toHaveValue('Here is a title');
+  await expect(page.getByLabel('Paragraph', { exact: true })).toHaveValue('A story that stays on the right.');
   await browseImages.click();
   await expect(thumbnail).toHaveAttribute('aria-pressed', 'true');
   await browseImages.click();
