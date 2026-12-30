@@ -4,7 +4,7 @@ const clockOptions: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-d
 const newYorkClock = new Intl.DateTimeFormat('en-US', { ...clockOptions, timeZone: 'America/New_York' });
 const visitorClock = new Intl.DateTimeFormat('en-US', clockOptions);
 
-export function SiteFooter() {
+export function SiteFooter({ styleDisabled }: { styleDisabled: boolean }) {
   const [brutal, setBrutal] = useState(() => document.documentElement.dataset.style === 'brutal');
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
 
@@ -58,10 +58,10 @@ export function SiteFooter() {
           <span aria-hidden="true">/</span>
           <button type="button" aria-label="Dark mode" aria-pressed={dark} disabled={dark} onClick={toggleTheme}>Dark</button>
         </div>
-        <div className="theme-toggle" role="group" aria-label="Interface style">
-          <button type="button" aria-pressed={brutal} disabled={brutal} onClick={toggleStyle}>Brutal</button>
+        <div className="theme-toggle" role="group" aria-label="Interface style" aria-disabled={styleDisabled}>
+          <button type="button" aria-pressed={brutal} disabled={styleDisabled || brutal} onClick={toggleStyle}>Brutal</button>
           <span aria-hidden="true">/</span>
-          <button type="button" aria-pressed={!brutal} disabled={!brutal} onClick={toggleStyle}>Smooth</button>
+          <button type="button" aria-pressed={!brutal} disabled={styleDisabled || !brutal} onClick={toggleStyle}>Smooth</button>
         </div>
       </div>
       <p><time dateTime={now.toISOString()} aria-label="Your local time">{visitorClock.format(now)}</time> for you</p>

@@ -63,7 +63,7 @@ export function App() {
       {pathname === '/' ? <HomePage projects={entries.filter((entry) => entry.collection === 'work')} /> : pathname === '/play' ? <PlayPage projects={entries.filter((entry) => entry.collection === 'play')} /> : project ? <ProjectPage project={project} /> : (
         <main id="main-content" className="not-found"><h1>Page not found</h1><a href={portfolioHref('/')}>← Back to work</a></main>
       )}
-      <SiteFooter />
+      <SiteFooter styleDisabled={Boolean(project)} />
     </div>
   </div>;
 }

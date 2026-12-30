@@ -151,6 +151,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .site-footer .theme-toggle { display: inline-flex; align-items: center; }
 .theme-toggle button { padding: 0; border: 0; background: transparent; }
 .theme-toggle button:disabled { color: inherit; opacity: 1; cursor: default; }
+.theme-toggle[aria-disabled='true'] { color: var(--filter-text); }
 
 .project-grid, .play-grid {
   display: grid;
